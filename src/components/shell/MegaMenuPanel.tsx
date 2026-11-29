@@ -10,6 +10,7 @@ import { ProductCardMini } from "@/components/product/ProductCardParts";
 import { CategoryIllustration } from "@/components/illustrations/category-icons";
 import { ArrowRight, ChevronRight, Search } from "@/components/ui/lucide";
 import { useExplore } from "./explore-store";
+import { accentTriggerProps } from "@/lib/theme/accent";
 import { useT } from "@/lib/ui-text/client";
 import type { MenuRoot } from "./menu-model";
 import { PromoTile } from "./PromoTile";
@@ -174,7 +175,8 @@ export default function MegaMenuPanel({
               {r.featured && (
                 <div>
                   <p className="mb-2 text-xs font-semibold uppercase tracking-eyebrow text-accent-text">{t("megaMenu.featured")}</p>
-                  <div className="rounded-lg bg-surface p-2 shadow-card">
+                  {/* K-297: the featured card is the menu's only tint trigger (opacity cross-fade, tint-zone.ts) */}
+                  <div {...accentTriggerProps(r.featured.accent)} className="rounded-lg bg-surface p-2 shadow-card">
                     <ProductCardMini product={r.featured} onNavigate={() => close()} />
                   </div>
                 </div>

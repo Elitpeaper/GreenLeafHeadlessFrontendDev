@@ -18,11 +18,15 @@
  *       the "price announced later" line + PV chip (K-052, K-062). `pvInfo={false}` hides the ⓘ popover.
  *
  * No strike-through, no percentage, no "savings" anywhere (K-036). Never put a price on a dark/gold surface.
+ * K-305 "card" / "lg": the member price is a green notched ticket (price.css), the list price a quiet line above it.
  */
+import type { ReactNode } from "react";
 import { formatPrice } from "@/lib/format";
 import type { Availability } from "@/lib/catalog/types";
 import { useT } from "@/lib/ui-text/client";
+import { Leaf } from "@/components/ui/lucide";
 import { PvChip, type PvChipSize } from "./PvChip";
+import "./price.css";
 
 export type PriceSize = "card" | "mini" | "line" | "lg";
 
@@ -33,6 +37,36 @@ export function Money({ value, className = "" }: { value: number; className?: st
       <span aria-hidden="true">{text}</span>
       <span className="sr-only">{text.replace("₺", "")} TL</span>
     </span>
+  );
+}
+
+/** K-305 member price ticket (green-700 + white, invariant). */
+function MemberTicket({ value, label, size }: { value: number; label: string; size: "card" | "lg" }) {
+  return (
+    <dl className="gl-ticket" data-size={size}>
+      <dt>
+        <Leaf aria-hidden="true" />
+        {label}
+      </dt>
+      <dd>
+        <Money value={value} />
+      </dd>
+    </dl>
+  );
+}
+
+/** K-305 list price line: "Fiyat ₺X" + optional trailing slot (the PV chip). */
+function ListLine({ value, label, size, children }: { value: number; label: string; size: "card" | "lg"; children?: ReactNode }) {
+  return (
+    <div className="gl-price-line">
+      <dl>
+        <dt className={size === "lg" ? "text-sm font-medium text-ink-muted" : "text-xs font-medium text-ink-muted"}>{label}</dt>
+        <dd className={size === "lg" ? "text-xl font-semibold text-ink" : "text-sm font-semibold text-ink @min-[220px]/card:text-base"}>
+          <Money value={value} />
+        </dd>
+      </dl>
+      {children}
+    </div>
   );
 }
 
@@ -87,49 +121,13 @@ export function PricePair({ price, memberPrice, size = "card", className = "" }:
     );
   }
 
-  if (size === "lg") {
-    return (
-      <dl className={`flex flex-wrap items-end gap-x-6 gap-y-3 ${className}`}>
-        <div>
-          <dt className="text-sm font-medium text-ink-muted">{priceLabel}</dt>
-          <dd className="text-2xl font-semibold leading-tight text-ink">
-            <Money value={price} />
-          </dd>
-        </div>
-        <div className="rounded-md bg-green-700 px-4 py-2 text-white shadow-button">
-          <dt className="text-sm font-medium leading-tight">{memberLabel}</dt>
-          <dd className="text-2xl font-bold leading-tight">
-            <Money value={memberPrice} />
-          </dd>
-        </div>
-      </dl>
-    );
-  }
-
-  // "card" (K-174, K-288 flat DOM): a flat grid — dt/dd pairs without wrapper elements (the card is the size container).
-  // Narrow (2 columns at 360px): two rows, label left / amount right. >= 220px: two columns, label over amount.
-  // The member badge is painted by its own dt (rounded left / top) and dd (rounded right / bottom).
-  const text = formatPrice(price);
-  const memberText = formatPrice(memberPrice);
-  const sr = (v: string) => `${v.replace("₺", "")} TL`;
+  // "lg" (PDP) and "card": list line + member ticket (K-305)
+  const sz = size === "lg" ? "lg" : "card";
   return (
-    <dl
-      className={`grid grid-cols-[auto_1fr] items-baseline gap-y-1.5 @min-[220px]:grid-flow-col @min-[220px]:grid-cols-none @min-[220px]:grid-rows-[auto_auto] @min-[220px]:justify-between @min-[220px]:gap-x-3 @min-[220px]:gap-y-0 ${className}`}
-    >
-      <dt className="px-0.5 text-xs font-medium text-ink-muted @min-[220px]:px-0">{priceLabel}</dt>
-      <dd aria-label={sr(text)} className="px-0.5 text-right text-sm font-semibold leading-tight tabular-nums text-ink @min-[220px]:px-0 @min-[220px]:text-left @min-[220px]:text-base">
-        {text}
-      </dd>
-      <dt className="rounded-l-md bg-green-700 py-1.5 pl-2.5 text-xs font-medium leading-tight text-white @min-[220px]:rounded-t-md @min-[220px]:rounded-bl-none @min-[220px]:px-3 @min-[220px]:pb-0 @min-[220px]:text-right">
-        {memberLabel}
-      </dt>
-      <dd
-        aria-label={sr(memberText)}
-        className="rounded-r-md bg-green-700 py-1.5 pr-2.5 text-right text-sm font-bold leading-tight tabular-nums text-white @min-[220px]:rounded-l-none @min-[220px]:rounded-br-md @min-[220px]:px-3 @min-[220px]:pt-0"
-      >
-        {memberText}
-      </dd>
-    </dl>
+    <div className={`flex flex-col ${sz === "lg" ? "gap-3" : "gap-2"} ${className}`}>
+      <ListLine value={price} label={priceLabel} size={sz} />
+      <MemberTicket value={memberPrice} label={memberLabel} size={sz} />
+    </div>
   );
 }
 
@@ -170,13 +168,16 @@ export function PriceBlock({ price, memberPrice, pv, availability, size = "card"
       </div>
     );
   }
-  if (size === "card") {
-    // K-288: no wrapper — the card is already a flex column; the caller's className positions the prices (mt-auto, margins).
+  if ((size === "card" || size === "lg") && price != null && memberPrice != null) {
+    // K-305: PV chip at the end of the list price line, member ticket below
+    const sz = size === "lg" ? "lg" : "card";
     return (
-      <>
-        <PricePair price={price} memberPrice={memberPrice} size="card" className={className} />
-        <PvChip value={pv} info={info} size={PV_SIZE.card} placement="top" className="mx-0.5 mt-2 self-start" />
-      </>
+      <div className={`flex flex-col ${sz === "lg" ? "gap-3" : "gap-2"} ${className}`}>
+        <ListLine value={price} label={t("product.price.label")} size={sz}>
+          <PvChip value={pv} info={info} size={sz === "lg" ? "md" : "sm"} placement={sz === "lg" ? "bottom" : "top"} />
+        </ListLine>
+        <MemberTicket value={memberPrice} label={t("product.memberPrice.label")} size={sz} />
+      </div>
     );
   }
   return (

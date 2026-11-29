@@ -1,11 +1,13 @@
 /**
  * Site header (bilesenler/header.md, K-017, K-062, K-064, K-066). Always plain white (no transparent variant).
- * - Sticky block = thin stripe + main row; it is hover-recolor zone Z2 (id "header-accent", linked from mega menu Z1).
+ * - Sticky block = thin stripe + main row; it mirrors the mega menu tint (Z2, id "header-accent", linked from the
+ *   panel's data-tint-link). K-297: only its own TintBackdrop layers cross-fade (opacity), nothing in the subtree restyles.
  * - Sub-navigation row (≥ 1024px) is NOT sticky: it scrolls away, which gives the "compact" state with zero layout
  *   shift (header.md §4). Height-shrink motion (H6) is left to hareket-tasarimcisi.
  */
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
+import { TintBackdrop } from "@/components/motion/TintBackdrop";
 import { stockPhoto } from "@/components/listing/stock";
 import { Sprout } from "@/components/ui/lucide";
 import type { SiteNavGroup } from "@/lib/site-nav";
@@ -23,7 +25,8 @@ export function Header({ roots, siteNav }: { roots: MenuRootNav[]; siteNav: Site
   const sheetLinks = [...roots.map((r) => ({ href: r.href, title: r.title })), { href: "/urunler", title: t("megaMenu.allProducts") }];
   return (
     <>
-      <header id="header-accent" data-smart-header="" data-accent-zone="" className="sticky top-0 z-(--z-header) border-b border-line bg-surface">
+      <header id="header-accent" data-smart-header="" className="sticky top-0 z-(--z-header) isolate border-b border-line bg-surface">
+        <TintBackdrop />
         <div aria-hidden="true" className="grid h-1 grid-rows-[2px_1px_1px]" data-motion="header-stripe">
           <span className="bg-stripe-1" />
           <span className="bg-stripe-2" />

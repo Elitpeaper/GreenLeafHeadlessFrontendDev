@@ -73,7 +73,7 @@ export const MOTION_PRIMITIVES = [
 export type MotionPrimitive = (typeof MOTION_PRIMITIVES)[number];
 
 /**
- * Design point ids -> primitive. "recolor" = handled by data-accent-zone (no data-motion needed),
+ * Design point ids -> primitive. "recolor" = handled by data-tint-zone / tint-zone.ts (no data-motion needed),
  * "helper" = developer calls a function from @/lib/motion (railScroll / motionExit).
  */
 export const MOTION_POINTS = {
@@ -183,7 +183,6 @@ export const MOTION_ALIASES = {
   "premium-packshot": "float",
   "M-18-chip": "reveal-scale",
   "card-media": "card",
-  "card-band": "card",
   popover: "fade-in",
   // v2: hook names left by frontend-gelistirici (devir 2026-11-16 kancalar) — wired so nobody has to rename
   "header-stripe": "band-show",

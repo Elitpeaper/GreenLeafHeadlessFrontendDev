@@ -1,17 +1,26 @@
 /**
- * Smooth scroll (K-183, K-256): Lenis driven by gsap.ticker and synced with ScrollTrigger. Client only, started by the
- * MotionRuntime. Lenis + GSAP are lazy chunks (never on the critical path).
+ * Smooth scroll (K-183, K-256): Lenis driven by gsap.ticker. Client only, started by the MotionRuntime. Lenis + GSAP
+ * core are lazy chunks (never on the critical path). K-297: Lenis never loads ScrollTrigger; while a pin/scrub scene
+ * holds a ScrollTrigger lease, scroll events are forwarded to it (scrollTriggerUpdate, a no-op otherwise).
  *
  * Active when html[data-motion="on"] (the default since K-264, whatever the OS setting) AND a fine hover pointer
  * (mouse/trackpad), at every viewport width. Touch, the visitor's "Hareketi azalt" choice and ?motion=off keep native scrolling. Re-evaluated live when either condition changes.
  * Lenis is stopped while the page is locked: html/body overflow hidden (cart drawer, mobile nav), an open modal
  * <dialog>, or the open mega menu. Inner scroll boxes stay native (allowNestedScroll + [data-scroll-native]).
- * Same-page anchor links glide, then move focus like native navigation. Spec: docs/tasarim/hareket.md §26.
+ * K-304: product pages (NATIVE_ROUTES) always scroll natively. Same-page anchor links glide, then move focus like native navigation. Spec: docs/tasarim/hareket.md §26.
  */
 import type Lenis from "lenis";
-import { loadGsap } from "./gsap";
+import { loadGsapCore, scrollTriggerUpdate } from "./gsap";
 
 const NATIVE = "[data-scroll-native],dialog,[role='dialog'],[role='listbox'],select,textarea";
+
+/**
+ * K-304: product pages scroll natively (a slow glide hurts browsing a grid or a product page): all products, product
+ * detail, category, collection, search and favourites. Checked per wheel event (Lenis `prevent`) and per anchor click,
+ * so client-side navigation needs no extra wiring.
+ */
+const NATIVE_ROUTES = /^\/(urunler|urun|kategori|koleksiyon|arama|favoriler)(\/|$)/;
+export const nativeScrollRoute = () => NATIVE_ROUTES.test(location.pathname);
 
 /** Seconds per wheel glide (K-265: Nakkaş 1.7; 1.5 keeps the weight but answers a little faster). */
 export const LENIS_DURATION = 1.5;
@@ -58,7 +67,7 @@ export function startSmoothScroll(): () => void {
 
   const onClick = (e: MouseEvent) => {
     if (!lenis || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if (locked()) return; // Lenis is stopped (drawer/dialog/mega menu): leave the anchor to the browser
+    if (locked() || nativeScrollRoute()) return; // Lenis is stopped (drawer/dialog/mega menu): leave the anchor to the browser
     const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>("a[href*='#']");
     if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
     const url = new URL(a.href, location.href);
@@ -80,15 +89,15 @@ export function startSmoothScroll(): () => void {
 
   const create = async () => {
     creating = true;
-    let mods: [typeof import("lenis"), Awaited<ReturnType<typeof loadGsap>>];
+    let mods: [typeof import("lenis"), Awaited<ReturnType<typeof loadGsapCore>>];
     try {
-      mods = await Promise.all([import("lenis"), loadGsap()]);
+      mods = await Promise.all([import("lenis"), loadGsapCore()]);
     } catch {
       return; // chunk failed (offline, deploy swap): stay on native scrolling; the next sync() retries
     } finally {
       creating = false;
     }
-    const [{ default: LenisCtor }, { gsap, ScrollTrigger }] = mods;
+    const [{ default: LenisCtor }, { gsap }] = mods;
     if (!alive || lenis || !wanted()) return;
     // Penta / Nakkaş feel (K-265): duration-based glide (Nakkaş uses duration 1.7) with Lenis' default expo-out easing.
     const l = new LenisCtor({
@@ -96,12 +105,36 @@ export function startSmoothScroll(): () => void {
       allowNestedScroll: true,
       respectReducedMotion: false, // K-264: the site tier (html[data-motion]) decides, not the OS setting
       stopInertiaOnNavigate: true,
-      prevent: (node) => node.matches(NATIVE),
+      prevent: (node) => nativeScrollRoute() || node.matches(NATIVE),
     });
-    const tick = (t: number) => l.raf(t * 1000);
-    l.on("scroll", ScrollTrigger.update);
-    // P-10: prioritized tick: Lenis scrolls before the GSAP tweens of the same frame write styles (no forced recalc)
-    gsap.ticker.add(tick, false, true);
+    // K-297: the Lenis tick sleeps when nothing glides. A ticker callback every frame kept the main thread ~20 % busy at
+    // 4x CPU with the page standing still. Every glide (wheel, anchor, motionScrollTo) goes through l.scrollTo — also
+    // Lenis' own wheel handler — so wrapping it is the only wake-up needed; native scroll events never need the tick.
+    let awake = false;
+    let still = 0;
+    const tick = (t: number) => {
+      l.raf(t * 1000);
+      if (l.isScrolling === "smooth") still = 0;
+      else if (++still > 10) {
+        awake = false;
+        gsap.ticker.remove(tick);
+      }
+    };
+    const wake = () => {
+      still = 0;
+      if (awake) return;
+      awake = true;
+      l.time = 0; // first frame after a sleep advances by 0 ms, not by the whole sleep
+      // P-10: prioritized tick: Lenis scrolls before the GSAP tweens of the same frame write styles (no forced recalc)
+      gsap.ticker.add(tick, false, true);
+    };
+    const scrollTo = l.scrollTo.bind(l);
+    l.scrollTo = ((...args: Parameters<Lenis["scrollTo"]>) => {
+      wake();
+      return scrollTo(...args);
+    }) as Lenis["scrollTo"];
+    l.on("scroll", scrollTriggerUpdate);
+    wake();
     gsap.ticker.lagSmoothing(0);
     document.addEventListener("click", onClick);
     lenis = l;

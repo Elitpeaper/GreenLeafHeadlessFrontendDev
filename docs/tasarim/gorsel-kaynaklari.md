@@ -118,6 +118,20 @@ Elenen ve neden (tekrar aranmasın): ahşap tarak (oyma marka yazısı + logo), 
 
 Toplam (v1 + v2): 76 slot · 78 webp dosyası.
 
+## v3 eki — cilt tipi sayfaları (2026-11-22)
+`/cilt-tipine-gore/{tip}` sayfalarının her biri kendi hero fotoğrafını alır (önceden 5'i de `skinFinder.hero`). Slot `skinFinder.type.<tip>`; slot yoksa sayfa `skinFinder.hero`'ya düşer. Hepsi 1200×1500 (hero ile aynı 4:5), sharp `attention` kırpımı, webp q72, 32×40 bulanık yer tutucu. Lisans her yeni fotoğrafın sayfasında 2026-11-22'de "Free to use under the Unsplash License" olarak doğrulandı (Unsplash+ yok). Yazı/logo/yüz yok. `kuru` ve `normal` mevcut `skinFinder.texture.aloe` / `.dewy` fotoğraflarının aynı kaynaktan dikey kırpımıdır (lisans satırları yukarıda).
+Gerekçe (tip → imge): kuru = aloe (nem/jel çağrışımı), yağlı = taze çay yaprağı (mat, ferah denge), karma = iki tonlu benekli yaprak (iki dokulu cilt), normal = su damlalı yaprak (dengeli nem), hassas = güneşte papatya (yumuşaklık; tedavi iddiası yok, yalnız atmosfer).
+
+| Dosya | Slot | Kaynak (fotoğraf sayfası) | Fotoğrafçı | Lisans | Yayın | Boyut | Alt metin |
+|---|---|---|---|---|---|---|---|
+| `skin-type-kuru.webp` | `skinFinder.type.kuru` | https://unsplash.com/photos/4dtAkW1IEjA | Polina Grishma (@polina_grishma) | [Unsplash License](https://unsplash.com/license) | 2023-12-12 | 1200×1500 · 22 KB | Işıkla aydınlanan taze aloe vera yaprakları |
+| `skin-type-yagli.webp` | `skinFinder.type.yagli` | https://unsplash.com/photos/ZsfmwFv-XOY | Akash Kannan (@akss__) | [Unsplash License](https://unsplash.com/license) | 2021-01-18 | 1200×1500 · 42 KB | Sisli bir bahçede güneşte parlayan taze çay yaprakları |
+| `skin-type-karma.webp` | `skinFinder.type.karma` | https://unsplash.com/photos/c_bpAJ8BYww | Ichsan Chairul (@__humanbean) | [Unsplash License](https://unsplash.com/license) | 2026-07-23 | 1200×1500 · 63 KB | Benekli ışıkta yeşil ve krem desenli iri yapraklar |
+| `skin-type-normal.webp` | `skinFinder.type.normal` | https://unsplash.com/photos/G86MS2ZsiJA | dan carlson (@dan_carl5on) | [Unsplash License](https://unsplash.com/license) | 2015-11-04 | 1200×1500 · 78 KB | Koyu yeşil yaprak yüzeyinde irili ufaklı su damlaları |
+| `skin-type-hassas.webp` | `skinFinder.type.hassas` | https://unsplash.com/photos/c1Xwv4kCyCo | R. G (@bored_mongoose) | [Unsplash License](https://unsplash.com/license) | 2025-08-15 | 1200×1500 · 37 KB | Güneş ışığında beyaz taç yapraklı papatyalar |
+
+Toplam (v1–v3): 81 slot · 83 webp dosyası.
+
 ## Mood referansları (yalnız ilham — indirilmez, barındırılmaz)
 Bu bağlantılardaki görsellerin telif hakkı sahiplerine aittir. Yalnız yön tartışması için listelenir (K-102).
 - Pinterest araması: sunlit leaves backlight blue sky — https://www.pinterest.com/search/pins/?q=sunlit%20leaves%20backlight%20blue%20sky
@@ -132,3 +146,8 @@ Bu bağlantılardaki görsellerin telif hakkı sahiplerine aittir. Yalnız yön 
 - Resmî Greenleaf mağaza (marka rengi ve ikon dili) — https://global.green-leaf.shop
 
 Eksik kalan brandbook motifi: "kalp biçimli yaprak tacı" ve "çimen üstünde cam küre" için brandbook yönüne uyan (güneşli, yeşil, bej olmayan) lisanslı fotoğraf bulunamadı. Bulunan cam küre fotoğrafları gün batımı/bej tonluydu ve elendi.
+
+## Marka logoları (K-307, 2026-11-24)
+Kaynak: resmî Greenleaf sitesi greenleaf-global.com ana sayfasındaki marka şeridi (orijinal boyut dosyaları, `-brands` küçük önizleme eki olmadan). Kullanım: K-102 (1) resmî Greenleaf görselleri. Logolar değiştirilmez; yalnız beyaz kenar boşluğu kırpılır, webp'ye çevrilir, yükseklik ≤ 160 px.
+- Üretim: `node scripts/brands/build-logos.mjs` (girdi `.cache/brands/big/`, çıktı `public/images/brands/*.webp` + `data/content/brand-logos.json`, her kayıtta kaynak URL)
+- 14 marka: Greenleaf, Carich, Sealuxe, iLiFE, Kardli, Nilrich, Marvisia, Yibeile, Maiweis, Pink Point, Blue Point, Yue Zhonggui, Jing Hu Xi, Miao Rou

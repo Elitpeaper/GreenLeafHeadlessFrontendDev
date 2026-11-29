@@ -18,6 +18,7 @@ export { NumberTicker } from "./NumberTicker";
 export { WordReveal } from "./WordReveal";
 export { Marquee } from "./Marquee";
 export { RecolorZone } from "./RecolorZone";
+export { TintBackdrop } from "./TintBackdrop";
 export { BrandLoader } from "./BrandLoader";
 export { PageLoading, ListingLoading, ProductLoading } from "./RouteLoading";
 export { SvgInteract } from "./SvgInteract";

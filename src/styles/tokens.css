@@ -1,52 +1,5 @@
 /* AUTO-GENERATED from docs/tasarim/tokens.json by scripts/tokens/build-tokens.mjs — do not edit. */
 
-/* Hover-recolor accent vars (K-066): registered so CSS can transition them. Unsupported browsers swap instantly. */
-@property --accent-soft {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #F1F8EE;
-}
-@property --accent-line {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #D5EFC9;
-}
-@property --accent-decor {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #4EAE36;
-}
-@property --accent-decor-2 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #30A8D7;
-}
-@property --accent-decor-3 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #86B726;
-}
-@property --accent-text {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #2F7A22;
-}
-@property --stripe-1 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #4EAE36;
-}
-@property --stripe-2 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #86B726;
-}
-@property --stripe-3 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #30A8D7;
-}
-
 /* Variant for the full motion layer (K-190): html[data-motion="on"] is set by the motion runtime, incl. the
    ?motion=full preview switch. Use motion-on:hover:-translate-y-1 for movement; colour transitions need no variant (K-231). */
 @custom-variant motion-on (&:where(html[data-motion="on"] *));
@@ -330,17 +283,6 @@
   --stripe-2: #E9CF8A;
   --stripe-3: #0F3B22;
   --accent-gradient: linear-gradient(115deg, #8A6A1F 0%, #C9A24B 28%, #F3E7C4 50%, #D9B45A 68%, #8A6A1F 100%);
-}
-
-/* Recolor zone: transitions only the registered accent vars. Timing knobs belong to hareket-tasarimcisi. */
-[data-accent-zone] {
-  transition-property: --accent-soft, --accent-line, --accent-decor, --accent-decor-2, --accent-decor-3, --accent-text, --stripe-1, --stripe-2, --stripe-3;
-  transition-duration: var(--recolor-duration, 420ms);
-  transition-timing-function: var(--recolor-ease, var(--ease-standard));
-}
-/* K-231: colour changes stay smooth (~0.25 s) in the reduced tier too; only position/scale motion is removed (K-264: site tier). */
-html:not([data-motion="on"]) [data-accent-zone] {
-  transition-duration: var(--recolor-duration-reduced, 250ms);
 }
 
 /* v1.3 responsive token values (mobile-first; md = 768px). */

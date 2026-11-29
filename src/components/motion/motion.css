@@ -1104,6 +1104,61 @@ html[data-motion="on"] [data-product-card] [data-motion~="card-media"] {
   }
 }
 
+/* K-303: vanilla-tilt writes `transform` on the image tile on every mousemove and sets its own transition for the
+   enter/leave glide; the K-231 base 250 ms transform transition would lag every write, so the tile gets none. */
+[data-product-card] [data-card-tile] {
+  transition: opacity 0.3s ease;
+}
+/* K-272 glare + depth (cursor glare position = vanilla-tilt tiltChange in card-tilt.ts, K-298) */
+[data-card-glare] {
+  inset: -50%;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0.5), transparent 29%);
+  translate: 0 -25%;
+  transition: opacity 0.3s ease;
+}
+/* K-288: the shadow layer is the card root's ::before (no wrapper/span), sized like the 4:5 tile (--card-pad = plate inset) */
+[data-card-shadow]::before {
+  content: "";
+  position: absolute;
+  inset-inline: var(--card-pad, 0px);
+  top: var(--card-pad, 0px);
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-tile, 1.75rem);
+  pointer-events: none;
+  box-shadow:
+    0 30px 50px -24px color-mix(in srgb, var(--accent-deep, #14482f) 55%, transparent),
+    0 12px 22px -14px rgb(20 40 25 / 0.3);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+/* one-shot sweep = the glare layer's ::after (the glare is already 2x the tile, so its width-% band matches the old sweep) */
+[data-card-glare]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.55) 50%, transparent 60%);
+  translate: -100% 0;
+}
+@keyframes gl-card-sweep {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 100% 0;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-product-card]:hover [data-card-glare] {
+    opacity: 1;
+  }
+  html[data-motion="on"] [data-product-card]:hover [data-card-glare]::after {
+    animation: gl-card-sweep 900ms var(--motion-ease-in-out);
+  }
+  [data-product-card]:hover::before {
+    opacity: 1;
+  }
+}
 /* K-288: detail reveal rests slightly low and faded (hover rules above lift it) */
 [data-motion~="card-reveal"] {
   opacity: 0;
@@ -1238,54 +1293,33 @@ html[data-motion="on"] footer :where(nav, [data-footer-links]) a {
   }
 }
 
-/* ---------------------------------------------------------------- hover recolor made visible (K-066 / K-171) */
-/* Zones get a wash (radial tint in the active palette) and a top stripe that draws in; the header gets a wash
-   under its content. Only opacity/scale move; colours come from the registered --accent-* vars. */
-[data-accent-zone]:not([data-accent-zone="manual"]) {
-  isolation: isolate;
-}
-[data-accent-zone="showcase"]::before,
-#header-accent[data-accent-zone]::before {
-  content: "";
+/* ---------------------------------------------------------------- K-297 cheap hover tint (lib/motion/tint-zone.ts) */
+/* Showcases and the mega menu panel (mirrored on #header-accent). Replaces the @property accent recolor (removed). */
+/* One contained backdrop per zone, two colour layers; the colour is set on the hidden layer (one paint), then only
+   opacity cross-fades (compositor). Nothing inherits or animates a custom property; text, cards, CTA never change. */
+[data-tint-bg] {
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  contain: strict;
+}
+[data-tint-layer] {
+  position: absolute;
+  inset: 0;
   opacity: 0;
   background:
-    radial-gradient(60% 90% at 85% 0%, color-mix(in srgb, var(--accent-decor) 30%, transparent), transparent 70%),
-    radial-gradient(50% 80% at 5% 100%, color-mix(in srgb, var(--accent-decor-2) 18%, transparent), transparent 70%);
+    radial-gradient(60% 90% at 85% 0%, color-mix(in srgb, var(--tint, transparent) 26%, transparent), transparent 70%),
+    radial-gradient(50% 80% at 5% 100%, color-mix(in srgb, var(--tint, transparent) 14%, transparent), transparent 70%);
+  transition: opacity 250ms linear;
 }
-#header-accent[data-accent-zone]::before {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--accent-decor) 16%, transparent), color-mix(in srgb, var(--accent-decor-3) 10%, transparent) 60%, transparent);
-}
-[data-accent-zone="showcase"]::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 5px;
-  pointer-events: none;
-  background: linear-gradient(90deg, var(--stripe-1) 0 50%, var(--stripe-2) 50% 74%, var(--stripe-3) 74%);
-  scale: 0 1;
-  transform-origin: left center;
-}
-:is([data-accent-zone="showcase"], #header-accent)[data-accent-active]::before {
+[data-tint-layer][data-on] {
   opacity: 1;
 }
-[data-accent-zone="showcase"][data-accent-active]::after {
-  scale: 1 1;
-}
-html[data-motion] :is([data-accent-zone="showcase"], #header-accent)::before {
-  transition-property: opacity;
-  transition-duration: var(--recolor-duration, 480ms);
-  transition-timing-function: var(--recolor-ease, var(--motion-ease-standard));
-}
-html[data-motion="on"] [data-accent-zone="showcase"]::after {
-  transition: scale 600ms var(--motion-ease-out-expo);
-}
-/* full tier forced by ?motion=full keeps the colour transition even when the OS asks for reduced motion */
-html[data-motion="on"][data-motion-forced] [data-accent-zone] {
-  transition-duration: var(--recolor-duration, 420ms);
+@media (prefers-contrast: more), (forced-colors: active) {
+  [data-tint-bg] {
+    display: none;
+  }
 }
 
 /* ---------------------------------------------------------------- brand loader (K-170); loading indicators may loop */
@@ -1638,7 +1672,7 @@ html[data-motion="on"] [class~="shadow-tile"]:is(:focus-visible, :has(:focus-vis
   :where(
       a, button, summary, label, input, select, textarea,
       [role="button"], [role="link"], [role="tab"], [role="menuitem"], [role="option"], [role="switch"], [role="checkbox"], [role="radio"],
-      [data-product-card], [data-card-tile], [data-motion], [data-motion-part], [data-svg-interact], [data-svg-part], [data-accent], [data-accent-trigger],
+      [data-product-card], [data-card-tile], [data-motion], [data-motion-part], [data-svg-interact], [data-svg-part],
       [class*="hover:"], [class*="focus"], [class*="active:"], [class*="aria-"], [class*="data-["], [class*="open:"], [class*="checked:"], [class*="peer-"],
       [class~="rounded-pill"], [class~="rounded-tile"], [class~="rounded-card"], [class~="shadow-tile"], [class~="shadow-card"],
       [class~="shadow-card-on-forest"], [class*="chip"]
@@ -1655,30 +1689,20 @@ html[data-motion="on"] [class~="shadow-tile"]:is(:focus-visible, :has(:focus-vis
    always with the 250 ms transition. This replaces every "instant" switch of v2 (K-190 / K-159). */
 html:not([data-motion="on"]) [data-motion~="card"] [data-motion-part="band"],
 html:not([data-motion="on"]) :is(a, button):is([data-motion~="underline"], [data-motion~="H7"], [data-motion~="F3"])::after,
-html:not([data-motion="on"]) :is([data-motion~="underline"], [data-motion~="H7"], [data-motion~="F3"]) a::after,
-html:not([data-motion="on"]) [data-accent-zone="showcase"]::after {
+html:not([data-motion="on"]) :is([data-motion~="underline"], [data-motion~="H7"], [data-motion~="F3"]) a::after {
   scale: none;
   opacity: 0;
   transition: var(--motion-t-paint);
 }
 html:not([data-motion="on"]) [data-motion~="card"]:has(:focus-visible) [data-motion-part="band"],
 html:not([data-motion="on"]) :is(a, button):is([data-motion~="underline"], [data-motion~="H7"], [data-motion~="F3"]):is(:hover, :focus-visible)::after,
-html:not([data-motion="on"]) :is([data-motion~="underline"], [data-motion~="H7"], [data-motion~="F3"]) a:is(:hover, :focus-visible, [aria-current="page"])::after,
-html:not([data-motion="on"]) [data-accent-zone="showcase"][data-accent-active]::after {
+html:not([data-motion="on"]) :is([data-motion~="underline"], [data-motion~="H7"], [data-motion~="F3"]) a:is(:hover, :focus-visible, [aria-current="page"])::after {
   opacity: 1;
 }
 @media (hover: hover) and (pointer: fine) {
   html:not([data-motion="on"]) [data-motion~="card"]:hover [data-motion-part="band"] {
     opacity: 1;
   }
-}
-html:not([data-motion="on"]) [data-accent-zone="showcase"]::after {
-  transition: opacity var(--recolor-duration, 480ms) var(--recolor-ease, var(--motion-ease-standard));
-}
-/* recolor: the gentle tier uses the same zone timing as the full tier (colour only, never instant); feeds the
-   tokens.css reduced-motion hook --recolor-duration-reduced */
-html:not([data-motion="on"]) :is([data-accent-zone], #header-accent) {
-  --recolor-duration-reduced: var(--recolor-duration, 420ms);
 }
 html:not([data-motion="on"]) :is([data-motion~="ring"], [data-motion~="M-8"]) [data-motion-part="ring"],
 html:not([data-motion="on"]) :is([data-motion~="morph"], [data-motion~="H2"]) :is([data-motion-part="grid"], [data-motion-part="close"]),
@@ -1687,7 +1711,6 @@ html:not([data-motion="on"]) :is([data-motion~="added"], [data-motion~="M-12"]) 
 html:not([data-motion="on"]) :is([data-motion~="lift"], [data-motion~="M-21"], [data-motion~="F4"], [data-motion~="card"])::after,
 html:not([data-motion="on"]) :is([data-motion~="compact"], [data-motion~="H6"])::after,
 html:not([data-motion="on"]) :is([data-motion~="compact"], [data-motion~="H6"]) > [data-motion-part="main"]::after,
-html:not([data-motion="on"]) [data-product-card] [data-card-tile]::after,
 html:not([data-motion="on"]) [data-svg-interact] [data-svg-part="glow"] {
   scale: none;
   rotate: none;
@@ -1856,10 +1879,12 @@ html.lenis body {
 
 /* ######################################################################## v5 (K-264, K-265, K-271, K-272) ######## */
 /* K-264: html[data-motion="on"] is now the DEFAULT tier (OS setting ignored); "reduced" = visitor's footer choice.
-   GSAP scenes live in lib/motion/fx.ts (SplitText, smart header, ring, band parallax, scroll SVG, tilt, magnets)
+   GSAP scenes live in lib/motion/fx.ts (SplitText, ring, band parallax, scroll SVG, magnets); card tilt = vanilla-tilt (card-tilt.ts, K-298)
    and components/motion/PinStage.tsx (Ravena scene). Hover base timing follows Penta: .3s ease. */
 
-/* ---------------------------------------------------------------- K-272 quick add / "Ürünü incele": round -> pill */
+/* K-297: the GSAP card tilt + glare + sweep are removed (tilt is vanilla-tilt now, K-298); the quick-add pill stays (K-296). */
+
+/* ---------------------------------------------------------------- K-272 / K-296 quick add / "Ürünü incele": the round button spins and opens into a pill */
 /* [data-qa-pill] is a clip window behind the round button; its inner pill waits under the button (translated right by
    its own width minus the button) and slides out to the left. Transform + opacity only. */
 [data-qa-pill] {
@@ -1929,69 +1954,20 @@ html[data-motion="on"] [data-qa-round] {
   }
 }
 
-/* ---------------------------------------------------------------- K-272 card: tilt (fx.ts) + glare + sweep + deep shadow */
-/* Compositor-only hover (P-02 / K-288 card pass): nothing on the tilting tile repaints per frame.
-   - glare: a 2x layer with a FIXED radial gradient, slid with translate by fx.ts (was a per-move gradient repaint)
-   - depth: [data-card-shadow] under the tile is pre-painted, only its opacity moves (was a box-shadow transition)
-   - will-change only while hovered; no filter/backdrop-filter animates inside the tile */
-[data-card-glare] {
-  inset: -50%;
-  opacity: 0;
-  background: radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0.5), transparent 29%);
-  translate: 0 -25%;
-  transition: opacity 0.3s ease;
+/* K-296: the bag icon turns once while the pill opens (transform only) */
+html[data-motion="on"] [data-qa] > button > svg {
+  transition: rotate 520ms var(--motion-ease-out-expo);
 }
-/* K-288: the shadow layer is the card root's ::before (no wrapper/span), sized like the 4:5 tile (--card-pad = plate inset) */
-[data-card-shadow]::before {
-  content: "";
-  position: absolute;
-  inset-inline: var(--card-pad, 0px);
-  top: var(--card-pad, 0px);
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius-tile, 1.75rem);
-  pointer-events: none;
-  box-shadow:
-    0 30px 50px -24px color-mix(in srgb, var(--accent-deep, #14482f) 55%, transparent),
-    0 12px 22px -14px rgb(20 40 25 / 0.3);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-/* one-shot sweep = the glare layer's ::after (the glare is already 2x the tile, so its width-% band matches the old sweep) */
-[data-card-glare]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.55) 50%, transparent 60%);
-  translate: -100% 0;
-}
-@keyframes gl-card-sweep {
-  from {
-    translate: -100% 0;
+@container card (min-width: 150px) {
+  @media (hover: hover) and (pointer: fine) {
+    html[data-motion="on"] [data-product-card]:hover [data-qa] > button > svg {
+      rotate: -360deg;
+    }
   }
-  to {
-    translate: 100% 0;
+  html[data-motion="on"] [data-qa] > button:focus-visible > svg {
+    rotate: -360deg;
   }
 }
-@media (hover: hover) and (pointer: fine) {
-  [data-product-card]:hover [data-card-glare] {
-    opacity: 1;
-  }
-  html[data-motion="on"] [data-product-card]:hover [data-card-glare]::after {
-    animation: gl-card-sweep 900ms var(--motion-ease-in-out);
-  }
-  [data-product-card]:hover::before {
-    opacity: 1;
-  }
-  html[data-motion="on"] [data-product-card]:hover :is([data-card-tile], [data-card-glare]) {
-    will-change: transform;
-  }
-}
-/* the tile is GSAP-driven (tilt writes transform every tick): no transform transition on it, or every write would start and
-   cancel a 250 ms K-231 transition (same trap as P-07). Its shadow no longer changes (see [data-card-shadow]). */
-[data-product-card] [data-card-tile] {
-  transition: opacity 0.3s ease; /* overrides the K-231 base list: no transform transition on the tile */
-}
-
 /* ---------------------------------------------------------------- K-272 links, tiles, menus, footer (.3s ease, Penta) */
 [data-link-draw] {
   position: relative;
@@ -2087,9 +2063,26 @@ html[data-motion="on"] [data-split-wait] {
   translate: 1.25rem 0;
 }
 
-/* ---------------------------------------------------------------- scroll-top ring (MotionRoot; progress = fx.ts DrawSVG) */
+/* ---------------------------------------------------------------- scroll-top ring (MotionRoot) */
+/* K-297: progress is a CSS scroll-driven animation (no ScrollTrigger, no JS). r = 25 -> circumference 157.08.
+   Browsers without animation-timeline keep the full ring (as in the gentle tier). */
 [data-scroll-ring] {
   display: none;
+}
+@supports (animation-timeline: scroll()) {
+  html[data-motion="on"] [data-scroll-ring-bar] {
+    stroke-dasharray: 157.08;
+    animation: scroll-ring-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes scroll-ring-progress {
+  from {
+    stroke-dashoffset: 157.08;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 @media (min-width: 1024px) {
   [data-scroll-ring] {

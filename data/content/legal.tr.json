@@ -1,0 +1,4 @@
+{
+ "_note": "K-311 legal texts. One entry per slug (see src/app/(magaza)/yasal/[slug]/page.tsx): { \"updated\": \"YYYY-MM-DD\", \"sections\": [{ \"id\": \"veri-sorumlusu\", \"title\": \"...\", \"paragraphs\": [\"...\"] }] }. A slug without an entry shows the 'Çok yakında' panel. Texts come from icerik-editoru after expert review (K-019).",
+ "texts": {}
+}

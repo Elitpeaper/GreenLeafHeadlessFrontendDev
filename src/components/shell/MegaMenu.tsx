@@ -6,13 +6,14 @@
  * search input opens it (HeaderSearch owns `open`); typing 2+ characters hands the space to the instant results.
  * 4 zones: roots (left) · sub-category image tiles + text list (centre) · featured product + promo (right).
  * - Panels stay in the DOM once mounted (links crawlable); inactive roots are `hidden`, so lazy images load on demand.
- * - Hover-recolor zone Z1 on the panel, linked to header Z2 (#header-accent).
+ * - Hover tint zone Z1 on the panel, mirrored on header Z2 (#header-accent). K-297: opacity cross-fade of two backdrop
+ *   layers (TintBackdrop + lib/motion/tint-zone.ts); no accent custom property is animated on the header subtree.
  * - Esc / pointerdown outside `containerRef` (capsule + panel) closes it.
  * Motion hooks: data-motion="mega-panel" | "mega-tiles" | "mega-root-bar", data-state on the panel.
  */
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useId, useRef, useState, type RefObject } from "react";
-import { useAccentZone } from "@/lib/theme/useAccentZone";
+import { TintBackdrop } from "@/components/motion/TintBackdrop";
 import { useT } from "@/lib/ui-text/client";
 import { useMenuRoots } from "./menu-media";
 import type { MenuRootNav } from "./menu-model";
@@ -41,7 +42,6 @@ export function MegaMenu({
   const timers = useRef<{ root?: number }>({});
   const rootList = useRef<HTMLUListElement>(null);
   const panelId = useId();
-  const { ref: zoneRef } = useAccentZone<HTMLDivElement>({ intentDelay: 120, releaseDelay: 200, linkedIds: ["header-accent"], disabled: !open });
 
   if (open && !mounted) setMounted(true); // lazy body mounts on first open (render-time derive, no effect)
   const fullRoots = useMenuRoots(roots, mounted);
@@ -96,16 +96,17 @@ export function MegaMenu({
       {open && <div aria-hidden="true" className="absolute inset-x-0 top-full h-dvh bg-ink/30" data-motion="mega-scrim" />}
 
       <div
-        ref={zoneRef}
         id={panelId}
         role="region"
         aria-label={t("megaMenu.title")}
-        data-accent-zone=""
+        data-tint-zone="menu"
+        data-tint-link="header-accent"
         data-motion="mega-panel"
         data-state={open ? "open" : "closed"}
         hidden={!open}
-        className="absolute inset-x-0 top-full border-t border-line bg-surface shadow-overlay"
+        className="absolute inset-x-0 top-full isolate border-t border-line bg-surface shadow-overlay"
       >
+        <TintBackdrop />
         {mounted && (
           <MegaMenuPanel
             roots={fullRoots}

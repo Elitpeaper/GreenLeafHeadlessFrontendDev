@@ -1,6 +1,6 @@
 import { motionBootScript } from "@/lib/motion/boot";
 import { t } from "@/lib/ui-text";
-import { BrandLoader } from "./BrandLoader";
+import { ForestCurtain } from "./ForestCurtain";
 import { MotionRuntime } from "./MotionRuntime";
 
 /**
@@ -8,7 +8,7 @@ import { MotionRuntime } from "./MotionRuntime";
  *   <body><MotionRoot />…</body>
  * - inline boot script: html[data-motion] before first paint (K-264: full by default / visitor's "Hareketi azalt" / off)
  * - runtime island: reveals, counters, tabs, smart header, hover recolor, interactive SVG, Lenis, GSAP scenes (fx.ts)
- * - navigation loader (K-170): branded overlay shown only while a client navigation takes longer than 150 ms
+ * - loading screen (K-308): forest curtain + logo on the first load of the session and on slow client navigations
  * - scroll-top ring (Penta): appears after half a viewport, its ring fills with the page progress (GSAP scrub in fx.ts);
  *   a plain link to #icerik, so it works without JS; the runtime glides it with Lenis and moves focus.
  */
@@ -17,16 +17,7 @@ export function MotionRoot() {
     <>
       <script dangerouslySetInnerHTML={{ __html: motionBootScript }} />
       <MotionRuntime />
-      <div data-nav-loader="" aria-hidden="true">
-        <span data-nav-loader-part="bar">
-          <span className="bg-brand-green" />
-          <span className="bg-brand-lime" />
-          <span className="bg-brand-blue" />
-        </span>
-        <span data-nav-loader-part="pill">
-          <BrandLoader size="sm" />
-        </span>
-      </div>
+      <ForestCurtain />
       <a
         href="#icerik"
         data-motion="backtop"

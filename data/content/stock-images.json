@@ -5,8 +5,9 @@
     "basePath": "/images/stock/",
     "license": "Kaynak ve lisans: docs/tasarim/gorsel-kaynaklari.md (K-102)",
     "note": "alt boş bırakılacak dekoratif kullanımlarda (mega menü) bileşen alt=\"\" verir",
-    "updated": "2026-11-17",
-    "note2": "v2 (K-270, 2026-11-17): 50 yeni slot — shelf.*, page.*, about.*, door.* (+ door.*.tall dikey pin fotoğrafları), listing.*, collection.default, promo.mega, blog.cover.*, nature.*, lifestyle.*, texture.*, finder.serum. Yerleşim: docs/tasarim/briefler/fotograf-ve-svg-yerlesim.md"
+    "updated": "2026-11-22",
+    "note2": "v2 (K-270, 2026-11-17): 50 yeni slot — shelf.*, page.*, about.*, door.* (+ door.*.tall dikey pin fotoğrafları), listing.*, collection.default, promo.mega, blog.cover.*, nature.*, lifestyle.*, texture.*, finder.serum. Yerleşim: docs/tasarim/briefler/fotograf-ve-svg-yerlesim.md",
+    "note3": "v3 (2026-11-22): skinFinder.type.{kuru,yagli,karma,normal,hassas} — /cilt-tipine-gore/{tip} hero fotoğrafları (1200×1500); yoksa skinFinder.hero"
   },
   "slots": {
     "home.hero.1": {
@@ -106,6 +107,46 @@
       "height": 800,
       "blurDataURL": "data:image/webp;base64,UklGRg4BAABXRUJQVlA4IAIBAAAwBQCdASogABUAPu1kqk+ppSOiMBgIATAdiWYAA+VbFQggpYrcle0MgCK8J2DjZogHUAD+9hNE7xkVr4feVocw3Q4xMEdqHyFMvz2XinQpaIgfALJ8HFflOZGbQ/nkpRx6lhzuFXonTWGn6qWTJFnOtR2E/wAbpUe7rOr0EUFy9ALLfSn4h7GXNjfTz54f91i2D593KVbcIJ9m/B8hJ6rFNRkzZ8sGpQAZwJ1s51Wh4shrUYhWkU1DmIL82oGuxeOJOUst/F4xod8XYtqBUGLK3FEAUhe2srMt+wf4O4HaezyqNh0nSiN9v3j4F+NzK+PQ8fNCJ8aZli4hgpLo1QgAAAA=",
       "sourceId": "1702416062979-dc44baa952c1"
+    },
+    "skinFinder.type.kuru": {
+      "file": "/images/stock/skin-type-kuru.webp",
+      "alt": "Işıkla aydınlanan taze aloe vera yaprakları",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRlwBAABXRUJQVlA4IFABAACwBgCdASogACgAPu1mpk6ppaMiKq35MB2JaADCmbABbuv5tCstllRvXzrlQHdmNbQTqOtjv2xmPQtWYbGhAAD+/b1Bme17oH/6/PiueHNb3go16rPdMfHX3IOiycl5HfRQeto2VVof2CR3Gaht+OrirvwCE2QMSIKFn4nq7JhcZvfov+SkIS81ztffNSrY2Rh5387aRNZ4yxVaovSja9VjmQVQoPSwjBH+l2XZYykHJU8djz734OuNIVe1i5AtOb86sP62TAzqkyYO7bThc/IsP/Wuqz++b7ALuMU2nxKdOmvw4SuIF85xOuzULjJLEI2gTnZprDBU3ZmCy+2CbDcqligpbSMShRMoY5XZvCPTpUym0ljaFQryWdnEhe9ZnMaZgYulrMSSn53dW+RceJvd9D3ZSkgzRHIMcOAP0PspKChnu1uMuYS5fBJoVKIAAAA=",
+      "sourceId": "1702416062979-dc44baa952c1"
+    },
+    "skinFinder.type.yagli": {
+      "file": "/images/stock/skin-type-yagli.webp",
+      "alt": "Sisli bir bahçede güneşte parlayan taze çay yaprakları",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRhYBAABXRUJQVlA4IAoBAABQBgCdASogACgAPu1mqE2ppaOiMBqqqTAdiWYApxm5BZF3kkkgUQzvs8THAoIsisqF1U936FiNmn6TYAD+1DQ5BtqR+LG1Dz4GbRu6ZqdnNJdPDdH69aW87diSw7Kanf9aEcdrzZK424ZxaP7t+Fzl2Laj03MJgsS3c+mOjNZMVYQICiEZalILrj/v81rHo9ppOYVQD9SIcUMSw5zjvKBcssykXb4oUHYmh4uF1OegzWm6MFb59x6kFU0a1whP9FfSooPcWRwaLqZb0T8+vmv3Wjs+cj+BSBXsqXIeDgLJg4pZAGH1FWURTbAiwIbDWZfe7eCdmo7Gn4NpU4I9aeU2N6q+2kHGigAAAA==",
+      "sourceId": "1610967911716-d1af934d4f6b"
+    },
+    "skinFinder.type.karma": {
+      "file": "/images/stock/skin-type-karma.webp",
+      "alt": "Benekli ışıkta yeşil ve krem desenli iri yapraklar",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRnQBAABXRUJQVlA4IGgBAABwBwCdASogACgAPu1op08ppiMiKqwBMB2JQBYj4T3xJnzd6BvcLcRuPnl9EXXWqWbgdxV3RaxdpTudoUw1peRmcpdBAAD8+xDs7ny2+gp12ptNV+Sde5RYMAU4TWrLwuIetE1dd7eEc7miidrhXJv7+0xIyAyJz5RWxeULr5Kt/2qLuMhEmcXPhymueBgaeuQ1CG2yZ7l4wzqrnDsmg05JAjoR6fxeBHffDdl41gmJHCDeMufA86sfFGhf0M52Ir7MXfOXSyUEOuaw0nLxGtPdagdsg5E3T6+xFXZVT2/3C8rSgO6JLi7RyhWsNUDP6uL9DiGda22clqb69Ya6hRxMPU9F/2WwJIcnXvnzGSB0M42fyEDbJ7I+mGz3djEAR4WnPLN8spX28u/e1EMKmHPBNmmNyNJO7YvI6BDwedZawQo1urELj5secx+YwlJ/0EpajPy0SO9rHzyWnfEv2FyaarmvPoKegAA=",
+      "sourceId": "1784782587723-172392daa727"
+    },
+    "skinFinder.type.normal": {
+      "file": "/images/stock/skin-type-normal.webp",
+      "alt": "Koyu yeşil yaprak yüzeyinde irili ufaklı su damlaları",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRloBAABXRUJQVlA4IE4BAADwBgCdASogACgAPulgqE2pJaQiMAqpIB0JZQDGv2zccPPqggN55rMsaJjMTNFMNEpSnKd+RcZ4EO2Ys7HzSQ8AAP66IG9z7oDiDrftqPKThCvt+AgkJmNFAmwBD4QOARFFaW8POIgw7zNjZZ0zroUwIb1uN2XXb2RZFF58TlJ75pqRZR0tcz2U0LImXYbPiDyunK6k7Pr3jxytnP95TE4B8GNn0DVRgbuSRgAEzs0AfkO3zlr1J+VkGSurRUA/xH/5FX6w8Nv8GV8q2o8CUO5rTagS3ir4LsBqoJSpdn0ORirXqYMAnVOqbkNjIyTiltCRim6HyL5H5Y56H1Ug4adZspUMgrKuK8jb9buKHIT4/R/t5Z+cnRtqxfpyIq2c+M24vyPvd6pfOti7KRM69r6PfAxgVhzD09kDODhh/a1BIgsWWlb03uEJxfRGRwAA",
+      "sourceId": "1446608943998-cbd52b140335"
+    },
+    "skinFinder.type.hassas": {
+      "file": "/images/stock/skin-type-hassas.webp",
+      "alt": "Güneş ışığında beyaz taç yapraklı papatyalar",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRmgBAABXRUJQVlA4IFwBAACwBwCdASogACgAPu1qr08ppiSiKqoBMB2JZAC9i4IvqniljSyzbE3dkQpNefIpQIMddSk0j2ncPwo3vBOjLCxQaF8lMj0AAP79A07ofEfZRo2xwdVmQa0km2p+PvGlLgLL3RU74Csc0WlnYv9ViuUbyOOk7fENlnv1B118mjsW1UPxAyKF2dteu78cncYPr069bfLtxTV2ZqiJIU0ABHenP4bS7ygcp51LfOjB1BQA5+lOzrLaZqa/yuub3N+Bk5tr51U1G5LIFu8pz6oOvNFPNEIH4BSPnpq0njCo03FgsyX0DndYDC8SpbfIBcIp46FV4VnaNYjz7WewgL520Xlbm5w8ArkthN+be94cqaPMbuQnf/fH8g76JX0TmNtt2JZKXfiV5JAspbFUg5ERX4ULswFnE27sFVJcFUlGpGN93gDJNHNz4rDzoAE2N2g1RwqBQ66NHliuzFYmAAA=",
+      "sourceId": "1755279563308-00a85cf5c107"
     },
     "premium.gold.1": {
       "file": "/images/stock/premium-gold-backlit-leaf.webp",

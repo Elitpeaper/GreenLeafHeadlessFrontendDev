@@ -8,7 +8,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Leaf } from "@/components/ui/lucide";
 import type { Availability, CatalogImage, ProductSummary } from "@/lib/catalog/types";
-import { accentTriggerProps } from "@/lib/theme/accent";
 import { accentStyle } from "@/lib/theme/palette";
 import { Badge } from "./Badge";
 import { PriceBlock } from "./Price";
@@ -103,7 +102,7 @@ export function ProductCardMini({
     <Link
       href={p.href}
       onClick={onNavigate}
-      {...accentTriggerProps(p.accent)}
+      // K-297: no data-accent here — product rows never trigger the menu/header recolor
       style={p.accent ? accentStyle(p.accent, ["--accent-soft", "--accent-decor", "--accent-line"]) : undefined}
       className={`group/mini flex min-h-tap items-center gap-3 rounded-md p-2 transition-colors duration-250 hover:bg-surface-muted ${className}`}
     >

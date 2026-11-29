@@ -1,22 +1,20 @@
 import type { CSSProperties, ElementType, HTMLAttributes, ReactNode } from "react";
-import type { RecolorZoneKind } from "@/lib/motion/tokens";
+import { TintBackdrop } from "./TintBackdrop";
 
 /**
- * Hover recolor zone (K-066 / K-075; hover-recolor.md). Server component — the global MotionRuntime handles
- * the events, so no client JS and no hook are needed.
+ * Hover tint zone (K-066 / K-075, rebuilt for K-297; hareket.md §29). Server component — tint-zone.ts (started by the
+ * global MotionRuntime) handles the events, so no client JS and no hook are needed.
  *
- *   <RecolorZone kind="showcase" as="section">         Z3 home showcases
- *     <a {...accentTriggerProps(p.accent)}>…</a>         trigger with palette (data-accent)
- *     <a data-accent-trigger="">…</a>                    paletteless card: returns the zone to the brand theme
+ *   <RecolorZone as="section">                          any area that may tint
+ *     <a {...accentTriggerProps(p.accent)}>…</a>         trigger with palette (data-tint)
  *   </RecolorZone>
- *   <RecolorZone kind="menu" link={["header-accent"]}>  Z1 mega menu panel, mirrored on the header (Z2)
+ *   <RecolorZone link={["header-accent"]}>              mirrored on another element's own <TintBackdrop />
  *
- * Only the 9 registered vars change (RECOLOR_VARS). Timing: lib/motion/tokens.ts › RECOLOR.
- * Off on touch, prefers-contrast: more, forced colours; off under reduced motion unless ?recolorReduced=instant.
- * Already using useAccentZone? Set data-accent-zone="manual" there so the runtime leaves it alone.
+ * Only opacity is animated (two backdrop layers); no custom property is inherited or transitioned.
+ * Off on touch; hidden under prefers-contrast: more / forced colours (motion.css).
  */
 export function RecolorZone({
-  kind = "showcase",
+  kind,
   link,
   as: Tag = "div",
   className,
@@ -24,8 +22,9 @@ export function RecolorZone({
   children,
   ...rest
 }: HTMLAttributes<HTMLElement> & {
-  kind?: RecolorZoneKind;
-  /** ids of elements that mirror the zone (Z1 -> "header-accent") */
+  /** label only (kept for the motion lab): "menu" | "showcase" | … */
+  kind?: string;
+  /** ids of elements that mirror the zone; each needs its own <TintBackdrop /> as first child */
   link?: string[];
   as?: ElementType;
   className?: string;
@@ -33,7 +32,14 @@ export function RecolorZone({
   children: ReactNode;
 }) {
   return (
-    <Tag {...rest} data-accent-zone={kind} data-accent-link={link?.join(" ") || undefined} className={className} style={style}>
+    <Tag
+      {...rest}
+      data-tint-zone={kind ?? ""}
+      data-tint-link={link?.join(" ") || undefined}
+      className={`relative isolate ${className ?? ""}`}
+      style={style}
+    >
+      <TintBackdrop />
       {children}
     </Tag>
   );

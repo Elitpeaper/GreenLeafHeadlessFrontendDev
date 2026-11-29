@@ -1,19 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import type { Swiper } from "swiper";
 import { ChevronLeft, ChevronRight } from "@/components/ui/lucide";
 import { whenHeroIntroDone } from "@/lib/motion";
 import { motionTier, onMotionTier } from "@/lib/motion/preference";
-import "swiper/css";
-import "swiper/css/effect-fade";
-import "swiper/css/a11y";
 
 /**
  * Full-width hero swiper (K-172) on Swiper.js (K-256): fade effect, so the persistent ground + logo (HomeHero, K-243)
  * never move; only each slide's text block + collage cross-fade. Slides are server-rendered children.
  * Autoplay (Swiper Autoplay) starts only after the K-233 entrance (whenHeroIntroDone) and then gives slide 1 its full
- * interval. It pauses on mouse hover (Swiper), keyboard focus inside and hidden tab (Swiper), has a visible pause
+ * interval. K-309: it does NOT pause on mouse hover (the 100vh hero is under the pointer almost all the time, so slides
+ * never changed); it pauses on keyboard focus inside and hidden tab (Swiper), has a visible pause
  * button (WCAG 2.2.2) and never starts under reduced motion. The active dot shows the remaining time
  * (autoplayTimeLeft drives one compositor animation per slide, no per-frame style writes; P-07) and autoplay stops while
  * the hero is off screen (IntersectionObserver). Inactive slides are `inert`. Arrow keys work while focus is inside (not page-wide).
@@ -42,6 +40,13 @@ const dropBar = (ref: BarAnim) => {
 
 const fill = (s: string, n: number, total: number) => s.replace("{n}", String(n)).replace("{total}", String(total));
 
+const CollageReady = createContext(true);
+
+/** K-295: children (a slide's collage) render only when the hero is "full"; slide 1 does not use this (LCP). */
+export function LazyCollage({ children }: { children: ReactNode }) {
+  return useContext(CollageReady) ? <>{children}</> : null;
+}
+
 export function HeroSwiper({ slides, names, labels }: { slides: ReactNode[]; names: string[]; labels: HeroSwiperLabels }) {
   const total = slides.length;
   const root = useRef<HTMLElement>(null);
@@ -56,6 +61,9 @@ export function HeroSwiper({ slides, names, labels }: { slides: ReactNode[]; nam
   const [userPlay, setUserPlay] = useState(false); // explicit "play" while reduced: autoplay only, speed stays gentle
   const [introDone, setIntroDone] = useState(false);
   const [onScreen, setOnScreen] = useState(true);
+  // K-295: slides 2..n keep their text block in the first HTML (it sets the hero height: no CLS) but their collage (SVGs,
+  // photos, packshots) mounts once the hero is idle (entrance done) or on first interaction (LazyCollage).
+  const [full, setFull] = useState(false);
   const barAnim = useRef<{ el: HTMLElement; anim: Animation } | null>(null);
 
   const manual = userPaused || (reduced && !userPlay);
@@ -73,7 +81,13 @@ export function HeroSwiper({ slides, names, labels }: { slides: ReactNode[]; nam
   // K-243: wait for the hero entrance (resolves at once when it does not play: client return, motion off)
   useEffect(() => {
     let live = true;
-    whenHeroIntroDone(root.current).then(() => live && setIntroDone(true));
+    whenHeroIntroDone(root.current).then(() => {
+      if (!live) return;
+      setIntroDone(true);
+      // after the entrance, in an idle slot (never inside the LCP / entrance window)
+      const idle = typeof window.requestIdleCallback === "function" ? window.requestIdleCallback : (cb: () => void) => window.setTimeout(cb, 200);
+      idle(() => live && setFull(true));
+    });
     // K-264: site motion tier (html[data-motion]) is the single gate; the OS setting no longer stops autoplay
     const onTier = () => setReduced(motionTier() !== "on");
     onTier();
@@ -96,7 +110,7 @@ export function HeroSwiper({ slides, names, labels }: { slides: ReactNode[]; nam
         speed: 600,
         rewind: true,
         grabCursor: true,
-        autoplay: { delay: INTERVAL, disableOnInteraction: false, pauseOnMouseEnter: true },
+        autoplay: { delay: INTERVAL, disableOnInteraction: false, pauseOnMouseEnter: false },
         a11y: { itemRoleDescriptionMessage: "slide", slideRole: "group", slideLabelMessage: "" },
         on: {
           init: (sw) => void sw.autoplay.stop(), // started by the effect below, after the K-233 entrance
@@ -170,7 +184,10 @@ export function HeroSwiper({ slides, names, labels }: { slides: ReactNode[]; nam
       aria-roledescription="carousel"
       aria-label={labels.region}
       className="relative z-10"
+      onPointerEnter={() => setFull(true)}
+      onTouchStart={() => setFull(true)}
       onFocus={() => {
+        setFull(true);
         focusIn.current = true;
         if (api.current?.autoplay.running) api.current.autoplay.pause();
       }}
@@ -178,10 +195,11 @@ export function HeroSwiper({ slides, names, labels }: { slides: ReactNode[]; nam
         if (e.currentTarget.contains(e.relatedTarget as Node | null)) return;
         focusIn.current = false;
         const sw = api.current;
-        if (sw?.autoplay.running && sw.autoplay.paused && !sw.el.matches(":hover")) sw.autoplay.resume();
+        if (sw?.autoplay.running && sw.autoplay.paused) sw.autoplay.resume();
       }}
       onKeyDown={onKeyDown}
     >
+      <CollageReady.Provider value={full}>
       <div ref={el} className="swiper">
         <div className="swiper-wrapper">
           {slides.map((sl, i) => (
@@ -191,14 +209,54 @@ export function HeroSwiper({ slides, names, labels }: { slides: ReactNode[]; nam
           ))}
         </div>
       </div>
+      </CollageReady.Provider>
 
       {total > 1 && (
         <div className="pointer-events-none relative z-20 pb-4 md:absolute md:inset-x-0 md:bottom-6 md:pb-0">
-          <div className="mx-auto flex max-w-wide items-center justify-start gap-3 px-gutter md:justify-end">
-            <div className="pointer-events-auto flex items-center gap-1 rounded-pill bg-cream-50 p-1.5 shadow-cta-cream ring-1 ring-cream-200">
+          <div className="mx-auto flex max-w-wide items-end justify-between gap-3 px-gutter md:justify-end">
+            {/* K-309 pagination: "01" + slide name + a progress line that fills with the autoplay time */}
+            <ol className="pointer-events-auto flex min-w-0 flex-1 items-end gap-1 rounded-tile bg-forest-950/70 px-2 py-1.5 ring-1 ring-cream-100/15 md:max-w-[34rem] xl:max-w-[44rem]">
+              {slides.map((_, i) => {
+                const on = i === active;
+                return (
+                  <li key={i} className="min-w-0 flex-1">
+                    <button
+                      type="button"
+                      onClick={() => api.current?.slideTo(i)}
+                      aria-label={fill(labels.goTo, i + 1, total)}
+                      aria-current={on ? "true" : undefined}
+                      className="group flex min-h-11 w-full min-w-0 flex-col justify-center gap-1.5 rounded-md px-2 text-left"
+                    >
+                      <span className="flex min-w-0 items-baseline gap-2">
+                        <span
+                          className={`text-xs font-bold tabular-nums tracking-wide transition-colors duration-250 ${on ? "text-lime-200" : "text-cream-100/55 group-hover:text-cream-100"}`}
+                        >
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span
+                          className={`hidden truncate text-xs font-medium transition-colors duration-250 xl:block ${on ? "text-cream-50" : "text-cream-100/55 group-hover:text-cream-100"}`}
+                        >
+                          {names[i]}
+                        </span>
+                      </span>
+                      {/* K-231: fixed track; state = colour + the remaining-time fill (no width animation) */}
+                      <span className="relative block h-[3px] w-full overflow-hidden rounded-pill bg-cream-100/20">
+                        <span
+                          ref={(el) => {
+                            bars.current[i] = el;
+                          }}
+                          className={`absolute inset-0 origin-left rounded-pill bg-brand-lime transition-none ${i < active || (on && manual) ? "" : "scale-x-0"}`}
+                        />
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+            <div className="pointer-events-auto flex shrink-0 gap-2">
               <button
                 type="button"
-                className="grid size-11 place-items-center rounded-full text-forest-900 transition-colors duration-250 hover:bg-cream-100"
+                className={ctrl}
                 aria-label={manual ? labels.play : labels.pause}
                 aria-pressed={manual}
                 onClick={() => {
@@ -211,35 +269,6 @@ export function HeroSwiper({ slides, names, labels }: { slides: ReactNode[]; nam
               >
                 {manual ? <PlayIcon /> : <PauseIcon />}
               </button>
-              <ol className="flex items-center pr-2">
-                {slides.map((_, i) => (
-                  <li key={i}>
-                    <button
-                      type="button"
-                      onClick={() => api.current?.slideTo(i)}
-                      aria-label={fill(labels.goTo, i + 1, total)}
-                      aria-current={i === active ? "true" : undefined}
-                      className="group grid h-11 w-9 place-items-center px-1"
-                    >
-                      {/* K-231: fixed-width bar (no width animation); state = colour + the remaining-time fill */}
-                      <span
-                        className={`relative block h-1.5 w-full overflow-hidden rounded-pill transition-colors duration-250 ${
-                          i === active ? "bg-green-200" : "bg-line-strong group-hover:bg-ink-muted"
-                        }`}
-                      >
-                        <span
-                          ref={(el) => {
-                            bars.current[i] = el;
-                          }}
-                          className={`absolute inset-0 origin-left rounded-pill bg-green-700 transition-none ${i === active && manual ? "" : "scale-x-0"}`}
-                        />
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <div className="pointer-events-auto hidden gap-2 md:flex">
               <button type="button" className={ctrl} aria-label={labels.prev} onClick={() => api.current?.slidePrev()}>
                 <ChevronLeft size={22} />
               </button>

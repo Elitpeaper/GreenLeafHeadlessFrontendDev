@@ -7,6 +7,7 @@
  *   nav[0].items[0] -> { label, href, soon, external, count?, children? }
  */
 import { SITE_NAV_GROUPS, siteNavDefs, type SiteNavCount, type SiteNavGroupKey } from "@/config/site-nav";
+import { getBusinessNews } from "@/lib/content/business-news";
 import { getCollections } from "@/lib/products";
 import { t } from "@/lib/ui-text";
 
@@ -44,7 +45,9 @@ export async function getSiteNav(): Promise<SiteNavGroup[]> {
     } else if (d.kind === "external") {
       items.push({ id: d.labelKey, label: t(d.labelKey), href: d.href, soon: d.href === null, external: true });
     } else {
-      const soon = typeof d.soon === "function" ? d.soon() : (d.soon ?? false);
+      let soon = typeof d.soon === "function" ? d.soon() : (d.soon ?? false);
+      // K-099: the business section is live when plan data OR visible business-news items exist (kept here: config/ must stay node:test loadable).
+      if (d.labelKey === "siteNav.business" && getBusinessNews() !== null) soon = false;
       items.push({
         id: d.href,
         label: t(d.labelKey),

@@ -82,35 +82,6 @@ export const STAGGER = { step: 60, maxIndex: 8, word: 35, tile: 40 } as const;
 /** Distances (px) — small on purpose; premium = short travel, soft landing. */
 export const DISTANCE = { rise: 24, riseSmall: 8, lift: 4, float: 8, parallax: 24, magnetic: 6 } as const;
 
-/**
- * Hover recolor (K-066, K-075, premium-tema §B4). Delays are JS (scheduler), durations go to
- * --recolor-duration / --recolor-ease on the zone at the moment of change.
- */
-export const RECOLOR = {
-  /** pointer must rest this long on the first card before the zone changes (no flicker on fly-over) */
-  intent: 120,
-  /** zone already coloured: shorter wait when moving card -> card (direct switch, no reset) */
-  switch: 60,
-  /** grace period after leaving the zone / landing on a paletteless card */
-  release: 200,
-  /** timing per zone kind (data-accent-zone value). "" = generic. */
-  zones: {
-    "": { in: 420, out: 560 },
-    /** Z1 mega menu + linked Z2 header: quick UI surface */
-    menu: { in: 320, out: 420 },
-    header: { in: 320, out: 420 },
-    /** Z3 home showcases: large tint, slower = calmer */
-    showcase: { in: 480, out: 640 },
-    /** K-093 preview variants */
-    hero: { in: 480, out: 640 },
-    scene: { in: 480, out: 640 },
-  },
-  easeIn: EASE.standard,
-  easeOut: EASE.inOut,
-} as const;
-
-export type RecolorZoneKind = keyof typeof RECOLOR.zones;
-
 /** IntersectionObserver settings for "on view" motion: fires when the top edge passes 88 % of the viewport. */
 export const VIEW = { rootMargin: "0px 0px -12% 0px", threshold: 0 } as const;
 

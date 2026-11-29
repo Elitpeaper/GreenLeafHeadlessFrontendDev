@@ -42,6 +42,7 @@ export default async function CollectionPage({ params, searchParams }: PageProps
         searchParams={searchParams as Promise<RawSearchParams>}
         hideAvailability={collection.key === "turkiyede-satista" || collection.key === "turkiyeye-yakinda"}
         minForFilters={premium ? 12 : 0}
+        priorityCount={premium ? 0 : 2}
         emptyScope={<EmptyScope title={t("collection.empty.title")} cta={t("collection.empty.cta")} href="/koleksiyon/turkiyede-satista" />}
       />
     </Suspense>
@@ -125,7 +126,7 @@ function PremiumHero({ collection }: { collection: Collection }) {
           <span aria-hidden="true" className="absolute inset-[6%] rounded-full border border-gold-300/30" />
           {hero?.image && (
             <div className="absolute inset-[20%]" data-motion="premium-packshot">
-              <Image src={hero.image.src} alt={hero.image.alt || hero.name} fill priority sizes="(min-width: 768px) 360px, 70vw" className="object-contain mix-blend-multiply" />
+              <Image src={hero.image.src} alt={hero.image.alt || hero.name} fill loading="eager" fetchPriority="high" sizes="(min-width: 768px) 360px, 70vw" className="object-contain mix-blend-multiply" />
             </div>
           )}
           {thumbs.length > 0 && (

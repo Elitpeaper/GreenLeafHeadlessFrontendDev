@@ -1,19 +1,19 @@
 /**
  * MotionRuntime core (client only). One instance per page, mounted by <MotionRoot />.
- * Wires every [data-motion] and [data-accent-zone] element globally with event delegation and shared observers,
+ * Wires every [data-motion] element globally with event delegation and shared observers,
  * so page components need no motion code. Animation itself lives in motion.css (CSS) or WAAPI here;
- * only transform/opacity (individual translate/scale/rotate) and registered colour vars are animated.
+ * only transform/opacity (individual translate/scale/rotate) are animated (K-297: no custom-property animation).
  *
  * Spec: docs/tasarim/hareket.md. Budget: ~5 kB gz (K-097).
  */
-import { applyAccent, clearAccent, recolorSubset } from "@/lib/theme/accent";
 import { primitivesOf, type MotionPrimitive } from "./ids";
 import { motionScrollTo } from "./helpers";
 import type { FxController } from "./fx";
 import { startSmoothScroll } from "./lenis";
+import { startTintZones } from "./tint-zone";
+import { startCardTilt } from "./card-tilt";
 import { prepareSvg, svgHostOf } from "./svg-interact";
-import { decideRecolor, decideRecolorFocus, type RecolorZoneState } from "./recolor-scheduler";
-import { DISTANCE, DURATION, EASE, INPUT_WINDOW, LIMITS, RECOLOR, SCROLL, STAGGER, VIEW, type RecolorZoneKind } from "./tokens";
+import { DISTANCE, DURATION, EASE, INPUT_WINDOW, LIMITS, SCROLL, STAGGER, VIEW } from "./tokens";
 
 const IO_KINDS: ReadonlySet<MotionPrimitive> = new Set<MotionPrimitive>([
   "reveal",
@@ -71,6 +71,8 @@ export function startMotionRuntime(opts: { bootHref?: string } = {}): Cleanup {
     steps.clear();
   });
   cleanups.push(startSmoothScroll()); // K-256: Lenis (lazy chunk), desktop fine pointer + full tier only
+  cleanups.push(startTintZones()); // K-297: cheap showcase tint (opacity cross-fade of one backdrop, no rAF)
+  cleanups.push(startCardTilt()); // K-298: vanilla-tilt on hovered cards only (lazy, fine pointer + full tier)
   // counters/pops of elements mounted after this moment may animate (hydration never pops)
   const liveTimer = window.setTimeout(() => root.setAttribute("data-motion-live", ""), 1200);
   cleanups.push(() => window.clearTimeout(liveTimer));
@@ -593,13 +595,30 @@ export function startMotionRuntime(opts: { bootHref?: string } = {}): Cleanup {
   // ------------------------------------------------------------ navigation loader (K-170)
   // A same-origin link click that has not changed the URL after 150 ms shows the branded overlay (html attribute
   // only, CSS in motion.css). Cleared when the URL changes, on popstate, or after 10 s. Fast (prefetched) moves never show it.
+  // K-308: the forest curtain rises while pending; once the new page is there it lifts (data-nav-leaving). It stays at
+  // least NAV_COVER_MS so a just-started rise is never cut into a flicker.
+  const NAV_COVER_MS = 450;
+  const NAV_LEAVE_MS = 760;
   let navTimer = 0;
   let navWatch = 0;
+  let navLeave = 0;
+  let navShownAt = 0;
   const navDone = () => {
     window.clearTimeout(navTimer);
     window.clearTimeout(navWatch);
-    root.removeAttribute("data-nav-pending");
+    if (!root.hasAttribute("data-nav-pending")) return;
+    const lift = () => {
+      root.removeAttribute("data-nav-pending");
+      root.setAttribute("data-nav-leaving", "");
+      window.clearTimeout(navLeave);
+      navLeave = window.setTimeout(() => root.removeAttribute("data-nav-leaving"), NAV_LEAVE_MS);
+    };
+    const wait = NAV_COVER_MS - (performance.now() - navShownAt);
+    if (wait > 0) navWatch = window.setTimeout(lift, wait);
+    else lift();
   };
+  // K-308: the splash curtain is pure CSS; drop its attribute once it has lifted
+  if (root.hasAttribute("data-splash")) window.setTimeout(() => root.removeAttribute("data-splash"), 2400);
   listen(doc, "click", (e) => {
     if (e.defaultPrevented && !(e.target as Element)?.closest?.("a[href]")) return;
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -611,14 +630,17 @@ export function startMotionRuntime(opts: { bootHref?: string } = {}): Cleanup {
     navDone();
     navTimer = window.setTimeout(() => {
       if (location.href !== from) return;
+      window.clearTimeout(navLeave);
+      root.removeAttribute("data-nav-leaving");
       root.setAttribute("data-nav-pending", "");
-      const started = performance.now();
+      navShownAt = performance.now();
+      const started = navShownAt;
       const watch = () => {
         if (location.href !== from || performance.now() - started > 10000) navDone();
         else navWatch = window.setTimeout(watch, 80);
       };
       watch();
-    }, 150);
+    }, 200);
   });
   listen(window, "popstate" as keyof DocumentEventMap, navDone);
   cleanups.push(navDone);
@@ -676,96 +698,7 @@ export function startMotionRuntime(opts: { bootHref?: string } = {}): Cleanup {
     if (el && !el.contains(e.relatedTarget as Node | null)) el.style.translate = "";
   });
 
-  // ------------------------------------------------------------ hover recolor (K-066 / K-075 / K-093)
-  type ZoneRuntime = RecolorZoneState & { timer?: number };
-  const zones = new WeakMap<HTMLElement, ZoneRuntime>();
-  const live = new Set<HTMLElement>();
-  const stateOf = (z: HTMLElement) => {
-    let s = zones.get(z);
-    if (!s) zones.set(z, (s = { active: null, pending: undefined }));
-    return s;
-  };
-  const recolorAllowed = () => {
-    const mq = (q: string) => matchMedia(q).matches;
-    if (mq("(prefers-contrast: more)") || mq("(forced-colors: active)")) return false;
-    // v2 (K-190) + K-231: full and gentle tier both recolour, always with a smooth transition (never instant)
-    return motionAny() || root.dataset.recolorReduced === "instant";
-  };
-  const zoneOf = (el: Element | null): HTMLElement | null => {
-    const z = el?.closest?.<HTMLElement>("[data-accent-zone]") ?? null;
-    return z && z.dataset.accentZone !== "manual" ? z : null;
-  };
-  const kindOf = (z: HTMLElement): RecolorZoneKind => {
-    const k = z.dataset.accentZone ?? "";
-    return (k in RECOLOR.zones ? k : "") as RecolorZoneKind;
-  };
-  const linked = (z: HTMLElement): HTMLElement[] => {
-    const ids = (z.dataset.accentLink ?? "").split(/\s+/).filter(Boolean);
-    if (root.hasAttribute("data-recolor-header") && kindOf(z) === "showcase") ids.push("header-accent");
-    return ids.map((id) => doc.getElementById(id)).filter((x): x is HTMLElement => !!x && x !== z);
-  };
-  const commit = (z: HTMLElement, key: string | null) => {
-    const s = stateOf(z);
-    s.pending = undefined;
-    s.timer = undefined;
-    const timing = RECOLOR.zones[kindOf(z)];
-    const vars = key ? recolorSubset(safeParse(key)) : null;
-    for (const el of [z, ...linked(z)]) {
-      el.style.setProperty("--recolor-duration", `${vars ? timing.in : timing.out}ms`);
-      el.style.setProperty("--recolor-ease", vars ? RECOLOR.easeIn : RECOLOR.easeOut);
-      if (vars) applyAccent(el, vars);
-      else clearAccent(el);
-    }
-    s.active = vars ? key : null;
-    if (vars) {
-      live.add(z);
-      z.querySelectorAll('[data-motion-part="breathe"]').forEach((b) =>
-        play(b, [{ scale: 1 }, { scale: 1.04, offset: 0.45 }, { scale: 1 }], 640, EASE.inOut),
-      );
-    } else live.delete(z);
-  };
-  const target = (z: HTMLElement, key: string | null, focus: boolean) => {
-    const s = stateOf(z);
-    const t = { intent: RECOLOR.intent, switch: RECOLOR.switch, release: RECOLOR.release };
-    const d = focus ? decideRecolorFocus(s, key, t) : decideRecolor(s, key, t);
-    if (d.type === "keep") return;
-    window.clearTimeout(s.timer);
-    s.timer = undefined;
-    s.pending = undefined;
-    if (d.type === "cancel") return;
-    s.pending = d.target;
-    if (d.delay <= 0) commit(z, d.target);
-    else s.timer = window.setTimeout(() => commit(z, d.target), d.delay);
-  };
-  const triggerKey = (el: Element, z: HTMLElement): string | null | undefined => {
-    const trig = el.closest?.<HTMLElement>("[data-accent],[data-accent-trigger]");
-    if (!trig || !z.contains(trig)) return undefined; // gaps between cards: keep the current colour (no flicker)
-    return trig.getAttribute("data-accent");
-  };
-  listen(doc, "pointerover", (e) => {
-    if (e.pointerType === "touch" || !recolorAllowed()) return;
-    const z = zoneOf(e.target as Element);
-    if (!z) return;
-    const key = triggerKey(e.target as Element, z);
-    if (key !== undefined) target(z, key, false);
-  }, { passive: true });
-  listen(doc, "pointerout", (e) => {
-    if (e.pointerType === "touch") return;
-    const z = zoneOf(e.target as Element);
-    if (z && !z.contains(e.relatedTarget as Node | null)) target(z, null, false);
-  }, { passive: true });
-  listen(doc, "focusin", (e) => {
-    const el = e.target as Element;
-    if (!el.matches?.(":focus-visible") || !recolorAllowed()) return;
-    const z = zoneOf(el);
-    if (!z) return;
-    const key = triggerKey(el, z);
-    if (key !== undefined) target(z, key, true);
-  });
-  listen(doc, "focusout", (e) => {
-    const z = zoneOf(e.target as Element);
-    if (z && !z.contains(e.relatedTarget as Node | null)) target(z, null, false);
-  });
+  // hover recolor (K-066): moved to tint-zone.ts (K-297, opacity cross-fade, no custom-property animation)
 
   // ------------------------------------------------------------ DOM changes (client navigation, conditional UI)
   // P-01: nodes GSAP adds by itself are ignored: ScrollTrigger's pin-spacer (and the pinned element it re-wraps), its
@@ -787,16 +720,9 @@ export function startMotionRuntime(opts: { bootHref?: string } = {}): Cleanup {
         }
       });
     }
-    // a zone removed while coloured (navigation from the mega menu): return linked surfaces to the brand theme
     for (const [host, set] of svgHosts) {
       for (const s of set) if (!s.isConnected) set.delete(s);
       if (!host.isConnected || set.size === 0) svgHosts.delete(host);
-    }
-    for (const z of live) {
-      if (!z.isConnected) {
-        live.delete(z);
-        for (const el of linked(z)) clearAccent(el);
-      }
     }
   });
   cleanups.push(() => mo.disconnect());
@@ -831,10 +757,3 @@ export function startMotionRuntime(opts: { bootHref?: string } = {}): Cleanup {
   };
 }
 
-function safeParse(raw: string): Record<string, string> | null {
-  try {
-    return JSON.parse(raw) as Record<string, string>;
-  } catch {
-    return null;
-  }
-}

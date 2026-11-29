@@ -64,10 +64,11 @@ export const siteNavDefs: readonly SiteNavDef[] = [
   { kind: "collections", group: "alisveris" },
   { kind: "link", group: "alisveris", labelKey: "siteNav.sets", href: "/kategori/setler" },
   { kind: "link", group: "alisveris", labelKey: "siteNav.favorites", href: "/favoriler", count: "favorites" },
+  { kind: "link", group: "alisveris", labelKey: "siteNav.account", href: "/hesap" },
   // Rehber
   { kind: "link", group: "rehber", labelKey: "siteNav.finder", href: "/cilt-tipine-gore", children: SKIN_CHIPS },
   { kind: "link", group: "rehber", labelKey: "siteNav.pv", href: "/pv-nedir" },
-  // K-099: the section renders only with official plan data; until then the row is "Çok yakında" (page still exists).
+  // K-099: "Çok yakında" only while there is neither plan data nor visible business-news items (lib/site-nav.ts also checks getBusinessNews()).
   { kind: "link", group: "rehber", labelKey: "siteNav.business", href: "/pv-nedir#is-firsati", soon: () => businessPlan === null },
   { kind: "link", group: "rehber", labelKey: "siteNav.blog", href: "/blog" },
   { kind: "link", group: "rehber", labelKey: "siteNav.news", href: "/haberler" },

@@ -3,8 +3,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import type { Swiper } from "swiper";
 import { motionTier, onMotionTier } from "@/lib/motion/preference";
-import "swiper/css";
-import "swiper/css/a11y";
 
 /**
  * Card strip on Swiper.js (K-256), the mobile / reduced-tier twin of a <PinStage> (Ravena: ≤ 900 px Swiper,

@@ -91,6 +91,17 @@ export function AccountMenu() {
       </button>
       {open && (
         <div id={id} data-motion="popover" className="absolute right-0 top-full z-(--z-overlay) mt-2 w-72 rounded-lg bg-surface p-4 shadow-overlay ring-1 ring-line">
+          <Link
+            href="/hesap"
+            onClick={() => setOpen(false)}
+            className="mb-3 flex min-h-control items-center justify-between gap-2 rounded-md px-3 font-medium text-ink ring-1 ring-line transition-colors duration-250 hover:bg-green-50 hover:text-green-800"
+          >
+            <span className="inline-flex items-center gap-2">
+              <User size={20} className="text-green-700" />
+              {t("header.account.page")}
+            </span>
+            <span aria-hidden="true">→</span>
+          </Link>
           <p className="text-sm text-ink-muted">{t("header.account.note")}</p>
           <Link
             href="/uye-ol"

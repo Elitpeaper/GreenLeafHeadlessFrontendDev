@@ -8,7 +8,7 @@ import "./motion.css";
 const bootHref = typeof location === "undefined" ? "" : location.href.split("#")[0];
 
 /**
- * Client island of the motion layer: renders nothing, wires every [data-motion] / [data-accent-zone] globally.
+ * Client island of the motion layer: renders nothing, wires every [data-motion] / [data-tint-zone] globally.
  * The runtime itself is a lazy chunk (K-263 budget): it only touches elements after window "load" + an idle slot
  * anyway (hydration rule), so it is imported then. Until it runs nothing is hidden: the reveal CSS waits for
  * html[data-motion-runtime], which the runtime sets. A failed chunk leaves the page static and fully visible.

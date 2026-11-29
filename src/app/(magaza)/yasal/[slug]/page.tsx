@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import legal from "@data/content/legal.tr.json";
 import { ComingSoonPage, type IllustrationKind } from "@/components/coming-soon";
+import { LegalLayout, type LegalText } from "@/components/legal/LegalLayout";
 import { t } from "@/lib/ui-text";
 
 /**
  * SAYFA-HARITASI #15–18 + #22. Until the reviewed texts arrive (icerik-editoru, K-019) every legal page is a
- * K-181 "Çok yakında" page — no draft/expert notes in the UI. When a text lands, render it here per §2.4
- * (title, last updated, table of contents, prose) and keep ComingSoonPage for slugs without text.
+ * K-181 "Çok yakında" page — no draft/expert notes in the UI. K-311: LegalLayout (side nav of all legal pages + help card)
+ * renders a text from data/content/legal.tr.json per §2.4 (title, last updated, table of contents, sections) and keeps
+ * ComingSoonPage for slugs without text.
  */
 const LEGAL_SLUGS = [
   "kvkk-aydinlatma-metni",
@@ -32,6 +35,10 @@ const ILLUSTRATION: Record<LegalSlug, IllustrationKind> = {
 };
 const isLegal = (s: string): s is LegalSlug => (LEGAL_SLUGS as readonly string[]).includes(s);
 
+/** K-311: published texts (data/content/legal.tr.json › texts); a slug without one keeps its coming-soon panel. */
+const TEXTS = (legal as { texts: Partial<Record<LegalSlug, LegalText>> }).texts;
+const READY = new Set<string>(LEGAL_SLUGS.filter((s) => TEXTS[s]?.sections?.length));
+
 export function generateStaticParams() {
   return LEGAL_SLUGS.map((slug) => ({ slug }));
 }
@@ -39,13 +46,16 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/yasal/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   // No text yet → nothing to index (seo-uzmani may flip this per page once texts exist).
-  return isLegal(slug) ? { title: t(`legal.title.${slug}`), robots: { index: false, follow: true } } : {};
+  return isLegal(slug) ? { title: t(`legal.title.${slug}`), robots: { index: READY.has(slug), follow: true } } : {};
 }
 
 export default async function LegalPage({ params }: PageProps<"/yasal/[slug]">) {
   const { slug } = await params;
   if (!isLegal(slug)) notFound();
+  const title = t(`legal.title.${slug}`);
   return (
-    <ComingSoonPage eyebrow={t("legal.eyebrow")} title={t(`legal.title.${slug}`)} body={t("comingSoon.legal.body")} illustration={ILLUSTRATION[slug]} />
+    <LegalLayout slugs={LEGAL_SLUGS} current={slug} ready={READY} title={title} text={READY.has(slug) ? (TEXTS[slug] ?? null) : null}>
+      <ComingSoonPage layout="inline" eyebrow={t("legal.eyebrow")} title={title} body={t("comingSoon.legal.body")} illustration={ILLUSTRATION[slug]} />
+    </LegalLayout>
   );
 }

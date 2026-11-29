@@ -5,6 +5,7 @@
 > **v2 özeti:** §15 smooth scroll · §16 katmanlar ve görünür hover seti · §17 yükleme durumu · §18 interaktif SVG · §19 hidrasyon kuralı · §20 kanıt.
 > **v3 özeti:** §21 K-231 yumuşak geçiş tabanı (hiçbir şey anlık açılıp kapanmaz) · §22 K-232 kütüphane kararı · §23 K-233 ana sayfa hero girişi · §24 K-234 kolaj ve derinlik · §25 kanıt.
 > **v4 özeti:** §26 kütüphane geçişi: smooth scroll = Lenis, hero = Swiper.js, sabitlenen yatay "Kapılar" = GSAP ScrollTrigger; ölçümler ve kanıt. Çelişkide v4 > v3 > v2 > v1.
+> **Güncel (2026-11-18):** §27 (K-264, K-265) ve §29 (K-296…K-299) önce gelir. Geçersizleşen bölümler başlığında işaretli: §9 (`[data-accent-zone]` + `@property` recolor → `TintBackdrop`), §15 (kendi smooth-scroll motoru → Lenis), §16 kart halka/ışıma ve header bağlantılı recolor, §27.4 elle tilt + izleyen parıltı, §28.1 tilt/parıltı ayrıntıları.
 > Kod: `src/lib/motion/` (token, ID haritası, çalışma zamanı, yardımcılar) · `src/components/motion/` (MotionRoot, motion.css, sarmalayıcılar)
 > Prototip: `/hareket-lab` (noindex; tüm noktalar gerçek veriyle) · Ekran kontrolü: `docs/qa/ekran/motion/`
 
@@ -122,7 +123,7 @@ Arıza güvenliği: Çalışma zamanı yüklenmezse gizli öğeler en geç 2,5 s
 ## 8. Bileşenler
 | Bileşen | Hareket | İşaretleme |
 |---|---|---|
-| Ürün kartı | hover: kart 4 px kalkar, görsel `scale 1.04` 600 ms, üst bant `scaleX .4→1` + solma; kalp pop (`spring`); iskelet parıltısı (yalnız yükleme sırasında) | kökte `card` veya `data-product-card`; `card-media`, `card-band`; kalp `pop`/`fav-pop`; iskelet `skeleton` |
+| Ürün kartı | hover: kart 4 px kalkar, görsel `scale 1.04` 600 ms, ~~üst bant~~ (K-297 kaldırıldı); kalp pop (`spring`); iskelet parıltısı (yalnız yükleme sırasında) | kökte `card` veya `data-product-card`; `card-media`; kalp `pop`/`fav-pop`; iskelet `skeleton` |
 | Mega menü | panel `opacity sm` + 8 px `md`, kapanış 160 ms `in`; kök değişimi `fade-in` 200 ms; karolar yalnız ilk açılışta 40 ms kademe; karo görseli hover'da 1.05; kök çubuğu gösterge (M-17 mantığı); alt bant `band-show`; mobil çekmece `drawer-left`, seviye 2 `slide-panel` (`data-motion-dir="back"` geri) | panelde `megamenu` (`hidden` ile aç/kapa veya `details`), `tile` + `media` parçaları |
 | Sepet drawer | giriş 320 ms `out`, çıkış 240 ms `in`; karartma 200 ms; üst bant `band-show`; eklenen satır `flash` (1,4 sn mavi zemin vurgusu); adet/toplam `tick` (220 ms 0,3 em yükselme); satır kaldırma `motionExit(el,"collapse")`; pasif ödeme düğmesine basınca açıklama vurgusu `nudge-note` (sallama yok); boş durum `reveal` | `<dialog data-motion="drawer">` |
 | Filtre paneli (mobil) | alttan 320 ms, çıkış 240 ms | `<dialog data-motion="filter-sheet">` |
@@ -131,7 +132,9 @@ Arıza güvenliği: Çalışma zamanı yüklenmezse gizli öğeler en geç 2,5 s
 | Premium tema | varak çizgileri ve `CornerFlourish` `draw`; tek parıltı `glint` (300 ms gecikme, 1,2 sn, bir kez); packshot `premium-packshot` (sınırlı yüzme); premium kart hover çerçeve parıltısı `glint-hover` | — |
 | PDP | galeri `fade-in`; yapışkan satın alma çubuğu `slide-panel` + `data-state` (kendi geçişi korunur); SSS `accordion` | — |
 
-## 9. Hover-recolor zamanlaması (K-066, K-075, K-093)
+## 9. Hover-recolor zamanlaması (K-066, K-075, K-093) — **geçersiz (K-297/K-299)**
+> `[data-accent-zone]`, 9 `@property` aksan değişkeni, niyet/karttan karta zamanlayıcısı (`recolor-scheduler.ts`) ve `useAccentZone` kaldırıldı. Güncel tarif: §29 "Vitrin renk geçişi" (`TintBackdrop` + `tint-zone.ts`, yalnız iki katmanın opaklığı). Aşağısı geçmiş kayıttır.
+
 Çalışma zamanı her `[data-accent-zone]`'u global olay delegasyonuyla yönetir. Bileşende kod veya hook gerekmez (`<RecolorZone>` sunucu bileşenidir).
 
 | Değer | Süre | Neden |
@@ -190,7 +193,7 @@ Gerekçe: 40+ kitle için her bölüme durdurma düğmesi koymak görsel gürül
 3. Kendi `translate/scale/rotate`'ünü kullanan öğede hareketi sarmalayıcıya ver.
 4. Hover-recolor: `<RecolorZone kind="showcase|menu|header" link={[…]}>` + tetikleyicide `accentTriggerProps(p.accent)`; paletsiz kartta `data-accent-trigger=""`.
 5. JS gereken üç yer: `railScroll`, `motionExit`, `scrollBehavior` (`@/lib/motion`).
-6. Tanınan takma adlar (sayfalarda zaten kullanılıyor): `fav-pop`, `filter-sheet`, `premium-packshot`, `M-18-chip`, `card-media`, `card-band`, `popover`. Tanınmayan değer sessizce yok sayılır (`pv-chip`, `load-more`, `M-13-tile`).
+6. Tanınan takma adlar (sayfalarda zaten kullanılıyor): `fav-pop`, `filter-sheet`, `premium-packshot`, `M-18-chip`, `card-media`, `popover`. Tanınmayan değer sessizce yok sayılır (`pv-chip`, `load-more`, `M-13-tile`).
 
 ## 14. Önizleme anahtarları
 `?motion=off|on|full` (oturumda kalır; `full` = işletim sistemi azaltılmış hareket istese de tam hareket, yalnız demo; `off` = hiçbir şey kaymaz/girmez ama renk/opaklık geçişleri K-231 gereği yine yumuşak) · `?recolorHeader=0|1` (v2 varsayılan 1) · `/hareket-lab` tüm noktaları, **`/hareket-lab/v3` K-231/K-233/K-234 örneklerini** (yalnız önizleme derlemesi), `/svg-kutuphanesi` SVG davranışlarını gösterir.
@@ -212,7 +215,9 @@ Gerekçe: 40+ kitle için her bölüme durdurma düğmesi koymak görsel gürül
 
 Geliştirici: JS'den kaydırma gerekiyorsa `motionScrollTo(y | element)` (`@/lib/motion`). Bir kutunun tekerini her zaman doğal bırakmak için `data-scroll-native`.
 
-## 16. Katmanlar ve görünür hover seti (K-171, K-190, K-191)
+## 16. Katmanlar ve görünür hover seti (K-171, K-190, K-191) — **kısmen geçersiz**
+> Katman kaynağı artık işletim sistemi değil `html[data-motion]` (K-264, §27.1). Kart görsel karosu halka/ışıması, üst bant, kart düğmesi ışık süpürmesi ve vitrin → header recolor bağlantısı K-297 ile kaldırıldı (§29).
+
 **Kök neden (gerçek tarayıcıda ölçüldü):** Bu bilgisayarda Windows "Animasyon efektleri" kapalı (`SPI_GETCLIENTAREAANIMATION = false`) → Chrome/Edge `prefers-reduced-motion: reduce` bildirir → v1 açılış betiği `data-motion` koymuyordu → **tüm** hareket ve hover renk geçişi kapalıydı. Ek nedenler: (1) v1 incelemesi sırasında `MotionRoot` kökte bağlı değildi, (2) frontend-gelistirici'nin 20 kanca adı (`cart-drawer`, `mega-panel`, `header-stripe`…) çalışma zamanına bağlı değildi, (3) vitrin tint'i çok açık palet tonlarında fark edilmiyordu.
 
 | Katman | Koşul | Ne olur |
@@ -392,7 +397,7 @@ Kurallar: bir ekranda `depth ≥ 1` olan en fazla 2 drift katmanı bulunur (dev 
 | Smooth scroll (K-183) | `smooth-scroll.ts` (239 satır) | **Lenis** 1.3, `gsap.ticker` ile sürülür, `lenis.on("scroll", ScrollTrigger.update)` (`src/lib/motion/lenis.ts`) |
 | Hero swiper (K-172, K-243) | scroll-snap + fare sürükleme + WAAPI saati (299 satır) | **Swiper.js** core + `Autoplay`, `EffectFade`, `A11y` (`HeroSwiper.tsx`; Swiper `src/lib/motion/swiper.ts` üzerinden tembel) |
 | Sabitlenen yatay sahne (K-257) | yoktu | **GSAP ScrollTrigger** `pin` + `scrub` (`<HorizontalPin>`) |
-| GSAP yükleyici | — | `src/lib/motion/gsap.ts › loadGsap()`: `gsap` + `ScrollTrigger` tek yerde, `registerPlugin` bir kez |
+| GSAP yükleyici | — | ~~`loadGsap()`~~ → K-299: `loadGsapCore()`, `loadGsapSplit()`, `acquireScrollTrigger()` kirası (`src/lib/motion/gsap.ts`, §26.4) |
 
 ### 26.1 Lenis (smooth scroll)
 - **Yalnız** `html[data-motion=on]` + ince işaretçi (`(hover: hover) and (pointer: fine)`). Dokunmatikte, yumuşak katmanda ve `?motion=off`'ta Lenis hiç yüklenmez. Koşullar canlı izlenir; katman değişince Lenis kurulur ya da kaldırılır. `respectReducedMotion: false`, çünkü karar bizim katmanlarımızda (`?motion=full` demo zorlaması).
@@ -433,6 +438,11 @@ Kurallar: bir ekranda `depth ≥ 1` olan en fazla 2 drift katmanı bulunur (dev 
 | IO tabanlı `reveal`/`collage`/`stagger` (çalışma zamanı) | Gizli başlangıç durumu CSS'te; JS yokken ve ilk ekranda hiçbir şey gizlenmez. GSAP'e taşımak gizleme kontrolünü tembel bir chunk'a bağlar (içeriğin gizli kalması ve yanıp sönme riski). IO bloğu ~30 satır, kazanç yok |
 | `drift` (CSS scroll-driven `view()`) | Sıfır JS, compositor'da çalışır. Firefox'ta statik kalıyor; bu kabul edildi (§22 tarayıcı notu) |
 | Sayaç / PV akışı (WAAPI) | Tek sayfaya özgü ve küçük. GSAP'e taşınsa GSAP her sayfada ilk etkileşimde yüklenmek zorunda kalırdı |
+| SplitText başlık tetiği (K-299) | GSAP SplitText kalır, ama tetik ScrollTrigger yerine IntersectionObserver ("top 88%" eşdeğeri) |
+| "view" kaydırma SVG'leri (K-299) | IntersectionObserver; ScrollTrigger gerekmez |
+| Başa dön halkası (K-299) | DrawSVG scrub yerine CSS scroll-driven animasyon (`animation-timeline: scroll(root block)`); desteklemeyen tarayıcıda halka dolu |
+
+**ScrollTrigger kiralama (K-299).** ScrollTrigger etkin olduğu sürece boş bir rAF döngüsü (`_rafBugFix`) + 250 ms sync aralığı çalıştırır (4× CPU, fare hareketsiz %13–27). Bu yüzden asla kalıcı yüklenmez: `const st = await acquireScrollTrigger(); … st.release();` (`src/lib/motion/gsap.ts`). Son kira bırakılınca `killAll()` + `disable()` (`killAll` tek başına döngüyü durdurmaz); sonraki kira yeniden `enable()` eder. Kiracılar yalnız gerçekten scrub/pin yapan sahneler: `PinStage` (sahne ~1 ekran yaklaşınca, sayfa ömrü boyunca) ve `fx.ts` scrub sahneleri (başlık bandı paralaksı, `data-scroll-svg` draw/parallax; yalnız ±½ ekran yakınındayken bağlı). Lenis ScrollTrigger yüklemez: yalnız GSAP çekirdeği; kira varken `scrollTriggerUpdate()` ile iletir. Böyle bir öğe olmayan sayfa ScrollTrigger'ı hiç indirmez.
 
 ### 26.5 Ölçüm (üretim derlemesi, `next build`, geçici kopya, gzip -9)
 | | Önce (v3) | Sonra (v4) | Fark |
@@ -495,16 +505,16 @@ Not: `swiper/react` statik olarak içe aktarıldığında ilk yükleme +23,7 KB 
 ### 27.4 Penta desenleri (site geneli, `src/lib/motion/fx.ts`, tembel GSAP + SplitText + DrawSVG)
 | Desen | Değerler |
 |---|---|
-| SplitText başlık | `main h2` + `[data-split]`, yalnız ilk ekranın altında; satır maskesi, `y 90→0`, opaklık, 1 sn `power3.out`, kademe 0,12; tetik `top 88%`, bir kez; bitince `revert()` (React metni geri alır). GSAP gelene kadar `[data-split-wait]` gizler, 4 sn emniyet |
+| SplitText başlık | `main h2` + `[data-split]`, yalnız ilk ekranın altında; satır maskesi, `y 90→0`, opaklık, 1 sn `power3.out`, kademe 0,12; tetik `top 88%` (K-299: IntersectionObserver), bir kez; bitince `revert()` (React metni geri alır). GSAP gelene kadar `[data-split-wait]` gizler, 4 sn emniyet |
 | Akıllı header | **K-292 ile kaldırıldı** (header satırı hiç gizlenmez; P-05/P-06 kapsamında kaydırma işleyicisi ve `style` gözlemcisi silindi, §28). Eski tarif: aşağı > 4 px gizle (0,45 sn `power2.in`), yukarı göster (0,5 sn `power3.out`), ilk `header + 50 px` içinde hep görünür; odak içerde, açık menü/drawer/dialog veya kilitli sayfada hep görünür. Yapıdan bağımsız: hedef `[data-smart-header]` (yoksa `#header-accent`), durum `html[data-header-hidden]` |
-| Başa dön halkası | `MotionRoot` içinde, ≥ 1024 px; yarım ekrandan sonra görünür; halka DrawSVG ile sayfa ilerlemesi (scrub 0,4); tıklama Lenis ile kayar, odağı `#icerik`'e taşır |
+| Başa dön halkası | `MotionRoot` içinde, ≥ 1024 px; yarım ekrandan sonra görünür; halka sayfa ilerlemesi (K-299: CSS scroll-driven, DrawSVG değil); tıklama Lenis ile kayar, odağı `#icerik`'e taşır |
 | Başlık bandı paralaksı | `[data-listing-hero]`, `[data-page-hero]`: fotoğraf `scale 1→1.1`, sahne SVG `y 0→60`, `top top → bottom top`, scrub |
-| Kart tilt + parıltı | VanillaTilt değerleri: max 7,5°, 1000 ms, perspektif 1000 (GSAP `quickTo`, expo.out); görsel karosunda imleci izleyen parıltı + hover başına bir ışık süpürmesi + derin gölge |
+| Kart tilt + parıltı — **geçersiz (K-297/K-298, §29)** | Elle yazılmış tilt ve izleyen parıltı kaldırıldı; yerine `vanilla-tilt` paketi + tek seferlik parıltı. Eski değerler: max 7,5°, 1000 ms, perspektif 1000 (GSAP `quickTo`, expo.out); görsel karosunda imleci izleyen parıltı + hover başına bir ışık süpürmesi + derin gölge |
 | Mıknatıs CTA | `[data-magnetic]`, büyük hap CTA'lar, header "Üye ol": x ≤ 10 / y ≤ 8 px, 0,6 sn; bırakınca `elastic.out(1, .4)` |
 | Kaydırma SVG (K-271) | `ScrollSvg mode="draw parallax view near"`: draw = DrawSVG scrub; parallax = y ±60 scrub + imlece eğilme; view = görünüme girince çizimin kendi davranışı bir kez; near = imleç ≤ 240 px iken davranış (+ paralaks değişkenleri) |
 
 ### 27.5 Hover seti (K-272, `.3s ease` tabanı)
-- **Kart sepet düğmesi:** yuvarlak çanta düğmesinin arkasındaki kırpma penceresinden "Sepete ekle" hapı sola kayarak açılır (520 ms out-expo, yalnız transform) — hover, klavye odağı ve "Eklendi" durumunda; kart kabı ≥ 150 px. **Yakında kartları:** aynı yuvarlak → "Ürünü incele" hapı (beyaz, green-800; dekoratif, tıklama kart bağlantısına geçer; sepete ekleme yok, K-038), ok −45° döner.
+- **Kart sepet düğmesi** (güncel: §29, ikon dönerek açılır)**:** yuvarlak çanta düğmesinin arkasındaki kırpma penceresinden "Sepete ekle" hapı sola kayarak açılır (520 ms out-expo, yalnız transform) — hover, klavye odağı ve "Eklendi" durumunda; kart kabı ≥ 150 px. **Yakında kartları:** aynı yuvarlak → "Ürünü incele" hapı (beyaz, green-800; dekoratif, tıklama kart bağlantısına geçer; sepete ekleme yok, K-038), ok −45° döner.
 - Bağlantı alt çizgisi soldan çizilir (`[data-link-draw]`, footer bağlantıları), kategori karosu ikonu 1.12 / −6°, mega menü satırları 4 px kayar + kök ikon diski 1.14 / −8°, header ikonları 3 px sıçrar + 1.15, kapı kartı fotoğrafı 1.07.
 
 ### 27.6 Kaldırılanlar
@@ -545,6 +555,8 @@ Kurallar (yeni kod da uyar):
 Açık kalan: kart hover (tilt + parıltı boyaması, P-02 kart DOM'u ile birlikte) ve ana sayfa kaydırması (%18,7; P-12 kontur başlık boyaması + pin) hedef < %5'in üstünde. Mobil INP ve akıllı header senaryosu bu turda ölçülmedi (ölçüm kullanıcı kararıyla durduruldu).
 
 ### 28.1 Tur 2 — kart hover yalnız bileşimci + P-12
+> Tilt ve parıltı maddeleri **geçersiz** (K-297/K-298): elle tilt ve izleyen parıltı silindi, §29'a bakın. P-12 ve runtime kaydırma maddesi geçerli.
+
 - **Tilt:** `quickTo` artık DOM'a değil düz bir nesneye yazar; tek `gsap.ticker` geri çağrısı kart başına karede **tek** `transform` yazar (değer değişmediyse yazmaz), oturunca satır içi transform'u siler. Karoda transform geçişi yok (K-231 tabanı ezildi; yoksa her yazım 250 ms geçiş başlatıp iptal ederdi).
 - **Parıltı:** 2× boyutlu, sabit radial-gradient'li katman; imleç konumu `translate` ile (karonun alt ağacına değişken yazımı ve gradient yeniden boyaması yok).
 - **Derinlik gölgesi:** karonun altında önceden boyanmış `[data-card-shadow]` katmanı, yalnız `opacity` (box-shadow geçişi yok). Ayrıntı panelindeki `backdrop-blur` kaldırıldı (`bg-surface/95`). `will-change: transform` yalnız hover'da.
@@ -557,3 +569,22 @@ Açık kalan: kart hover (tilt + parıltı boyaması, P-02 kart DOM'u ile birlik
 | Ana sayfa kaydırma | 25,2 / %18,7 | 25,1 / %16,5–22,1 (zorunlu hesaplama 1026 → ~595 ms) |
 | Pin scrub | 20,8 / %6,7 | 20,9 / %8,7 (tek ölçüm, fark gürültü içinde) |
 Kalan kart maliyeti: hover durum değişiminde `:has()`/`group-hover` stil hesaplaması (kart başına 76–192 öğe) ve isabet testi; kart DOM'u (P-02) küçülmeden < %5 beklenmez.
+
+## 29. Ürün alanlarında hareket maliyeti (K-296, K-297, K-298, K-299 — 2026-11-18)
+Kullanıcı: kart/vitrin üzerinde fare gezerken CPU yükü kabul edilemez. Performans görsel zenginlikten önce gelir.
+
+- **Kart sepet düğmesi (K-296 düzeltmesi):** yuvarlak çanta düğmesi görselin sağ altında; hover ve klavye odağında ikon bir tur döner (−360°, 520 ms) ve "Sepete ekle" hapı arkasından kayarak açılır (§27.5 ile aynı, yalnız transform/opacity). Yakında kartında "Ürünü incele". Kartın sol üstüne düşme hatası: `AddToCartButton` `POSITIONED` regex'i `\s` yerine `s` içeriyordu → `relative` sınıfı `absolute`'u eziyordu.
+- **Kaldırılanlar (K-297):** `fx.ts`'teki elle yazılmış GSAP tilt (quickTo + `gsap.ticker` yazıcısı), imleci izleyen parıltı katmanı (`data-card-glare`), kart görsel karosu aksan ışıması, hover üst bandı (`card-band`), görsel dönüşü, kart düğmesindeki ışık süpürmesi, vitrinlerin eski `AccentZone` sarmalayıcısı (`useAccentZone`, `recolor-scheduler.ts`, 9 `@property` aksan değişkeni ve `[data-accent-zone]` geçişi — K-299) ve vitrinden header'a bağlanma, ProductCard/ProductCardMini'deki `data-accent` tetikleyicisi, Vitrin 2'deki paralaks SVG, Vitrin 1 yaprağının hover'da uyanması (etkisiz `data-svg-host` sarmalayıcı). `fx.ts` pointermove'u kart üstünde ve yapacak iş yokken hiç kare istemez.
+- **Kart hover (CSS):** 4 px kalkma (`translate`), görsel 1.04 (`scale`), önceden boyanmış gölge katmanının opaklığı, ayrıntı paneli ve başlık rengi. `will-change` CSS'te yok.
+- **Tilt (K-298):** `vanilla-tilt` (tembel `import()`), max 7,5°, 1000 ms, `cubic-bezier(.10,.98,.52,.99)`, perspektif 1000, `glare`/`gyroscope` kapalı, reset açık. Yalnız ince işaretçi + `html[data-motion=on]`. Örnek yalnız hover edilen kartta oluşturulur, imleç çıkıp sıfırlama bitince (1,1 sn) `destroy()` — dokunulmamış kartta dinleyici, satır içi transform veya `will-change` yok. Transform yalnız kart kökünde; kalkma `translate`, yakınlaşma `img` `scale`, hap kendi `translate`'i: çakışmaz. `src/lib/motion/card-tilt.ts`.
+- **Parıltı:** imleci izlemez. Her kartın ilk hover'ında bir kez, karonun `::after`'ındaki sabit gradyan `transform: translateX` ile 600 ms geçer (`data-glared`, aynı delegasyon dinleyicisi); sonra saydam ve animasyonsuz. Sayfa açılışında toplu çalışma yok.
+- **Vitrin renk geçişi (yeniden kurulum):** `TintBackdrop` (bölümün ilk çocuğu, `aria-hidden`, `contain: strict`, iki katman). Kartın `data-tint` rengi görünmez katmana bir kez yazılır, yalnız iki katmanın opaklığı 250 ms çapraz geçer (bileşimci). Hiçbir alt ağaç özel değişken okumaz/canlandırmaz; metin, kart, CTA, fiyat değişmez. Tek `pointerover` + `focusin` dinleyicisi, rAF yok; kartlar arası boşlukta 200 ms bekler. Dokunmatikte yok; `prefers-contrast: more` / `forced-colors`'ta katman gizli. Bölgeler: Vitrin 1, Vitrin 2 (`data-tint-zone` + `TintBackdrop`) ve mega menü paneli (`data-tint-zone="menu"`, öne çıkan kart tetikler) — panel `data-tint-link="header-accent"` ile header'ın kendi `TintBackdrop`'una yansır (K-299). Listeleme, PDP ve ilgili ürünlerde renk geçişi yok. Tetikleyici `accentTriggerProps(p.accent)` → `data-tint`; `<RecolorZone>` sunucu bileşeni aynı işaretlemeyi üretir. `src/lib/motion/tint-zone.ts`.
+- **Lenis:** tik, kayma bitince (10 kare) `gsap.ticker`'dan çıkar; her kayma `l.scrollTo` üzerinden geçtiği için (Lenis'in kendi tekerlek işleyicisi dahil) sarmalanmış `scrollTo` yeniden uyandırır; uyanışta `l.time = 0` (sıçrama yok).
+- **Boşta sürekli döngü denetimi (kod):** runtime kare döngüsü tek seferlik adımlar; `fx.ts` rAF yalnız pointermove'da ve kapılı; vanilla-tilt yalnız fare hareketinde rAF; `gsap.ticker` = Lenis (uyurken yok) + GSAP tween'leri. ScrollTrigger'ın `_rafBugFix` döngüsü K-299 kiralamasıyla çözüldü: yalnız scrub/pin sahnesi ekrana yakınken çalışır (§26.4).
+
+| 4× CPU, 1440 px, 20 kart üzerinde fare (üretim derlemesi) | >16,7 ms kare | p95 |
+|---|---|---|
+| Önce (§28.1, `/urunler`) | %40–42,5 | 45,9 ms |
+| K-297, tilt yok (3 tekrar) `/` · `/urunler` | %1,7–15,3 · %0,3–10 | 12,5–29 · 8,4–21 ms |
+| K-297 + K-298 vanilla-tilt (1 ölçüm) `/` · `/urunler` | %5,5 · %27,8 | 16,7 · 33,5 ms |
+Headless ölçümde tekrarlar arası oynama büyük; CPU meşguliyeti Playwright girdi dağıtımını da içerdiğinden (%60–97) karşılaştırmada kullanılmadı.

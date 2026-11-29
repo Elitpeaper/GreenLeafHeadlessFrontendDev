@@ -38,6 +38,8 @@ export interface ListingViewProps {
   showSkin?: boolean;
   /** Filters only when the scope has ≥ this many products (premium collection: 12). */
   minForFilters?: number;
+  /** Cards whose image loads with priority (default 2). 0 when a big hero sits above the grid (premium collection). */
+  priorityCount?: number;
   /** Slot rendered when the result is empty AND no filter is active. */
   emptyScope?: ReactNode;
   /** Extra header content (search title etc.) receiving the total. */
@@ -52,6 +54,7 @@ export async function ListingView({
   hideAvailability = false,
   showSkin = false,
   minForFilters = 0,
+  priorityCount = 2,
   emptyScope,
   heading,
 }: ListingViewProps) {
@@ -138,7 +141,7 @@ export async function ListingView({
             </div>
           ) : (
             <>
-              <ProductGrid items={page.items} withSidebar={!!panel} divider={sort === "onerilen" && !trOn} />
+              <ProductGrid items={page.items} withSidebar={!!panel} divider={sort === "onerilen" && !trOn} priorityCount={priorityCount} />
               <div className="mt-section-tight flex flex-col items-center gap-5 border-t border-line pt-8">
                 <Pagination page={current} pageCount={page.pageCount} hrefFor={pageHref} />
                 <div className="flex flex-col items-center gap-3 sm:flex-row sm:gap-6">

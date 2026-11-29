@@ -9,6 +9,7 @@ import type { CategoryNode } from "@/lib/products";
 import { cssVars } from "@/lib/css";
 import { t, tc } from "@/components/sections/copy";
 import { Eyebrow } from "../parts";
+import { MountWhen } from "./MountWhen";
 
 /**
  * "Raflar" shelf wall (brief §4, replaces the v1 disc strip). 12 category roots as a bento of rounded tiles with the
@@ -57,9 +58,11 @@ export function Shelves({ roots }: { roots: CategoryNode[] }) {
       </div>
       <div className="mx-auto max-w-page px-gutter">
         <div className="relative flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-          <ScrollSvg mode="near" className="pointer-events-none absolute right-48 -top-10 hidden w-52 xl:block">
-            <SceneHeroBotanical interact="sway" className="h-auto w-full" />
-          </ScrollSvg>
+          <MountWhen query="(min-width: 1280px)">
+            <ScrollSvg mode="near" className="pointer-events-none absolute right-48 -top-10 hidden w-52 xl:block">
+              <SceneHeroBotanical interact="sway" className="h-auto w-full" />
+            </ScrollSvg>
+          </MountWhen>
           <div>
             <Eyebrow>{t("home.v2.shelves.eyebrow")}</Eyebrow>
             <h2 id="shelves-title" className="mt-4 text-display text-ink">

@@ -7,7 +7,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { LoaderBloom, LoaderCanopy, LoaderMark, LoaderStripes, type LoaderMode } from "@/components/motion/loaders/Loaders";
-import { loadGsap } from "@/lib/motion/gsap";
+import { loadGsapCore } from "@/lib/motion/gsap";
 import { motionTier } from "@/lib/motion/preference";
 import { OPTIONS, type OptionId } from "./options";
 
@@ -119,7 +119,7 @@ export function LoadingLab({ id }: { id: OptionId }) {
     } else {
       // D page transition: GSAP timeline (curtain up from below, papers settle, hold until ready, lift).
       const reduced = simReduced || motionTier() !== "on";
-      loadGsap().then(({ gsap }) => {
+      loadGsapCore().then(({ gsap }) => {
         const root = canopy.current;
         if (cancelled || !root) return;
         const papers = root.querySelectorAll<SVGElement>('[data-ld-part="paper"]');

@@ -2,12 +2,13 @@
 // Run: npm run tokens  (also runs automatically before dev/build)
 //
 // Output sections:
-//   1. @property registrations for the hover-recolor accent vars (K-066) -> they can transition smoothly.
+//   1. (removed, K-297) @property registrations of the hover-recolor accent vars: no custom property is animated any
+//      more; the hover tint is an opacity cross-fade of two backdrop layers (src/lib/motion/tint-zone.ts).
 //   2. @theme            static design tokens (colors, type, spacing, radius, shadow, ease, size, tracking, z).
 //   3. @theme inline     Tailwind colors that point at the runtime accent layer (bg-accent-soft, text-accent-text ...).
 //   4. :root             default theme accent vars + motion durations + gradients.
 //   5. [data-theme=...]  theme presets (premium-gold).
-//   6. [data-accent-zone] transition rule for the recolor zone (timing owned by hareket-tasarimcisi via --recolor-*).
+//   6. (removed, K-297) [data-accent-zone] transition rule.
 //   7. @utility          v1.2 (K-186/K-188): bg-gradient-<key> for every gradient + surface-showcase / surface-commerce.
 //                        tokens.texture is doc-only (textures are SVG components in src/components/illustrations).
 //   8. v1.3 (K-234 home maximalist): text-stroke-<key> (typeStroke), color-block-<key> (colorBlock),
@@ -21,19 +22,6 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const tokens = JSON.parse(readFileSync(resolve(root, "docs/tasarim/tokens.json"), "utf8"));
 const out = resolve(root, "src/styles/tokens.css");
-
-/** Vars that the hover recolor (K-066, hover-recolor.md §3) is allowed to change. Keep in sync with src/lib/theme/accent.ts. */
-const RECOLOR_VARS = [
-  "--accent-soft",
-  "--accent-line",
-  "--accent-decor",
-  "--accent-decor-2",
-  "--accent-decor-3",
-  "--accent-text",
-  "--stripe-1",
-  "--stripe-2",
-  "--stripe-3",
-];
 
 const decl = (name, value) => `  ${name}: ${value};`;
 const themeLines = [];
@@ -70,12 +58,6 @@ for (const [name, spec] of Object.entries(tokens.accent.vars)) {
     console.warn(`tokens: WARN accent.vars ${name}.default (${spec.default}) != themes.default (${defaultVars[name]}) — themes.default wins`);
   }
 }
-
-const propertyBlocks = RECOLOR_VARS.map((name) => {
-  const initial = defaultVars[name];
-  if (!initial) throw new Error(`tokens: no default value for recolor var ${name}`);
-  return `@property ${name} {\n  syntax: "<color>";\n  inherits: true;\n  initial-value: ${initial};\n}`;
-});
 
 const rootLines = [];
 for (const [k, v] of Object.entries(defaultVars)) rootLines.push(decl(k, v));
@@ -219,9 +201,6 @@ for (const [key, spec] of Object.entries(themes)) {
 
 const css = `/* AUTO-GENERATED from docs/tasarim/tokens.json by scripts/tokens/build-tokens.mjs — do not edit. */
 
-/* Hover-recolor accent vars (K-066): registered so CSS can transition them. Unsupported browsers swap instantly. */
-${propertyBlocks.join("\n")}
-
 /* Variant for the full motion layer (K-190): html[data-motion="on"] is set by the motion runtime, incl. the
    ?motion=full preview switch. Use motion-on:hover:-translate-y-1 for movement; colour transitions need no variant (K-231). */
 @custom-variant motion-on (&:where(html[data-motion="on"] *));
@@ -247,17 +226,6 @@ ${rootLines.join("\n")}
 /* Theme presets — apply with data-theme on any container (see src/lib/theme/ThemeScope.tsx). */
 ${themeBlocks.join("\n\n")}
 
-/* Recolor zone: transitions only the registered accent vars. Timing knobs belong to hareket-tasarimcisi. */
-[data-accent-zone] {
-  transition-property: ${RECOLOR_VARS.join(", ")};
-  transition-duration: var(--recolor-duration, 420ms);
-  transition-timing-function: var(--recolor-ease, var(--ease-standard));
-}
-/* K-231: colour changes stay smooth (~0.25 s) in the reduced tier too; only position/scale motion is removed (K-264: site tier). */
-html:not([data-motion="on"]) [data-accent-zone] {
-  transition-duration: var(--recolor-duration-reduced, 250ms);
-}
-
 ${mdLines.length ? `/* v1.3 responsive token values (mobile-first; md = 768px). */\n@media (min-width: 768px) {\n  :root {\n${mdLines.join("\n")}\n  }\n}\n` : ""}
 /* v1.2 gradient + surface-mode utilities (K-186/K-188); v1.3 text-stroke-* / color-block-* (K-234/K-236). */
 ${utilityBlocks.join("\n\n")}
@@ -265,5 +233,5 @@ ${utilityBlocks.join("\n\n")}
 
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, css);
-const count = themeLines.length + inlineLines.length + rootLines.length + propertyBlocks.length + utilityBlocks.length;
+const count = themeLines.length + inlineLines.length + rootLines.length +utilityBlocks.length;
 console.log(`tokens: wrote ${count} declarations, ${themeBlocks.length} theme preset(s) -> src/styles/tokens.css`);

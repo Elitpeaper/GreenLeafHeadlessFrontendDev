@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type HTMLAttributes, type ReactNode } from "react";
-import { loadGsap } from "@/lib/motion/gsap";
+import { acquireScrollTrigger, type ScrollTriggerLease } from "@/lib/motion/gsap";
 import { getLenis } from "@/lib/motion/lenis";
 import { onMotionTier } from "@/lib/motion/preference";
 
@@ -31,19 +31,34 @@ export function PinStage({ children, ...rest }: HTMLAttributes<HTMLDivElement> &
     const html = document.documentElement;
     const can = window.matchMedia(PIN_STAGE_QUERY);
     let live = true;
+    // K-297: ScrollTrigger (idle rAF loop while enabled) is leased only once the stage comes within ~1 viewport, and
+    // given back when the scene is reverted (tier / width change) or the page unmounts. Once near, the pin is kept
+    // while the page lives: removing a pin-spacer above the viewport would shift the page.
+    let near = false;
+    let loading = false;
     let mm: { revert: () => void } | null = null;
-    const wanted = () => live && can.matches && html.dataset.motion === "on";
+    let lease: ScrollTriggerLease | null = null;
+    const wanted = () => live && near && can.matches && html.dataset.motion === "on";
+    const drop = () => {
+      mm?.revert();
+      mm = null;
+      lease?.release();
+      lease = null;
+    };
 
     const sync = () => {
       if (!wanted()) {
-        mm?.revert();
-        mm = null;
+        drop();
         return;
       }
-      if (mm) return;
-      loadGsap()
-        .then(({ gsap, ScrollTrigger }) => {
-          if (mm || !wanted()) return;
+      if (mm || loading) return;
+      loading = true;
+      acquireScrollTrigger()
+        .then((kit) => {
+          loading = false;
+          if (mm || !wanted()) return kit.release();
+          lease = kit;
+          const { gsap, ScrollTrigger } = kit;
           const q = <T extends Element>(s: string) => Array.from(stage.querySelectorAll<T>(s));
           const images = q<HTMLElement>("[data-stage-image]");
           const texts = q<HTMLElement>("[data-stage-text]");
@@ -52,7 +67,7 @@ export function PinStage({ children, ...rest }: HTMLAttributes<HTMLDivElement> &
           const side = stage.querySelector<SVGTextElement>("[data-stage-side] text");
           const fill = host.querySelector<HTMLElement>("[data-stage-fill]");
           const n = texts.length;
-          if (n < 2) return;
+          if (n < 2) return drop();
           const m = gsap.matchMedia();
           mm = m;
           m.add(PIN_STAGE_QUERY, () => {
@@ -149,17 +164,26 @@ export function PinStage({ children, ...rest }: HTMLAttributes<HTMLDivElement> &
           });
           ScrollTrigger.refresh();
         })
-        .catch(() => {}); // chunk failed: the list (Swiper strip) stays the content; the next sync() retries
+        .catch(() => (loading = false)); // chunk failed: the list (Swiper strip) stays the content; the next sync() retries
     };
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        near = true;
+        io.disconnect();
+        sync();
+      },
+      { rootMargin: "100% 0px" },
+    );
+    io.observe(host);
     const off = onMotionTier(sync);
     can.addEventListener("change", sync);
-    sync();
     return () => {
       live = false;
+      io.disconnect();
       off();
       can.removeEventListener("change", sync);
-      mm?.revert();
-      mm = null;
+      drop();
     };
   }, []);
 

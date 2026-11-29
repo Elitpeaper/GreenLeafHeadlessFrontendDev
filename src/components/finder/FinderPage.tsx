@@ -4,6 +4,7 @@ import { HeroPhoto, PageHero } from "@/components/sections/PageHero";
 import { Check } from "@/components/ui/lucide";
 import { getSkinType, parseFinderParams, type SkinTypeSlug } from "@/lib/catalog/skin";
 import { cssVars } from "@/lib/css";
+import { getStockImage } from "@/lib/images";
 import type { FinderProduct } from "./candidates";
 import { t } from "@/components/sections/copy";
 import { getFinderCandidates } from "./candidates";
@@ -40,7 +41,7 @@ export async function FinderPage({ tip, searchParams }: { tip?: SkinTypeSlug; se
         }
         note={t("finder.disclaimer")}
         visual={
-          <HeroPhoto slot="skinFinder.hero" glyph="drop">
+          <HeroPhoto slot={type && getStockImage(`skinFinder.type.${type.slug}`) ? `skinFinder.type.${type.slug}` : "skinFinder.hero"} glyph="drop">
             <BadgeDrop className="size-16 sm:size-20" />
           </HeroPhoto>
         }

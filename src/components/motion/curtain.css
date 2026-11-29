@@ -1,0 +1,222 @@
+/*
+ * K-308 forest curtain loader (ForestCurtain.tsx). States on <html>:
+ *   [data-splash]       first full load of the session (boot script): covers from the first paint, lifts at 1150 ms
+ *                       (pure CSS, no JS gate: it always leaves). Runtime removes the attribute afterwards.
+ *   [data-nav-pending]  client navigation slower than the threshold: the curtain rises from below.
+ *   [data-nav-leaving]  the new page is there: the curtain lifts away with a rounded lower edge.
+ * Only transform/opacity animate. Reduced tier (html[data-motion] != on): nothing travels, it fades.
+ */
+[data-curtain] {
+  --curtain-lift-at: 1150ms;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background-color: var(--color-forest-900, #14482f);
+  background-image: var(--gradient-forest-deep);
+  translate: 0 100%;
+  visibility: hidden;
+  pointer-events: none;
+}
+/* rounded lower edge, seen while the curtain moves */
+[data-curtain]::after {
+  content: "";
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  top: calc(100% - 1px);
+  height: 14vmin;
+  background: #0a2a18;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+[data-curtain-paper] {
+  position: absolute;
+  width: var(--w);
+  left: var(--x);
+  top: var(--y);
+  overflow: visible;
+  rotate: var(--r);
+  filter: drop-shadow(0 18px 22px rgb(0 0 0 / 0.35));
+}
+/* official logo, untouched, on its white plate */
+[data-curtain-logo] {
+  position: relative;
+  z-index: 1;
+  padding: clamp(14px, 2.4vmin, 22px) clamp(22px, 4vmin, 40px);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow:
+    0 30px 60px -20px rgb(0 0 0 / 0.45),
+    0 0 0 8px rgb(255 255 255 / 0.08);
+}
+[data-curtain-logo] img {
+  display: block;
+  width: clamp(180px, 32vmin, 320px);
+  height: auto;
+}
+[data-curtain-stripes] {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  width: min(220px, 40vw);
+  translate: -50% 0;
+  display: grid;
+  grid-template-rows: 4px 3px 3px;
+  gap: 3px;
+}
+[data-curtain-stripes] > span {
+  border-radius: 99px;
+  transform-origin: left center;
+}
+[data-curtain-stripes] > span:nth-child(1) { background: var(--color-brand-green); }
+[data-curtain-stripes] > span:nth-child(2) { background: var(--color-brand-lime); }
+[data-curtain-stripes] > span:nth-child(3) { background: var(--color-brand-blue); }
+
+/* ------------------------------------------------------------------ splash (first load of the session) */
+html[data-splash] [data-curtain] {
+  translate: 0 0;
+  visibility: visible;
+  pointer-events: auto;
+  animation: gl-curtain-lift 760ms cubic-bezier(0.76, 0, 0.24, 1) var(--curtain-lift-at) forwards;
+}
+html[data-splash] [data-curtain-paper] {
+  animation:
+    gl-curtain-drop 900ms var(--ease-out-expo) calc(var(--i) * 110ms) backwards,
+    gl-curtain-fly 600ms cubic-bezier(0.5, 0, 0.75, 0) calc(var(--curtain-lift-at) + var(--i) * 40ms) forwards;
+}
+html[data-splash] [data-curtain-logo] {
+  animation:
+    gl-curtain-logo-in 700ms var(--ease-out-expo) 120ms backwards,
+    gl-curtain-logo-out 500ms cubic-bezier(0.5, 0, 0.75, 0) var(--curtain-lift-at) forwards;
+}
+html[data-splash] [data-curtain-stripes] > span {
+  animation: gl-curtain-grow 700ms var(--ease-out-expo) calc(300ms + var(--i) * 90ms) backwards;
+}
+
+/* ------------------------------------------------------------------ client navigation */
+html[data-nav-pending] [data-curtain] {
+  translate: 0 0;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    translate 550ms cubic-bezier(0.76, 0, 0.24, 1),
+    visibility 0s;
+}
+html[data-nav-pending] [data-curtain-paper] {
+  animation: gl-curtain-drop 800ms var(--ease-out-expo) calc(200ms + var(--i) * 70ms) backwards;
+}
+html[data-nav-pending] [data-curtain-logo] {
+  animation: gl-curtain-logo-in 600ms var(--ease-out-expo) 220ms backwards;
+}
+html[data-nav-pending] [data-curtain-stripes] > span {
+  animation: gl-curtain-grow 600ms var(--ease-out-expo) calc(300ms + var(--i) * 80ms) backwards;
+}
+html[data-nav-leaving] [data-curtain] {
+  translate: 0 calc(-100% - 15vmin);
+  visibility: visible;
+  transition: translate 720ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+html[data-nav-leaving] [data-curtain-paper] {
+  animation: gl-curtain-fly 520ms cubic-bezier(0.5, 0, 0.75, 0) calc(var(--i) * 40ms) forwards;
+}
+html[data-nav-leaving] [data-curtain-logo] {
+  animation: gl-curtain-logo-out 420ms cubic-bezier(0.5, 0, 0.75, 0) forwards;
+}
+
+@keyframes gl-curtain-lift {
+  to {
+    translate: 0 calc(-100% - 15vmin);
+    visibility: hidden;
+  }
+}
+@keyframes gl-curtain-drop {
+  from {
+    translate: var(--fx) var(--fy);
+    rotate: calc(var(--r) - 40deg);
+    opacity: 0;
+  }
+}
+@keyframes gl-curtain-fly {
+  to {
+    translate: 0 -40vh;
+    rotate: calc(var(--r) + 25deg);
+  }
+}
+@keyframes gl-curtain-logo-in {
+  from {
+    opacity: 0;
+    scale: 0.86;
+    translate: 0 24px;
+  }
+}
+@keyframes gl-curtain-logo-out {
+  to {
+    translate: 0 -18vh;
+    opacity: 0;
+  }
+}
+@keyframes gl-curtain-grow {
+  from {
+    scale: 0 1;
+  }
+}
+
+/* ------------------------------------------------------------------ reduced tier: fade only, nothing travels */
+html:not([data-motion="on"]) [data-curtain],
+html:not([data-motion="on"]) [data-curtain] * {
+  animation: none !important;
+}
+html:not([data-motion="on"]) [data-curtain] {
+  translate: none;
+  opacity: 0;
+  transition: opacity 280ms linear, visibility 0s 280ms;
+}
+html:not([data-motion="on"])[data-splash] [data-curtain] {
+  opacity: 1;
+  visibility: visible;
+  animation: gl-curtain-fade 320ms linear 900ms forwards !important;
+}
+html:not([data-motion="on"])[data-nav-pending] [data-curtain] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 280ms linear, visibility 0s;
+}
+html:not([data-motion="on"])[data-nav-leaving] [data-curtain] {
+  translate: none;
+  opacity: 0;
+  visibility: visible;
+  transition: opacity 320ms linear;
+}
+@keyframes gl-curtain-fade {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* ------------------------------------------------------------------ home hero entrance waits for the splash curtain */
+html[data-motion="on"][data-splash][data-intro] :is([data-motion~="hero-intro"], [data-motion~="M-24"]) [data-motion-part="logo"] {
+  animation-delay: 1300ms;
+}
+html[data-motion="on"][data-splash][data-intro] :is([data-motion~="hero-intro"], [data-motion~="M-24"]) [data-motion-part="media"] {
+  animation-delay: 1150ms;
+}
+html[data-motion="on"][data-splash][data-intro] :is([data-motion~="hero-intro"], [data-motion~="M-24"]) [data-motion-part="eyebrow"] {
+  animation-delay: 1600ms;
+}
+html[data-motion="on"][data-splash][data-intro] :is([data-motion~="hero-intro"], [data-motion~="M-24"]) [data-motion-part="title"] {
+  animation-delay: calc(var(--intro-title-delay, 400ms) + 1300ms);
+}
+html[data-motion="on"][data-splash][data-intro] :is([data-motion~="hero-intro"], [data-motion~="M-24"]) [data-motion-part="lead"] {
+  animation-delay: 1860ms;
+}
+html[data-motion="on"][data-splash][data-intro] :is([data-motion~="hero-intro"], [data-motion~="M-24"]) [data-motion-part="cta"] {
+  animation-delay: 1980ms;
+}
+html[data-motion="on"][data-splash][data-intro] :is([data-motion~="hero-intro"], [data-motion~="M-24"]) [data-motion-part="layer"] {
+  animation-delay: calc(1600ms + min(var(--i, 0), 4) * 90ms);
+}
+html[data-motion="reduced"][data-splash][data-intro] :is([data-motion~="hero-intro"], [data-motion~="M-24"]) :is([data-motion-part="logo"], [data-motion-part="eyebrow"], [data-motion-part="title"], [data-motion-part="lead"], [data-motion-part="cta"], [data-motion-part="layer"]) {
+  animation-delay: calc(900ms + 40ms * var(--intro-step, 0));
+}

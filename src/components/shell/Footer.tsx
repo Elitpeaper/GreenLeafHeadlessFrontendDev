@@ -13,7 +13,7 @@ import { ComingSoonBadge, ComingSoonLink, siteReady } from "@/components/coming-
 import { Logo } from "@/components/brand/Logo";
 import { MotionToggle } from "@/components/motion/MotionToggle";
 import { HideOnHome } from "./HideOnHome";
-import { ArrowRight, ChevronDown, Mail, Phone, Sprout } from "@/components/ui/lucide";
+import { ArrowRight, Mail, Phone, Sprout } from "@/components/ui/lucide";
 import { site } from "@/config/site";
 import { t } from "@/lib/ui-text";
 import type { SiteNavGroup } from "@/lib/site-nav";
@@ -34,28 +34,28 @@ export function Footer({ roots, siteNav }: { roots: MenuRootNav[]; siteNav: Site
   const legal: FLink[] = toLinks(legalGroup);
   const linkCls =
     "inline-flex min-h-tap-min items-center text-sm text-cream-100 transition-[color,translate] duration-250 hover:text-white motion-safe:hover:translate-x-1";
-  const item = (l: FLink) => (
-    <span className="inline-flex flex-wrap items-center gap-x-2">
-      {l.href === null ? (
-        <span className="inline-flex min-h-tap-min items-center text-sm text-cream-100/80">{l.label}</span>
-      ) : l.external ? (
-        <a href={l.href} target="_blank" rel="noopener noreferrer" className={linkCls}>
-          <span data-link-draw="">{l.label}</span>
-        </a>
-      ) : (
-        <Link href={l.href} className={linkCls}>
-          {/* K-272: underline draws in from the left on hover/focus (motion.css [data-link-draw]) */}
-          <span data-link-draw="">{l.label}</span>
-        </Link>
-      )}
-      {l.soon && <ComingSoonBadge tone="onDark" />}
-    </span>
-  );
+  // K-295: one <li> flex row, no wrapper span; the draw-underline span only on desktop (hover devices).
+  const itemCls = "flex flex-wrap items-center gap-x-2";
+  const item = (l: FLink, draw: boolean) => {
+    const label = draw ? <span data-link-draw="">{l.label}</span> : l.label;
+    return (
+      <>
+        {l.href === null ? (
+          <span className="inline-flex min-h-tap-min items-center text-sm text-cream-100/80">{l.label}</span>
+        ) : l.external ? (
+          <a href={l.href} target="_blank" rel="noopener noreferrer" className={linkCls}>{label}</a>
+        ) : (
+          <Link href={l.href} className={linkCls}>{label}</Link>
+        )}
+        {l.soon && <ComingSoonBadge tone="onDark" />}
+      </>
+    );
+  };
   const seller = siteReady.sellerName ? site.sellerName : t("brand.siteName");
 
   return (
     <footer
-      className="relative -mt-9 overflow-hidden rounded-t-panel bg-gradient-forest-deep text-cream-100"
+      className="relative -mt-9 overflow-hidden rounded-t-panel [contain-intrinsic-size:auto_640px] [content-visibility:auto] bg-gradient-forest-deep text-cream-100"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <TextureGrain strength={0.12} />
@@ -107,8 +107,8 @@ export function Footer({ roots, siteNav }: { roots: MenuRootNav[]; siteNav: Site
               <h2 className="font-sans text-sm font-semibold tracking-normal text-cream-200">{c.title}</h2>
               <ul className={`mt-3 ${i === 0 ? "grid grid-cols-2 gap-x-4" : ""}`}>
                 {c.links.map((l) => (
-                  <li key={l.href ?? l.label}>
-                    {item(l)}
+                  <li key={l.href ?? l.label} className={itemCls}>
+                    {item(l, true)}
                   </li>
                 ))}
               </ul>
@@ -118,8 +118,8 @@ export function Footer({ roots, siteNav }: { roots: MenuRootNav[]; siteNav: Site
             <h2 className="font-sans text-sm font-semibold tracking-normal text-cream-200">{t("footer.col.legal")}</h2>
             <ul className="mt-3">
               {legal.map((l) => (
-                <li key={l.href ?? l.label}>
-                  {item(l)}
+                <li key={l.href ?? l.label} className={itemCls}>
+                  {item(l, true)}
                 </li>
               ))}
             </ul>
@@ -131,12 +131,12 @@ export function Footer({ roots, siteNav }: { roots: MenuRootNav[]; siteNav: Site
               <details key={c.title} className="group/acc">
                 <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between text-base font-semibold [&::-webkit-details-marker]:hidden">
                   <h2 className="font-sans text-base font-semibold tracking-normal text-cream-200">{c.title}</h2>
-                  <ChevronDown size={22} className="text-cream-100 transition-transform duration-250 group-open/acc:rotate-180" />
+                  <span aria-hidden="true" className="mr-1 size-2.5 -translate-y-0.5 rotate-45 border-b-2 border-r-2 border-cream-100 transition-transform duration-250 group-open/acc:-rotate-[135deg] group-open/acc:translate-y-0.5" />
                 </summary>
                 <ul className="grid grid-cols-2 gap-x-4 pb-4">
                   {c.links.map((l) => (
-                    <li key={l.href ?? l.label}>
-                      {item(l)}
+                    <li key={l.href ?? l.label} className={itemCls}>
+                      {item(l, false)}
                     </li>
                   ))}
                 </ul>
@@ -145,8 +145,8 @@ export function Footer({ roots, siteNav }: { roots: MenuRootNav[]; siteNav: Site
           </div>
           <ul className="flex flex-wrap gap-x-6 lg:hidden">
             {legal.map((l) => (
-              <li key={l.href ?? l.label}>
-                {item(l)}
+              <li key={l.href ?? l.label} className={itemCls}>
+                {item(l, false)}
               </li>
             ))}
           </ul>

@@ -1,0 +1,86 @@
+{
+ "bluepoint": {
+  "src": "/images/brands/bluepoint.webp",
+  "width": 279,
+  "height": 160,
+  "source": "https://greenleaf-global.com/data/files/article/9627/2311221454O8fxq2Q72L.jpg"
+ },
+ "carich": {
+  "src": "/images/brands/carich.webp",
+  "width": 312,
+  "height": 160,
+  "source": "https://greenleaf-global.com/data/files/article/1/2310272003fjdRq5ugFl.png"
+ },
+ "greenleaf": {
+  "src": "/images/brands/greenleaf.webp",
+  "width": 664,
+  "height": 128,
+  "source": "https://greenleaf-global.com/data/files/article/1/2310271459nsy7W7UceO.png"
+ },
+ "ilife": {
+  "src": "/images/brands/ilife.webp",
+  "width": 293,
+  "height": 160,
+  "source": "https://greenleaf-global.com/data/files/article/9627/2311221325wYOTaXDrdg.jpg"
+ },
+ "jinghuxi": {
+  "src": "/images/brands/jinghuxi.webp",
+  "width": 260,
+  "height": 160,
+  "source": "https://greenleaf-global.com/data/files/article/9627/2311221749igl3nDt4U8.jpg"
+ },
+ "kardli": {
+  "src": "/images/brands/kardli.webp",
+  "width": 284,
+  "height": 160,
+  "source": "https://greenleaf-global.com/data/files/article/9627/2311221725PvX8GwPgWU.jpg"
+ },
+ "maiweis": {
+  "src": "/images/brands/maiweis.webp",
+  "width": 440,
+  "height": 79,
+  "source": "https://greenleaf-global.com/data/files/article/9627/2311221628fbkEgLsDay.jpg"
+ },
+ "marvisia": {
+  "src": "/images/brands/marvisia.webp",
+  "width": 234,
+  "height": 160,
+  "source": "https://greenleaf-global.com/data/files/article/1/2310271536tNlLvjbLmm.png"
+ },
+ "miaorou": {
+  "src": "/images/brands/miaorou.webp",
+  "width": 126,
+  "height": 43,
+  "source": "https://greenleaf-global.com/data/files/article/1/23072811550LyCUDSnXh.png"
+ },
+ "nilrich": {
+  "src": "/images/brands/nilrich.webp",
+  "width": 189,
+  "height": 94,
+  "source": "https://greenleaf-global.com/data/files/article/1/2310271647d0gk5pIXqA.png"
+ },
+ "pinkpoint": {
+  "src": "/images/brands/pinkpoint.webp",
+  "width": 362,
+  "height": 50,
+  "source": "https://greenleaf-global.com/data/files/article/1/2310271520bpBmHMUpXZ.png"
+ },
+ "sealuxe": {
+  "src": "/images/brands/sealuxe.webp",
+  "width": 423,
+  "height": 160,
+  "source": "https://greenleaf-global.com/data/files/article/1/23102716586FfL9QkUMe.png"
+ },
+ "yibeile": {
+  "src": "/images/brands/yibeile.webp",
+  "width": 287,
+  "height": 160,
+  "source": "https://greenleaf-global.com/data/files/article/9627/2311221606bJYriTaavd.jpg"
+ },
+ "yuezhonggui": {
+  "src": "/images/brands/yuezhonggui.webp",
+  "width": 470,
+  "height": 158,
+  "source": "https://greenleaf-global.com/data/files/article/9627/23112213441bfWTQOKHk.jpg"
+ }
+}

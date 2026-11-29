@@ -84,7 +84,8 @@ export function whenHeroIntroDone(scope?: Element | null): Promise<void> {
   if (!host || !document.documentElement.hasAttribute("data-intro")) return Promise.resolve();
   const anims = host.getAnimations?.({ subtree: true }) ?? [];
   if (anims.length === 0) return Promise.resolve();
-  const cap = new Promise<void>((r) => window.setTimeout(r, HERO_INTRO.total + 300));
+  const splash = document.documentElement.hasAttribute("data-splash") ? 1300 : 0; // K-308: the intro waits for the curtain
+  const cap = new Promise<void>((r) => window.setTimeout(r, HERO_INTRO.total + 300 + splash));
   const all = Promise.all(anims.map((a) => a.finished.catch(() => undefined))).then(() => undefined);
   return Promise.race([all, cap]);
 }

@@ -1,16 +1,23 @@
 import Link from "next/link";
 import { LeafHeartSpecimen } from "@/components/illustrations";
+import { TintBackdrop } from "@/components/motion/TintBackdrop";
 import { ProductCard } from "@/components/product/ProductCard";
 import type { ProductSummary } from "@/lib/products";
 import { t } from "@/components/sections/copy";
 import { Eyebrow } from "../parts";
-import { AccentZone } from "./AccentZone";
+import { IdleMount } from "./MountWhen";
+
+const card = (p: ProductSummary) => (
+  <li key={p.id} data-motion="M-9" className="w-[78%] shrink-0 snap-start sm:w-[46%] lg:w-auto">
+    <ProductCard product={p} sizes="(min-width:1024px) 290px, 78vw" />
+  </li>
+);
 
 /**
- * Vitrin 1 "Türkiye'de satışta" (brief §5) — RecolorZone Z3: hovering/focusing a card with a palette repaints the zone
- * tint, the outline count and the specimen leaf (only RECOLOR_VARS; price, CTA and badges never change).
+ * Vitrin 1 "Türkiye'de satışta" (brief §5). K-297 cheap tint: hovering a card cross-fades a backdrop (TintBackdrop, opacity only);
+ * the outline count and the specimen leaf keep the brand accent.
  * Header collage: giant outline count (= total, decor, aria-hidden, follows --accent-decor) behind eyebrow + H2, a
- * paper-cut heart leaf bleeding off the right edge (sway). Grid: 4 x 2 cards on desktop, a 1.25-card rail on phones
+ * paper-cut heart leaf bleeding off the right edge (sway on showcase hover). Grid: 4 x 2 cards on desktop, a 1.25-card rail on phones
  * (one list, two layouts: no duplicated cards). Cards stay white; price, member price and PV are complete (K-036, K-062).
  */
 export function Showcase({
@@ -33,7 +40,9 @@ export function Showcase({
   products = products.filter((p) => p.image); // showcases only with an official image (K-153)
   if (products.length === 0) return null;
   return (
-    <AccentZone aria-labelledby={id} linkHeader className="relative mt-0 overflow-hidden bg-surface py-section">
+    <section aria-labelledby={id} data-tint-zone="" data-svg-host="" className="relative isolate mt-0 overflow-hidden bg-surface py-section">
+      <TintBackdrop />
+      {/* the whole showcase is the leaf's host: hovering the section or its cards sways the paper-cut leaf */}
       <LeafHeartSpecimen className="pointer-events-none absolute -right-8 -top-10 hidden w-40 rotate-[24deg] md:block lg:-right-6 lg:w-56" />
       <div className="relative mx-auto max-w-page px-gutter">
         <div className="relative flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
@@ -59,13 +68,11 @@ export function Showcase({
         </div>
 
         <ul className="-mx-gutter mt-8 flex scroll-px-gutter snap-x snap-mandatory gap-grid-gap overflow-x-auto px-gutter pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0 lg:pb-0">
-          {products.slice(0, 8).map((p) => (
-            <li key={p.id} data-motion="M-9" className="w-[78%] shrink-0 snap-start sm:w-[46%] lg:w-auto">
-              <ProductCard product={p} sizes="(min-width:1024px) 290px, 78vw" />
-            </li>
-          ))}
+          {/* K-295: the first 4 cards are in the first HTML; the other 4 (second desktop row / rail tail) mount when idle */}
+          {products.slice(0, 4).map(card)}
+          <IdleMount>{products.slice(4, 8).map(card)}</IdleMount>
         </ul>
       </div>
-    </AccentZone>
+    </section>
   );
 }

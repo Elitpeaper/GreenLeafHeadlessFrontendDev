@@ -1,6 +1,5 @@
 import Image, { getImageProps } from "next/image";
 import type { ReactNode } from "react";
-import { preload } from "react-dom";
 import { PvChip } from "@/components/product/PvChip";
 import { cssVars } from "@/lib/css";
 import type { ProductSummary } from "@/lib/products";
@@ -114,7 +113,8 @@ function Photo({ image, priority, sizes }: { image: StockImage; priority: boolea
       src={image.src}
       alt=""
       fill
-      priority={priority}
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : "auto"}
       sizes={sizes}
       placeholder={image.blurDataURL ? "blur" : "empty"}
       blurDataURL={image.blurDataURL}
@@ -125,18 +125,15 @@ function Photo({ image, priority, sizes }: { image: StockImage; priority: boolea
 }
 
 function ArtDirected({ image, mobile, priority, sizes }: { image: StockImage; mobile: StockImage; priority: boolean; sizes: string }) {
-  const common = { alt: "", fill: true, sizes, priority } as const;
+  const common = { alt: "", fill: true, sizes, loading: priority ? "eager" : "lazy", fetchPriority: priority ? "high" : "auto" } as const;
   const {
     props: { srcSet: desktopSet },
   } = getImageProps({ ...common, src: image.src });
   const {
     props: { srcSet: mobileSet, ...rest },
   } = getImageProps({ ...common, src: mobile.src, sizes: "80vw" });
-  if (priority) {
-    // LCP: React 19 hoists these into <head>; each preload only fires for its own viewport (P-04).
-    preload(desktopSet?.split(" ")[0] ?? image.src, { as: "image", imageSrcSet: desktopSet, imageSizes: sizes, media: "(min-width: 640px)", fetchPriority: "high" });
-    preload(mobileSet?.split(" ")[0] ?? mobile.src, { as: "image", imageSrcSet: mobileSet, imageSizes: "80vw", media: "(max-width: 639px)", fetchPriority: "high" });
-  }
+  // No preload() hints here: hints in the "/" RSC payload were replayed on every page by the home prefetch (unused
+  // preload warning + a wasted download). The <img> sits at the top of the HTML with fetchpriority=high + eager.
   return (
     <picture>
       <source media="(min-width: 640px)" srcSet={desktopSet} sizes={sizes} />

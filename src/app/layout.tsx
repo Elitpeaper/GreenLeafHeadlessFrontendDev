@@ -3,6 +3,12 @@ import { FontSwitcher } from "@/components/dev/FontSwitcher";
 import { MotionRoot } from "@/components/motion/MotionRoot";
 import { site, siteUrl } from "@/config/site";
 import { fontBootScript, fontVariables } from "@/lib/fonts";
+// Swiper styles are global (≈ 6 KB): as a "/" route chunk they were preloaded, unused, on every page through the home
+// prefetch (console "preloaded but not used" warning).
+import "swiper/css";
+import "swiper/css/a11y";
+import "swiper/css/effect-fade";
+import "@/styles/brands.css";
 import "./globals.css";
 
 // Site-wide defaults; pages override. Final copy + canonical strategy: seo-uzmani (src/lib/seo/).

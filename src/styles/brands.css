@@ -1,0 +1,37 @@
+/* K-307 brand slider: linear continuous glide; native strip before Swiper / in the reduced tier */
+[data-brand-slider] .swiper-wrapper {
+  transition-timing-function: linear !important;
+}
+[data-brand-slider]:not(.swiper-initialized) .swiper-wrapper {
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-inline: var(--spacing-gutter, 16px);
+}
+[data-brand-slider]:not(.swiper-initialized) .swiper-wrapper::-webkit-scrollbar {
+  display: none;
+}
+[data-brand-slider]:not(.swiper-initialized) .swiper-slide {
+  scroll-snap-align: start;
+}
+/* logo: calm grey at rest, brand colours on hover / focus */
+[data-brand-logo] {
+  filter: grayscale(1);
+  opacity: 0.62;
+  transition:
+    filter 0.35s ease,
+    opacity 0.35s ease,
+    scale 0.35s var(--motion-ease-out, ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-brand-tile]:hover [data-brand-logo] {
+    filter: none;
+    opacity: 1;
+    scale: 1.06;
+  }
+}
+[data-brand-tile]:focus-visible [data-brand-logo] {
+  filter: none;
+  opacity: 1;
+}

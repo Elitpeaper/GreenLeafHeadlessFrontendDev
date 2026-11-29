@@ -13,22 +13,11 @@ export function motionTier(): MotionTier {
   return v === "on" ? "on" : v === "reduced" ? "reduced" : "off";
 }
 
-export const motionFull = (): boolean => motionTier() === "on";
-
 /** Calls `cb(tier)` whenever html[data-motion] changes. Returns the unsubscribe function. */
 export function onMotionTier(cb: (tier: MotionTier) => void): () => void {
   const mo = new MutationObserver(() => cb(motionTier()));
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion"] });
   return () => mo.disconnect();
-}
-
-/** The visitor's saved choice ("Hareketi azalt" switch). A ?motion= preview override wins for the session. */
-export function savedMotionChoice(): "on" | "reduced" {
-  try {
-    return localStorage.getItem(KEY) === "reduced" ? "reduced" : "on";
-  } catch {
-    return "on";
-  }
 }
 
 /** Saves the visitor's choice and switches the tier live (CSS + runtime + Lenis + GSAP follow html[data-motion]). */

@@ -14,8 +14,7 @@
  *   Variants are automatic from data:
  *     availability "yakinda" → "Türkiye'ye yakında" badge, no prices, PV chip, no cart button
  *     theme "premium-gold"    → gold foil tile, gold glow + double rule, "Premium" eyebrow (prices/CTA unchanged)
- *     accent (palette)        → tile tint + hover band in product colours; root carries data-accent so the card is a
- *                                hover-recolor TRIGGER inside any [data-accent-zone] (Z3 vitrin)
+ *     accent (palette)        → tile tint in product colours; data-tint = trigger of the cheap showcase tint (K-297)
  *     hoverImage (optional)   → if the data layer provides `hoverImage`, it cross-fades in on hover
  *
  *   <ProductCardMini product={p} />                horizontal link card (mega menu, search panel, empty cart)
@@ -25,13 +24,13 @@
  *
  * K-174 anatomy (docs/tasarim/kart-ilham.md): frameless card; the 4:5 image tile carries the tint, shadow and all
  * overlays (badge top-left, heart top-right, detail panel + quick add bottom). The cart action is ALWAYS visible
- * (round bag button) and grows into a labelled "Sepete ekle" pill on hover/focus — it is never hidden behind hover.
+ * (round bag button, bottom-right of the image) and turns + opens into a "Sepete ekle" pill on hover/focus (K-296).
  * Body: brand eyebrow · name (2 lines reserved) · meta (1 line reserved) · prices pinned to the bottom (mt-auto),
  * so every card in a row lines up.
  *
  * Whole card links to the PDP via the title link's ::after; favourite + add-to-cart sit above it (z-10).
- * Motion hooks (hareket-tasarimcisi): data-product-card, data-card-shadow (article::before), data-card-tile (+::before light,
- * ::after accent glow), data-card-glare (+::after sweep), data-motion="card-media" (the <img>) | "card-band" | "card-reveal".
+ * Motion hooks (hareket-tasarimcisi): data-product-card (lift + vanilla-tilt), data-card-shadow (article::before), data-card-tile
+ * (+::after accent glow), data-card-glare (+::after sweep), data-motion="card-media" (the <img>) | "card-band" | "card-reveal".
  *
  * K-288 DOM diet (was 56 elements per card, now ~25): decoration lives in pseudo-elements, dt/dd are flat, the body has
  * no wrapper, the second hover image is the only optional extra. Hover state is a single [data-product-card]:hover in
@@ -42,7 +41,6 @@ import { GoldDoubleRule } from "@/components/brand/ornaments";
 import { AddToCartButton } from "@/components/shell/AddToCartButton";
 import { ArrowRight } from "@/components/ui/lucide";
 import type { ProductSummary } from "@/lib/catalog/types";
-import { accentTriggerProps } from "@/lib/theme/accent";
 import { accentStyle } from "@/lib/theme/palette";
 import { t } from "@/lib/ui-text";
 import { Badge } from "./Badge";
@@ -92,15 +90,15 @@ export function ProductCard({ product: p, priority = false, sizes = CARD_GRID_SI
       data-card-shadow=""
       data-availability={p.availability}
       data-theme={premium ? "premium-gold" : undefined}
-      {...accentTriggerProps(p.accent)}
+      data-tint={p.accent?.["--accent-decor"] || undefined}
       style={!premium && p.accent ? accentStyle(p.accent) : undefined}
       className={`@container/card relative flex h-full min-w-0 flex-col [contain:layout_style] ${
         surface === "default" ? "" : `rounded-tile bg-surface p-card-pad [--card-pad:var(--spacing-card-pad)] ${surface === "forest" ? "shadow-card-on-forest" : "shadow-card"}`
       } ${className}`}
     >
       {/* ------------------------------------------------------------ image tile */}
-      {/* P-02/K-272 perf: the hover depth is a pre-painted shadow layer (article::before, only its opacity moves), so the
-          tilting tile never repaints a box-shadow. */}
+      {/* The hover depth is a pre-painted shadow layer (article::before, only its opacity moves). Tilt + cursor glare =
+          vanilla-tilt (card-tilt.ts, K-298). */}
       <div
         data-card-tile=""
         className={`relative aspect-[4/5] overflow-hidden rounded-tile shadow-xs ${premium ? TILE_LIGHT_GOLD : TILE_LIGHT} ${
@@ -111,7 +109,8 @@ export function ProductCard({ product: p, priority = false, sizes = CARD_GRID_SI
               : "bg-cream-100"
         }`}
       >
-        {/* K-272 hover light: a pre-painted glare layer that fx.ts slides with translate; its ::after is the one-shot sweep */}
+        {/* K-272 hover light: a pre-painted glare layer that card-tilt.ts slides under the cursor (vanilla-tilt tiltChange);
+            its ::after is the one-shot sweep */}
         <span aria-hidden="true" data-card-glare="" className="pointer-events-none absolute inset-0 z-[3]" />
 
         {/* Hover band (3px, product/theme stripes as one gradient). */}
@@ -158,12 +157,12 @@ export function ProductCard({ product: p, priority = false, sizes = CARD_GRID_SI
             {detail}
           </p>
         )}
-        {/* Always-visible quick add (round) that opens into a labelled pill on hover/focus. */}
+        {/* K-296: always-visible round quick add (image bottom-right) that turns and opens into a labelled pill on hover/focus. */}
         {p.sellable && !comingSoon && (
           <AddToCartButton code={p.code} name={p.name} variant="quick" className="absolute bottom-2 right-2 z-[4] @min-[220px]/card:bottom-3 @min-[220px]/card:right-3" />
         )}
         {comingSoon && (
-          // K-272: same round button -> pill opening as the cart button, but "Ürünü incele" (no add to cart, K-038).
+          // K-272 / K-296: same round button -> pill opening as the cart button, but "Ürünü incele" (no add to cart, K-038).
           // Decorative: the whole card is already the link (title ::after), so clicks pass through. The round disc is the
           // arrow svg itself (padding + ring), not a wrapper.
           <span

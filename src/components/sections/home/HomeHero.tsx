@@ -15,7 +15,7 @@ import { ATMOSPHERE } from "../media";
 import { InlineStripe } from "../parts";
 import { creamCta } from "../PageHero";
 import { PhotoFrame, Sticker, layerVars } from "./HeroCollage";
-import { HeroSwiper } from "./HeroSwiper";
+import { HeroSwiper, LazyCollage } from "./HeroSwiper";
 
 /**
  * Home hero "Mühür" (K-233 + K-172 + K-243, brief §2). ONE scene:
@@ -227,7 +227,7 @@ export function HomeHero({
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-20">
         <div className="mx-auto max-w-wide px-gutter pt-6 lg:pt-8">
           <IntroLogo className="w-[88px] rounded-full shadow-badge lg:w-[136px]">
-            <Image src="/brand/greenleaf-mark.svg" alt="" width={136} height={136} priority unoptimized draggable={false} className="block h-auto w-full" />
+            <Image src="/brand/greenleaf-mark.svg" alt="" width={136} height={136} loading="eager" unoptimized draggable={false} className="block h-auto w-full" />
           </IntroLogo>
         </div>
       </div>
@@ -342,7 +342,7 @@ function SlideFrame({
         </div>
       </div>
       <div aria-hidden="true" className="relative mt-6 h-60 sm:h-80 md:col-span-5 md:col-start-8 md:mb-16 md:mt-0 md:h-auto lg:col-span-5 lg:col-start-8">
-        {children}
+        {intro ? children : <LazyCollage>{children}</LazyCollage>}
       </div>
     </div>
   );

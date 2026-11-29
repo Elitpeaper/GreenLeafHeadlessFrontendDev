@@ -37,7 +37,7 @@ function Card({ p }: { p: ProductSummary }) {
     <a
       href={p.href}
       data-motion="card"
-      {...(p.accent ? accentTriggerProps(p.accent) : { "data-accent-trigger": "" })}
+      {...accentTriggerProps(p.accent)}
       className="block rounded-lg bg-white p-card-pad ring-1 ring-line"
     >
       <span data-motion-part="band" aria-hidden="true" className="mb-3 block h-1 rounded-pill bg-accent-decor" style={{ background: "var(--stripe-1)" }} />
@@ -73,7 +73,7 @@ export default async function MotionLabPage() {
     <>
       <MotionRoot />
       {/* ---------------------------------------------------------------- header: H1, H2, H3, H4, H6, H7, H8, H9 */}
-      <header id="header-accent" data-accent-zone="header" data-motion="H6" className="sticky top-0 z-(--z-header)">
+      <header id="header-accent" data-motion="H6" className="sticky top-0 z-(--z-header)">
         <div data-motion-part="main" className="bg-white">
           <div data-motion="H1" aria-hidden="true" className="grid grid-rows-[2px_1px_1px]">
             <span className="bg-stripe-1" />
@@ -91,7 +91,7 @@ export default async function MotionLabPage() {
                 Kategoriler
               </summary>
               <div data-motion="megamenu" className="absolute left-0 top-full z-(--z-megamenu) mt-2 w-[min(92vw,52rem)] overflow-hidden rounded-lg bg-white shadow-overlay">
-                <RecolorZone kind="menu" link={["header-accent"]} className="grid gap-4 p-5 md:grid-cols-[1fr_16rem]">
+                <RecolorZone kind="menu" className="grid gap-4 p-5 md:grid-cols-[1fr_16rem]">
                   <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                     {["Cilt Bakımı", "Saç Bakımı", "Vücut Bakımı", "Ağız ve Diş", "Ev ve Temizlik", "Setler"].map((t) => (
                       <li key={t} data-motion-part="tile" className="overflow-hidden rounded-md bg-surface-muted p-3 text-sm font-medium">
