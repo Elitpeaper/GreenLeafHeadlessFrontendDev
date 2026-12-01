@@ -9,12 +9,13 @@
  * Motion hooks: data-motion="cart-drawer" | "cart-line" | "cart-totals" | "checkout-note" (data-flash on click).
  */
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { useEffect, useRef, useState } from "react";
 import { LeafCluster } from "@/components/brand/LeafCluster";
 import { Money, PricePair } from "@/components/product/Price";
 import { PvChip } from "@/components/product/PvChip";
 import { ArrowRight, Info, Leaf, Lock, Minus, Plus, Trash2, X } from "@/components/ui/lucide";
+import { isPagePassive } from "@/config/page-status";
 import { CART_MAX_QTY } from "@/config/storefront";
 import { closeLayer, openLayer } from "@/lib/a11y/modal-layer";
 import { useCart, useCartActions, useCheckout } from "@/lib/cart";
@@ -248,9 +249,10 @@ export default function CartDrawerPanel() {
                 className={`mt-1.5 flex gap-2 rounded-md px-2 py-1.5 text-sm text-ink-muted ${flash > 0 ? "bg-accent-soft" : ""}`}
               >
                 <Info size={18} className="mt-0.5 shrink-0 text-blue-700" />
-                {t("cart.checkout.explain")}
+                {isPagePassive("/uye-ol") ? t("cart.checkout.explainNoMembership") : t("cart.checkout.explain")}
               </p>
 
+              {!isPagePassive("/uye-ol") && (
               <Link
                 href="/uye-ol"
                 onClick={() => dismiss()}
@@ -259,6 +261,7 @@ export default function CartDrawerPanel() {
                 {t("cart.membership.cta")}
                 <ArrowRight size={18} />
               </Link>
+              )}
               <button type="button" onClick={() => dismiss()} className="mt-1 flex min-h-tap w-full items-center justify-center text-sm font-medium text-ink underline underline-offset-4 transition-[color,background-color,border-color,box-shadow,text-decoration-color] duration-250 hover:text-green-800">
                 {t("cart.continue")}
               </button>

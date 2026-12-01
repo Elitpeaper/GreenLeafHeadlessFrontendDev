@@ -8,7 +8,9 @@
  *   <SearchBox quickLinks variant="sheet" scopes scope onScopeChange onDone />        // full screen (mobile, scope chip strip)
  * Scope (header-arama-kategori.md §2.1): "" = all products; otherwise a root category slug -> `kok` on the API and on /arama.
  */
-import Link from "next/link";
+import { useLocale } from "@/lib/i18n/client";
+import { localizeHref } from "@/lib/i18n/config";
+import Link from "@/lib/i18n/Link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, type RefObject } from "react";
 import { ProductCardMini } from "@/components/product/ProductCardParts";
@@ -55,6 +57,7 @@ export function SearchBox({
 }) {
   const { t } = useT();
   const router = useRouter();
+  const locale = useLocale();
   const [q, setQ] = useState("");
   const [results, setResults] = useState<Results | null>(null);
   const [failed, setFailed] = useState(false);
@@ -78,7 +81,7 @@ export function SearchBox({
     const timer = window.setTimeout(async () => {
       try {
         const kok = scoped ? `&kok=${encodeURIComponent(scope)}` : "";
-        const res = await fetch(`/api/arama?q=${encodeURIComponent(term)}&limit=6${kok}`, { signal: ctrl.signal });
+        const res = await fetch(`/api/arama?q=${encodeURIComponent(term)}&limit=6&lang=${locale}${kok}`, { signal: ctrl.signal });
         if (!res.ok) throw new Error(String(res.status));
         const hits = (await res.json()) as SearchHit[];
         const total = Number(res.headers.get("X-Search-Total"));
@@ -93,7 +96,7 @@ export function SearchBox({
       window.clearTimeout(timer);
       ctrl.abort();
     };
-  }, [q, scope, scoped]);
+  }, [q, scope, scoped, locale]);
 
   // "/" shortcut (not in the sheet), outside click
   useEffect(() => {
@@ -157,7 +160,7 @@ export function SearchBox({
       const hit = visibleHits[activeIdx];
       if (hit) {
         e.preventDefault();
-        router.push(hit.href);
+        router.push(localizeHref(locale, hit.href));
         done();
       }
     }
@@ -298,12 +301,12 @@ export function SearchBox({
   return (
     <form
       ref={wrap}
-      action="/arama"
+      action={localizeHref(locale, "/arama")}
       role="search"
       onSubmit={(e) => {
         e.preventDefault();
         if (!term) return;
-        router.push(searchHref());
+        router.push(localizeHref(locale, searchHref()));
         done();
       }}
       className={sheet ? "flex h-full flex-col" : "relative w-full"}

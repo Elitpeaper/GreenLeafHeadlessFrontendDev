@@ -2,7 +2,7 @@
 
 /** Keşfet panel body (K-266, header-arama-kategori.md §4): 4 nav groups from getSiteNav() + photo tile. Lazy-loaded. */
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { ArrowRight } from "@/components/ui/lucide";
 import type { StockPhoto } from "@/components/listing/stock";
 import type { SiteNavGroup } from "@/lib/site-nav";

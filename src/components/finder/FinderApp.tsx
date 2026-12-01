@@ -1,12 +1,16 @@
 "use client";
 
+import { useLocale } from "@/lib/i18n/client";
+import { getLocale } from "#i18n-runtime";
+import { INTL_TAGS, localizeHref } from "@/lib/i18n/config";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Money, PriceBlock } from "@/components/product/Price";
 import { Badge } from "@/components/product/Badge";
 import { ProductCard } from "@/components/product/ProductCard";
 import { Check, ShoppingBag, X } from "@/components/ui/lucide";
+import { isPagePassive } from "@/config/page-status";
 import { emailCapture } from "@/config/storefront";
 import { useAddToCart } from "@/lib/cart";
 import {
@@ -47,6 +51,7 @@ export function FinderApp({
   initial: FinderSelection;
 }) {
   // Selection lives in the URL; updates use the History API directly (no server round trip, result ≤ 100 ms).
+  const locale = useLocale();
   const [sel, setSel] = useState<FinderSelection>(initial);
   useEffect(() => {
     const onPop = () => {
@@ -62,7 +67,7 @@ export function FinderApp({
   const go = (next: FinderSelection, push = false) => {
     const onTypePage = pathTip != null;
     const base = onTypePage && next.tip === pathTip ? `/cilt-tipine-gore/${pathTip}` : "/cilt-tipine-gore";
-    const url = `${base}${toFinderSearch(next, !(onTypePage && next.tip === pathTip))}`;
+    const url = localizeHref(locale, `${base}${toFinderSearch(next, !(onTypePage && next.tip === pathTip))}`);
     setSel(next);
     if (push) window.history.pushState(null, "", url);
     else window.history.replaceState(null, "", url);
@@ -280,7 +285,7 @@ function Results({
     const shared = p.concerns.filter((c) => (sel.ihtiyac as readonly string[]).includes(c));
     if (p.skinType.includes(sel.tip ?? "")) {
       return shared.length
-        ? t("finder.why.template", { tip: typeName(sel.tip ?? ""), ihtiyac: shared.map(concernName).join(", ").toLocaleLowerCase("tr") })
+        ? t("finder.why.template", { tip: typeName(sel.tip ?? ""), ihtiyac: shared.map(concernName).join(", ").toLocaleLowerCase(INTL_TAGS[getLocale()]) })
         : t("finder.why.templateTypeOnly", { tip: typeName(sel.tip ?? "") });
     }
     return t("finder.why.templateAllSkin");
@@ -450,9 +455,11 @@ function Results({
         <EmailCard enabled={emailCapture.enabled} />
         <SaveCard />
       </div>
+      {!isPagePassive("/uye-ol") && (
       <Link href="/uye-ol" className="mt-6 inline-flex min-h-tap items-center gap-1.5 font-medium text-green-700 underline decoration-transparent underline-offset-4 transition-[color,background-color,border-color,box-shadow,text-decoration-color] duration-250 hover:decoration-current">
         {t("finder.membership.line")} <span aria-hidden="true">→</span>
       </Link>
+      )}
       <div className="h-28 xl:hidden" aria-hidden="true" />
     </div>
   );

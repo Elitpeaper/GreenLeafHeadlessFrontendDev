@@ -4,7 +4,7 @@
  * One row of the K-266 all-pages menu (Keşfet panel + mobile drawer). Data comes from getSiteNav() (server) as props.
  * soon -> "Çok yakında" pill, link still works; href === null (external, not supplied) -> passive row, never a link.
  */
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { useFavoritesCount, useFavoritesHydration } from "@/components/product/favorites";
 import { ArrowUpRight } from "@/components/ui/lucide";
 import type { SiteNavItem } from "@/lib/site-nav";

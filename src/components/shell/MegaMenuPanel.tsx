@@ -4,7 +4,7 @@
  * Mega menu panel body (roots · sub-category tiles · featured + promo). Loaded lazily by MegaMenu on first hover /
  * focus / click intent (or browser idle) so its markup, next/image and ProductCardMini stay off the first-load JS (K-263).
  */
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { useEffect, type RefObject } from "react";
 import { ProductCardMini } from "@/components/product/ProductCardParts";
 import { CategoryIllustration } from "@/components/illustrations/category-icons";

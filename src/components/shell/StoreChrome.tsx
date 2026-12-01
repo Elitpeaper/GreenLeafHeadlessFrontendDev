@@ -1,3 +1,4 @@
+import { initLocale } from "@/lib/i18n/server";
 import type { ReactNode } from "react";
 import { getCartCatalog, getCategoryTree } from "@/lib/products";
 import { CartProvider } from "@/lib/cart";
@@ -16,6 +17,7 @@ import { getMenuNav } from "./menu-data";
  * client slots never import @/lib/products.
  */
 export async function StoreChrome({ children }: { children: ReactNode }) {
+  await initLocale();
   const [tree, cartCatalog] = await Promise.all([
     getCategoryTree(),
     getCartCatalog(),

@@ -7,7 +7,7 @@
  * K-263). Layout: sticky section nav (desktop) / chip row (mobile) + stacked panels.
  */
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import type { ReactNode } from "react";
 import { ComingSoonBadge } from "@/components/coming-soon/ComingSoonBadge";
 import { EmptyCart, EmptyDocument, EmptyFavorites } from "@/components/illustrations/empty-states";
@@ -15,6 +15,7 @@ import { MotionToggle } from "@/components/motion/MotionToggle";
 import { Money } from "@/components/product/Price";
 import { useFavoritesHydration, useFavoritesStore } from "@/components/product/favorites";
 import { ArrowRight, ArrowUpRight, Heart, Leaf, Lock, Package, ShoppingBag, SlidersHorizontal, User, UserPlus } from "@/components/ui/lucide";
+import { isPagePassive } from "@/config/page-status";
 import { useCart, useCartActions } from "@/lib/cart";
 import { formatPv } from "@/lib/format";
 
@@ -83,6 +84,15 @@ function Field({ label, type = "text" }: { label: string; type?: string }) {
         className="mt-1.5 block min-h-control w-full cursor-not-allowed rounded-md bg-surface-muted px-4 text-ink-muted ring-1 ring-line"
       />
     </label>
+  );
+}
+
+/** K-314: action whose page is switched off — plain text + "Çok yakında", never a link. */
+function SoonAction({ label }: { label: string }) {
+  return (
+    <span className="inline-flex min-h-control items-center gap-2 px-2 text-sm text-ink-muted">
+      {label} <ComingSoonBadge />
+    </span>
   );
 }
 
@@ -158,10 +168,14 @@ export function AccountView({ copy, memberLoginUrl }: { copy: AccountCopy; membe
               </p>
             </form>
             <div className="mt-5 flex flex-wrap gap-3 border-t border-line pt-5">
-              <Link href="/uye-ol" className={btnPrimary}>
-                <UserPlus size={18} aria-hidden="true" />
-                {c("signin.join")}
-              </Link>
+              {isPagePassive("/uye-ol") ? (
+                <SoonAction label={c("signin.join")} />
+              ) : (
+                <Link href="/uye-ol" className={btnPrimary}>
+                  <UserPlus size={18} aria-hidden="true" />
+                  {c("signin.join")}
+                </Link>
+              )}
               {memberLoginUrl ? (
                 <a href={memberLoginUrl} target="_blank" rel="noopener" className={btnGhost}>
                   {c("signin.memberLogin")}
@@ -297,14 +311,22 @@ export function AccountView({ copy, memberLoginUrl }: { copy: AccountCopy; membe
             ))}
           </ul>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/uye-ol" className={btnPrimary}>
-              <UserPlus size={18} aria-hidden="true" />
-              {c("signin.join")}
-            </Link>
-            <Link href="/pv-nedir" className={btnGhost}>
-              {c("membership.pv")}
-              <ArrowRight size={18} aria-hidden="true" />
-            </Link>
+            {isPagePassive("/uye-ol") ? (
+              <SoonAction label={c("signin.join")} />
+            ) : (
+              <Link href="/uye-ol" className={btnPrimary}>
+                <UserPlus size={18} aria-hidden="true" />
+                {c("signin.join")}
+              </Link>
+            )}
+            {isPagePassive("/pv-nedir") ? (
+              <SoonAction label={c("membership.pv")} />
+            ) : (
+              <Link href="/pv-nedir" className={btnGhost}>
+                {c("membership.pv")}
+                <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+            )}
           </div>
         </Panel>
 

@@ -1,0 +1,34 @@
+{
+  "_note": "Translation of business-news.tr.json. Items hidden by S-069 are left out until confirmed.",
+  "disclaimer": "Earnings depend on personal effort and are not guaranteed.",
+  "attribution": "Source: official Greenleaf store announcements (August–October 2026) and the marketing plan.",
+  "items": [
+    {
+      "id": "gunluk-urunlerle-is",
+      "date": "2026-10-09",
+      "title": "Building a business with everyday products",
+      "summary": "Greenleaf offers a business model based on products people use regularly, such as cleaning, cosmetics and personal care products. Satisfied customers reorder when their products run out. By selling products, building a regular customer base and forming a team, members can benefit from the rewards in the marketing plan.",
+      "facts": [
+        "The source states that there are more than 5,000 products.",
+        "The source states that business partners get a 50% discount and cashback, and that the marketing plan has 12 types of income."
+      ],
+      "caveat": "Regular income does not happen by itself; it takes work, training and team support.",
+      "sourceUrl": "https://global.green-leaf.shop/novosti-kompanii-greenleaf/biznes-greenleaf-tovary-ezhednevnogo-sprosa",
+      "needsVerification": [
+        "%50 indirim ve 12 gelir türünün Türkiye pazarlama planında aynen geçerli olup olmadığı"
+      ]
+    },
+    {
+      "id": "girisimciler-icin-yeni-imkanlar",
+      "date": "2026-08-10",
+      "title": "New opportunities for entrepreneurs",
+      "summary": "Greenleaf has announced a new business partnership programme for small and medium-sized entrepreneurs. Participants can benefit from special offers and discounts on the company's products.",
+      "facts": [],
+      "caveat": "See the source announcement for programme details and terms of participation.",
+      "sourceUrl": "https://global.green-leaf.shop/novosti-kompanii-greenleaf/novye-vozmozhnosti-dlya-biznesa-s-green-leaf",
+      "needsVerification": [
+        "Program koşulları ve Türkiye’de geçerliliği"
+      ]
+    }
+  ]
+}

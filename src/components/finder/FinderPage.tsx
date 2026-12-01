@@ -8,6 +8,9 @@ import { getStockImage } from "@/lib/images";
 import type { FinderProduct } from "./candidates";
 import { t } from "@/components/sections/copy";
 import { getFinderCandidates } from "./candidates";
+import { pickClientText } from "@/lib/ui-text";
+import { UiTextProvider } from "@/lib/ui-text/client";
+import { FINDER_TEXT_PREFIXES } from "@/lib/ui-text/fill";
 import { FinderApp } from "./FinderApp";
 
 /**
@@ -46,7 +49,9 @@ export async function FinderPage({ tip, searchParams }: { tip?: SkinTypeSlug; se
           </HeroPhoto>
         }
       />      <Suspense fallback={<div className="mx-auto h-96 max-w-page px-gutter" aria-busy="true" />}>
-        <FinderWithParams candidates={candidates} tip={tip} searchParams={searchParams} />
+        <UiTextProvider dict={pickClientText(FINDER_TEXT_PREFIXES)}>
+          <FinderWithParams candidates={candidates} tip={tip} searchParams={searchParams} />
+        </UiTextProvider>
       </Suspense>
       {type && (
         <section aria-labelledby="type-about" className="mx-auto max-w-prose px-gutter pb-section">

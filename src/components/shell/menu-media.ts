@@ -7,7 +7,8 @@
 import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { mergeMenu, type MenuMediaMap, type MenuRoot, type MenuRootNav } from "./menu-model";
 
-export const MENU_MEDIA_URL = "/api/menu";
+/** One static file per language; switching the language reloads the page, so the module cache never mixes them. */
+const menuMediaUrl = () => `/api/menu/${document.documentElement.lang}`;
 
 let media: MenuMediaMap | null = null;
 let pending: Promise<void> | null = null;
@@ -15,7 +16,7 @@ const subs = new Set<() => void>();
 
 export function loadMenuMedia(): Promise<void> {
   if (media) return Promise.resolve();
-  pending ??= fetch(MENU_MEDIA_URL)
+  pending ??= fetch(menuMediaUrl())
     .then((r) => {
       if (!r.ok) throw new Error(`menu media ${r.status}`);
       return r.json() as Promise<MenuMediaMap>;

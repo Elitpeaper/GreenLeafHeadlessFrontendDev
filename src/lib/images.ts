@@ -6,6 +6,8 @@
  * Synchronous on purpose (static content, not catalog data). Prefer calling it from server components: blur
  * placeholders are inlined base64, so importing this into a client bundle ships the whole manifest.
  */
+import { getLocale } from "#i18n-runtime";
+import { catalogText } from "@/lib/i18n/content";
 import manifest from "@data/content/stock-images.json";
 
 export interface StockImage {
@@ -42,7 +44,7 @@ export function getStockImage(key: string, opts: { mobile?: boolean } = {}): Sto
   if (!s) return null;
   const v: ManifestVariant | undefined = opts.mobile ? s.mobile : s;
   if (!v) return null;
-  return { src: v.file, alt: s.alt, width: v.width, height: v.height, blurDataURL: v.blurDataURL };
+  return { src: v.file, alt: catalogText(getLocale()).images[key] ?? s.alt, width: v.width, height: v.height, blurDataURL: v.blurDataURL };
 }
 
 /** All registered slot keys (catalogue pages, QA). */

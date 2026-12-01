@@ -4,7 +4,7 @@
  * - Prev/next at the ends render as aria-disabled spans (no empty/"#" links, K-182).
  * - < 640px a narrower window is used (‹ 1 … 5 … N ›) so it fits 360px.
  */
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { ChevronLeft, ChevronRight } from "@/components/ui/lucide";
 import { t } from "@/lib/ui-text";
 

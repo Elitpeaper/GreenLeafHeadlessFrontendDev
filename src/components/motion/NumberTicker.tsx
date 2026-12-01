@@ -1,3 +1,5 @@
+import { getLocale } from "#i18n-runtime";
+import { INTL_TAGS } from "@/lib/i18n/config";
 import { motion, type MotionId } from "@/lib/motion/ids";
 
 /**
@@ -21,7 +23,7 @@ export function NumberTicker({
   point?: MotionId;
   className?: string;
 }) {
-  const text = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(value);
+  const text = new Intl.NumberFormat(INTL_TAGS[getLocale()], { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(value);
   return (
     <span className={className}>
       <span className="sr-only">

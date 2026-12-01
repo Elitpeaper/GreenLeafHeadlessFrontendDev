@@ -32,10 +32,9 @@ export const themes: {
   enabledFor: { gold: "premium-gold", premium: "premium-gold" },
 };
 
+/** Title and description are translated text: ui-text `collection.<key>.title` / `.description`. */
 export interface CollectionDef {
   key: string;
-  title: string;
-  description: string | null;
   /** Full theme for the collection page (K-092); null = brand theme. */
   theme: ThemeKey | null;
   /**
@@ -56,32 +55,24 @@ export interface CollectionDef {
 export const collections: CollectionDef[] = [
   {
     key: "turkiyede-satista",
-    title: "Türkiye'de satışta",
-    description: "Şimdi sipariş verilebilecek ürünler.",
     theme: null,
     rule: { type: "availability", value: "tr" },
     listed: true,
   },
   {
     key: "turkiyeye-yakinda",
-    title: "Türkiye'ye yakında",
-    description: "Yakında Türkiye'de satışa çıkacak Greenleaf ürünleri.",
     theme: null,
     rule: { type: "availability", value: "yakinda" },
     listed: true,
   },
   {
     key: "premium-gold",
-    title: "Gold koleksiyon",
-    description: "Altın dokunuşlu premium seri.",
     theme: "premium-gold",
     rule: { type: "themeHint", values: ["gold"] },
     listed: true,
   },
   {
     key: "one-cikanlar",
-    title: "Öne çıkanlar",
-    description: null,
     theme: null,
     rule: { type: "codes", codes: [] }, // filled by the user/merchandiser
     listed: false,

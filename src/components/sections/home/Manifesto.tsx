@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { PanelLeafSegments } from "@/components/illustrations";
 import { t } from "@/components/sections/copy";
 import { REASONS } from "../WhyGreenleaf";
@@ -31,32 +31,32 @@ export function Manifesto({ showStoryLink = true, panel = false }: { showStoryLi
             <PanelLeafSegments segments={3} className="size-full" />
           </div>
           <ul className="relative grid sm:grid-cols-3">
-            {REASONS.map(({ icon: Icon, title, body }) => (
-              <li key={title} className="flex flex-col items-center px-6 py-8 text-center md:px-8 md:py-12" data-motion="M-14">
+            {REASONS.map(({ icon: Icon, key }) => (
+              <li key={key} className="flex flex-col items-center px-6 py-8 text-center md:px-8 md:py-12" data-motion="M-14">
                 <Icon className="size-10 text-cream-100" aria-hidden="true" />
-                <h3 className="mt-4 text-xl font-semibold text-cream-100">{title}</h3>
-                <p className="mt-2 max-w-xs text-base text-cream-100">{body}</p>
+                <h3 className="mt-4 text-xl font-semibold text-cream-100">{t(`why.${key}.title`)}</h3>
+                <p className="mt-2 max-w-xs text-base text-cream-100">{t(`why.${key}.body`)}</p>
               </li>
             ))}
           </ul>
         </div>
       ) : (
       <ul className="relative mt-stack grid grid-cols-1 gap-grid-gap sm:grid-cols-3">
-        {REASONS.map(({ icon: Icon, title, body, band, tint }) => (
-          <li key={title} className="relative overflow-hidden rounded-lg bg-surface p-6 shadow-card ring-1 ring-line" data-motion="M-14">
+        {REASONS.map(({ icon: Icon, key, band, tint }) => (
+          <li key={key} className="relative overflow-hidden rounded-lg bg-surface p-6 shadow-card ring-1 ring-line" data-motion="M-14">
             <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-1 ${band}`} />
             <span className={`grid size-16 place-items-center rounded-full ${tint}`}>
               <Icon className="size-8 text-green-700" data-motion="M-16" />
             </span>
-            <h3 className="mt-5 text-xl text-ink">{title}</h3>
-            <p className="mt-2 text-base text-ink-muted">{body}</p>
+            <h3 className="mt-5 text-xl text-ink">{t(`why.${key}.title`)}</h3>
+            <p className="mt-2 text-base text-ink-muted">{t(`why.${key}.body`)}</p>
           </li>
         ))}
       </ul>
       )}
       {showStoryLink && (
       <div className="mt-8 text-center">
-        <Link href="/hakkimizda" className="inline-flex min-h-tap items-center gap-2 font-medium text-green-700 underline decoration-transparent underline-offset-4 transition-[color,background-color,border-color,box-shadow,text-decoration-color] duration-250 hover:decoration-current">
+        <Link href="/hakkimizda/greenleaf" className="inline-flex min-h-tap items-center gap-2 font-medium text-green-700 underline decoration-transparent underline-offset-4 transition-[color,background-color,border-color,box-shadow,text-decoration-color] duration-250 hover:decoration-current">
           {t("home.story.cta")} <span aria-hidden="true">→</span>
         </Link>
       </div>

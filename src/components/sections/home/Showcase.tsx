@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { LeafHeartSpecimen } from "@/components/illustrations";
 import { TintBackdrop } from "@/components/motion/TintBackdrop";
 import { ProductCard } from "@/components/product/ProductCard";

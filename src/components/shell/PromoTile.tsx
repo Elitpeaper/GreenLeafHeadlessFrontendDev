@@ -4,7 +4,7 @@
  * Text never sits on an image; it lives on the panel below.
  */
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { GoldRule } from "@/components/brand/ornaments";
 import { IconBadge, type BadgeGlyph } from "@/components/illustrations/badges";
 import { PatternLeafVeinEmboss } from "@/components/illustrations/patterns";

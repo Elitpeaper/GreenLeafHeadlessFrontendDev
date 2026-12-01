@@ -4,7 +4,7 @@
  * Mobile filter panel (kategori.md §6): bottom sheet (≤ 90% height), focus trap + Esc via modal-layer.ts (K-293), sticky footer
  * "N ürünü göster" + "Temizle". Filters are links, so they apply immediately; "göster" closes the sheet.
  */
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { useRef, type ReactNode } from "react";
 import { SlidersHorizontal, X } from "@/components/ui/lucide";
 import { closeLayer, openLayer } from "@/lib/a11y/modal-layer";

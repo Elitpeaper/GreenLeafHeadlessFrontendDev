@@ -1,3 +1,4 @@
+import { localeAlternates, runWithLocale } from "@/lib/i18n/server";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { t } from "@/lib/ui-text";
@@ -18,7 +19,7 @@ export function indexMetadata(type: PostType): Metadata {
   return {
     title: t(type === "haber" ? "news.title" : "blog.title"),
     description: t(type === "haber" ? "blog.metaDescription.news" : "blog.metaDescription.blog"),
-    alternates: { canonical: basePath(type) },
+    alternates: localeAlternates(basePath(type)),
   };
 }
 
@@ -27,7 +28,7 @@ export function IndexPage({ type, searchParams }: { type: PostType; searchParams
 }
 
 export async function staticParams(type: PostType) {
-  const slugs = await getPostSlugs(type);
+  const slugs = await runWithLocale("tr", () => getPostSlugs(type));
   return (slugs.length ? slugs : [NONE]).map((slug) => ({ slug }));
 }
 
@@ -37,7 +38,7 @@ export async function articleMetadata(type: PostType, slug: string): Promise<Met
   return {
     title: post.title,
     description: post.excerpt,
-    alternates: { canonical: `${basePath(type)}/${post.slug}` },
+    alternates: localeAlternates(`${basePath(type)}/${post.slug}`),
     openGraph: {
       type: "article",
       title: post.title,

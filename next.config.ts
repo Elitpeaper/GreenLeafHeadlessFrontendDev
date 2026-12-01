@@ -4,7 +4,16 @@ import type { NextConfig } from "next";
 const PREVIEW_ALL = process.env.NEXT_PUBLIC_PREVIEW_ALL === "1";
 
 /** Internal prototype/catalogue routes: never indexed, and /hareket-lab only exists on preview builds. */
-const INTERNAL_ROUTES = ["/hareket-lab", "/svg-kutuphanesi"];
+const INTERNAL_ROUTES = ["", "/en", "/ru"].flatMap((l) => [`${l}/hareket-lab`, `${l}/svg-kutuphanesi`]);
+
+/** K-321: Turkish has no URL prefix; keep in sync with src/lib/i18n/config.ts (next.config cannot import app modules). */
+const PREFIXED = ["en", "ru"];
+/** Every store redirect also works under /en and /ru. */
+const everyLocale = <T extends { source: string; destination: string }>(rules: T[]): T[] =>
+  rules.flatMap((r) => [
+    r,
+    ...PREFIXED.map((l) => ({ ...r, source: `/${l}${r.source}`, destination: `/${l}${r.destination === "/" ? "" : r.destination.replace(/^\/(?=\?)/, "")}` })),
+  ]);
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -25,6 +34,12 @@ const nextConfig: NextConfig = {
   // K-087 / SAYFA-HARITASI redirects. Temporary (307) until seo-uzmani fixes the final status codes.
   async redirects() {
     return [
+      // The internal /tr prefix is never a public address.
+      { source: "/tr", destination: "/", permanent: true },
+      { source: "/tr/:path*", destination: "/:path*", permanent: true },
+      // K-046 landing is Turkish only.
+      ...PREFIXED.map((l) => ({ source: `/${l}/yakinda`, destination: `/${l}`, permanent: false })),
+      ...everyLocale([
       { source: "/sepet", destination: "/?sepet=ac", permanent: false },
       { source: "/odeme", destination: "/?sepet=ac", permanent: false },
       { source: "/odeme/:path*", destination: "/?sepet=ac", permanent: false },
@@ -34,10 +49,13 @@ const nextConfig: NextConfig = {
       { source: "/pv", destination: "/pv-nedir", permanent: true },
       { source: "/kvkk", destination: "/yasal/kvkk-aydinlatma-metni", permanent: true },
       { source: "/cerez-politikasi", destination: "/yasal/cerez-politikasi", permanent: true },
-      { source: "/iletisim", destination: "/hakkimizda#iletisim", permanent: false },
+      { source: "/iletisim", destination: "/hakkimizda/biz-kimiz#iletisim", permanent: false },
+      { source: "/hakkimizda", destination: "/hakkimizda/greenleaf", permanent: false },
+      { source: "/biz-kimiz", destination: "/hakkimizda/biz-kimiz", permanent: false },
       { source: "/kategori", destination: "/", permanent: false },
       { source: "/urun", destination: "/", permanent: false },
       { source: "/koleksiyon", destination: "/", permanent: false },
+      ]),
     ];
   },
   // Production builds: /hareket-lab (hareket-tasarimcisi Faz 2 prototype) answers 404 — the rewrite runs before the
@@ -49,8 +67,13 @@ const nextConfig: NextConfig = {
         : [
             { source: "/hareket-lab", destination: "/__internal-disabled" },
             { source: "/hareket-lab/:path*", destination: "/__internal-disabled" },
+            { source: "/:lang(en|ru)/hareket-lab/:path*", destination: "/__internal-disabled" },
           ],
-      afterFiles: [],
+      // K-321: unprefixed pages are Turkish (app/[lang] with lang = tr). After public files and static API routes.
+      afterFiles: [
+        { source: "/", destination: "/tr" },
+        { source: "/:path((?!(?:tr|en|ru|api|_next)(?:/|$)).+)", destination: "/tr/:path" },
+      ],
       fallback: [],
     };
   },

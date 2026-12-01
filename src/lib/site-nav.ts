@@ -7,6 +7,7 @@
  *   nav[0].items[0] -> { label, href, soon, external, count?, children? }
  */
 import { SITE_NAV_GROUPS, siteNavDefs, type SiteNavCount, type SiteNavGroupKey } from "@/config/site-nav";
+import { isPagePassive } from "@/config/page-status";
 import { getBusinessNews } from "@/lib/content/business-news";
 import { getCollections } from "@/lib/products";
 import { t } from "@/lib/ui-text";
@@ -17,7 +18,7 @@ export interface SiteNavItem {
   /** Stable React key. */
   id: string;
   label: string;
-  /** null only for an external link that is not supplied yet (render passive + "Çok yakında"). */
+  /** null = external link not supplied yet, or a switched-off page (K-314): render passive + "Çok yakında". */
   href: string | null;
   /** Show the "Çok yakında" badge (K-181). Internal links still navigate (the page shows its coming-soon state). */
   soon: boolean;
@@ -48,10 +49,12 @@ export async function getSiteNav(): Promise<SiteNavGroup[]> {
       let soon = typeof d.soon === "function" ? d.soon() : (d.soon ?? false);
       // K-099: the business section is live when plan data OR visible business-news items exist (kept here: config/ must stay node:test loadable).
       if (d.labelKey === "siteNav.business" && getBusinessNews() !== null) soon = false;
+      const passive = isPagePassive(d.href);
+      if (passive) soon = true;
       items.push({
         id: d.href,
         label: t(d.labelKey),
-        href: d.href,
+        href: passive ? null : d.href,
         soon,
         external: false,
         ...(d.count ? { count: d.count } : {}),

@@ -6,7 +6,7 @@
  * Typing 2+ characters swaps it for the instant results panel; Esc / outside click / leaving by Tab closes it.
  * Owns the shared scope state: default = "Tüm ürünler", on /kategori/{kok}[/…] it is that root (resets when leaving).
  */
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/lib/i18n/client";
 import { useCallback, useRef, useState } from "react";
 import { MegaMenu } from "./MegaMenu";
 import { loadMenuMedia } from "./menu-media";

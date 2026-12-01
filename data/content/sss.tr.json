@@ -51,7 +51,8 @@
         {
           "id": "uyelik-nasil-uye-olunur",
           "q": "Nasıl üye olurum?",
-          "a": "[Üye ol](/uye-ol) sayfasındaki düğme seni Greenleaf'in kayıt sayfasına yönlendirir. Kaydını orada tamamlarsın; üyelik Greenleaf'in kendi sisteminde açılır."
+          "a": "[Üye ol](/uye-ol) sayfasındaki düğme seni Greenleaf'in kayıt sayfasına yönlendirir. Kaydını orada tamamlarsın; üyelik Greenleaf'in kendi sisteminde açılır.",
+          "aPassive": "Üyelik sayfamız çok yakında açılıyor. Üyelik Greenleaf'in kendi sisteminde açılır; kaydın nasıl yapılacağını o sayfada anlatacağız."
         },
         {
           "id": "uyelik-ucret",
@@ -78,7 +79,8 @@
         {
           "id": "pv-nedir",
           "q": "PV nedir?",
-          "a": "PV, Greenleaf üyelerinin alışverişlerinde hesaplanan puan değeridir. Her ürünün PV'si ürün kartında ve ürün sayfasında görünür.\n\nAyrıntılı anlatım için [PV nedir?](/pv-nedir) sayfasına bakabilirsin."
+          "a": "PV, Greenleaf üyelerinin alışverişlerinde hesaplanan puan değeridir. Her ürünün PV'si ürün kartında ve ürün sayfasında görünür.\n\nAyrıntılı anlatım için [PV nedir?](/pv-nedir) sayfasına bakabilirsin.",
+          "aPassive": "PV, Greenleaf üyelerinin alışverişlerinde hesaplanan puan değeridir. Her ürünün PV'si ürün kartında ve ürün sayfasında görünür."
         },
         {
           "id": "pv-yakinda-urun",
@@ -169,12 +171,7 @@
         {
           "id": "greenleaf-nedir",
           "q": "Greenleaf nedir, merkezi nerede?",
-          "a": "Greenleaf, merkezi Çin'in Suzhou kentinde olan bir şirkettir. Cilt bakımı, makyaj, kişisel bakım, ev ve temizlik gibi pek çok alanda ürün sunar. Daha fazlası için [Hakkımızda](/hakkimizda) sayfasına bakabilirsin."
-        },
-        {
-          "id": "greenleaf-resmi-site",
-          "q": "Bu, Greenleaf'in resmî sitesi mi?",
-          "a": "Hayır. Bu site bağımsız bir Greenleaf distribütörü tarafından işletilir. Greenleaf adı ve logosu marka sahibine aittir."
+          "a": "Greenleaf, merkezi Çin'in Suzhou kentinde olan bir şirkettir. Cilt bakımı, makyaj, kişisel bakım, ev ve temizlik gibi pek çok alanda ürün sunar. Daha fazlası için [Greenleaf](/hakkimizda/greenleaf) sayfasına bakabilirsin."
         },
         {
           "id": "greenleaf-alt-markalar",
@@ -184,7 +181,7 @@
         {
           "id": "greenleaf-iletisim",
           "q": "Sizinle nasıl iletişime geçerim?",
-          "a": "İletişim bilgileri hazır olduğunda [Hakkımızda](/hakkimizda) sayfasında yer alacak."
+          "a": "İletişim bilgileri hazır olduğunda [Biz Kimiz](/hakkimizda/biz-kimiz#iletisim) sayfasında yer alacak."
         }
       ]
     },

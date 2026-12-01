@@ -7,15 +7,27 @@ import { foldTurkish, scoreDoc, tokenize } from "./search.ts";
 const norm = (s: string) => s.replace(/\s/g, " ");
 
 test("formatPrice follows K-059", () => {
-  assert.equal(norm(formatPrice(1299.9)), "₺1.299,90");
-  assert.equal(norm(formatPrice(1300)), "₺1.300");
-  assert.equal(norm(formatPrice(123.3)), "₺123,30");
-  assert.equal(norm(formatPrice(0.1 + 0.2)), "₺0,30");
+  assert.equal(norm(formatPrice(1299.9, "tr")), "₺1.299,90");
+  assert.equal(norm(formatPrice(1300, "tr")), "₺1.300");
+  assert.equal(norm(formatPrice(123.3, "tr")), "₺123,30");
+  assert.equal(norm(formatPrice(0.1 + 0.2, "tr")), "₺0,30");
+});
+
+test("formatPrice notation per language (K-321)", () => {
+  assert.equal(norm(formatPrice(1299.9, "en")), "₺1,299.90");
+  assert.equal(norm(formatPrice(1300, "en")), "₺1,300");
+  assert.equal(norm(formatPrice(1299.9, "ru")), "1 299,90 ₺");
+});
+
+test("search keeps Cyrillic", () => {
+  const doc = { tokens: tokenize("Шампунь с имбирём"), keys: [] };
+  assert.ok(scoreDoc(tokenize("шампунь"), doc) > 0);
+  assert.ok(scoreDoc(tokenize("имбирем"), doc) > 0);
 });
 
 test("formatPvLabel", () => {
-  assert.equal(formatPvLabel(0.5), "PV 0,5");
-  assert.equal(formatPvLabel(12), "PV 12");
+  assert.equal(formatPvLabel(0.5, "tr"), "PV 0,5");
+  assert.equal(formatPvLabel(12, "tr"), "PV 12");
 });
 
 test("foldTurkish equates Turkish letters", () => {

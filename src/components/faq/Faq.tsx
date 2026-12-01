@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { Fragment, useMemo, useState } from "react";
 import { foldTurkish } from "@/lib/search";
 import type { FaqCategory } from "./types";

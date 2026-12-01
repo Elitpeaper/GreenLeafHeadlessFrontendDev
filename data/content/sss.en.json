@@ -1,0 +1,233 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "key": "siparis",
+      "title": "Shopping and orders",
+      "intro": "Questions about the cart, payment and ordering.",
+      "items": [
+        {
+          "id": "siparis-simdi-alabilir-miyim",
+          "q": "Can I order from the site now?",
+          "a": "Not yet. We are preparing online payment, and it will open very soon. Until then, you can browse products, get your cart ready and see the member prices."
+        },
+        {
+          "id": "siparis-odeme-ne-zaman",
+          "q": "When will online payment open?",
+          "a": "We cannot give an exact date. When it is ready, the \"Proceed to checkout\" button in your cart will become active and we will announce it on the site."
+        },
+        {
+          "id": "siparis-sepet-ne-ise-yarar",
+          "q": "What is the cart for while payment is closed?",
+          "a": "It works like a shopping list: you can see the products you like together and work out the total. Your cart is stored in your browser and will still be there when you open the site again on this device."
+        },
+        {
+          "id": "siparis-sepete-eklenemeyen",
+          "q": "Why can't I add some products to the cart?",
+          "a": "Products with the \"Coming soon to Türkiye\" badge are not on sale in Türkiye yet. You can view them and add them to your favourites; you will be able to add them to the cart once they go on sale."
+        },
+        {
+          "id": "siparis-fiyat-kdv",
+          "q": "Do prices include VAT?",
+          "a": "Yes, the prices shown on the site include VAT."
+        },
+        {
+          "id": "siparis-favoriler",
+          "q": "Where are my favourites stored?",
+          "a": "They are stored only in the browser on the device you are using. If you clear your browser data or switch to another device, you will not see them. [Go to your favourites](/favoriler)."
+        }
+      ]
+    },
+    {
+      "key": "uyelik",
+      "title": "Membership and member prices",
+      "intro": "What the two prices mean and how to join.",
+      "items": [
+        {
+          "id": "uyelik-iki-fiyat",
+          "q": "Why do I see two prices on a product?",
+          "a": "\"Price\" is the regular price for everyone. \"Member price\" is the price Greenleaf members pay. We show them side by side so you can see the difference for yourself."
+        },
+        {
+          "id": "uyelik-nasil-uye-olunur",
+          "q": "How do I join?",
+          "a": "The button on the [Join](/uye-ol) page takes you to Greenleaf's registration page, where you complete your registration. Your membership is opened in Greenleaf's own system.",
+          "aPassive": "Our membership page is opening very soon. Memberships are opened in Greenleaf's own system; we will explain how to register on that page."
+        },
+        {
+          "id": "uyelik-ucret",
+          "q": "Is there a membership fee?",
+          "a": "We do not give definite information on this; you will see the membership terms on Greenleaf's own page when you register. If the information here differs from Greenleaf's page, Greenleaf's page applies."
+        },
+        {
+          "id": "uyelik-giris",
+          "q": "Do I need to open an account or log in on this site?",
+          "a": "No. This site has no user accounts; you do not need to log in to browse, get your cart ready or add favourites. Membership is handled on Greenleaf's own page."
+        },
+        {
+          "id": "uyelik-uye-fiyati-nerede",
+          "q": "How do I get the member price?",
+          "a": "The member price is for Greenleaf members. Once you have joined, it applies when you order. We will announce how to complete orders on this site when online payment opens."
+        }
+      ]
+    },
+    {
+      "key": "pv",
+      "title": "PV (point value)",
+      "intro": "What the PV label on products means.",
+      "items": [
+        {
+          "id": "pv-nedir",
+          "q": "What is PV?",
+          "a": "PV is the point value calculated on purchases made by Greenleaf members. You can see each product's PV on its card and on its page.\n\nFor a detailed explanation, see the [What is PV?](/pv-nedir) page.",
+          "aPassive": "PV is the point value calculated on purchases made by Greenleaf members. You can see each product's PV on its card and on its page."
+        },
+        {
+          "id": "pv-yakinda-urun",
+          "q": "Is the PV on products marked \"coming soon\" final?",
+          "a": "The PV shown for products not yet on sale in Türkiye is an estimate and may change when they go on sale here."
+        },
+        {
+          "id": "pv-fiyatla-iliski",
+          "q": "Does PV affect a product's price?",
+          "a": "No. The price and member price are separate values; PV only shows points."
+        },
+        {
+          "id": "pv-detay",
+          "q": "Where can I find more information about PV?",
+          "a": "You can find out how PV is calculated, and read about Greenleaf's own business plan, on the [What is PV?](/pv-nedir) page."
+        }
+      ]
+    },
+    {
+      "key": "urunler",
+      "title": "Products and ingredients",
+      "intro": "About product information, use and ingredients.",
+      "items": [
+        {
+          "id": "urunler-orijinal",
+          "q": "Are these original Greenleaf products?",
+          "a": "Yes. The product images and information on the site are based on official Greenleaf sources."
+        },
+        {
+          "id": "urunler-kozmetik-dil",
+          "q": "Why don't product pages use words such as \"treats\" or \"heals\"?",
+          "a": "Cosmetics and personal care products are not intended to treat diseases. That is why we describe them only by their look, feel and intended use. If you have a health concern, you should consult a professional."
+        },
+        {
+          "id": "urunler-takviye",
+          "q": "Are food supplements and products in the wellness category medicines?",
+          "a": "No. The products in this category are not medicines and must not be used in place of them. Read the information on the product before use. If you have a long-term health condition, are pregnant or take medicine regularly, ask your doctor."
+        },
+        {
+          "id": "urunler-hassasiyet",
+          "q": "My skin is sensitive. How can I try a product safely?",
+          "a": "When using a new care product for the first time, read the warnings on the product. As general advice, try it on a small area first. Stop using it if irritation occurs."
+        },
+        {
+          "id": "urunler-icerik-listesi",
+          "q": "Where can I see a product's ingredient list?",
+          "a": "If ingredient information is available, there is an \"Ingredients\" section on the product page. The up-to-date, complete list is always on the packaging."
+        },
+        {
+          "id": "urunler-hacim",
+          "q": "Why is the product volume or usage information missing from some pages?",
+          "a": "We publish only information we can verify from its source. Unverified information is not shown, and we add missing details to the pages as they become available."
+        },
+        {
+          "id": "urunler-yakinda",
+          "q": "What does the \"Coming soon to Türkiye\" badge mean?",
+          "a": "We use this badge for products that Greenleaf sells around the world but that are not yet on sale in Türkiye. They have no price and cannot be added to the cart."
+        }
+      ]
+    },
+    {
+      "key": "kargo",
+      "title": "Delivery and returns",
+      "intro": "Delivery and return terms will be confirmed when online payment opens.",
+      "items": [
+        {
+          "id": "kargo-sureler",
+          "q": "What are the delivery cost and time?",
+          "a": "Online payment is not open yet, so the delivery cost and time have not been set. We will announce them on this page and the related legal pages when payment opens."
+        },
+        {
+          "id": "kargo-iade",
+          "q": "How will returns and the right of withdrawal work?",
+          "a": "The terms will be set out in the distance sales agreement that takes effect when sales begin. Nothing is sold on the site at the moment, so there is no returns process yet."
+        },
+        {
+          "id": "kargo-yurt-disi",
+          "q": "Do you deliver abroad?",
+          "a": "This site is intended only for Türkiye. Delivery terms will be announced when payment opens."
+        }
+      ]
+    },
+    {
+      "key": "greenleaf",
+      "title": "About Greenleaf",
+      "intro": "The brand and who runs this site.",
+      "items": [
+        {
+          "id": "greenleaf-nedir",
+          "q": "What is Greenleaf and where is it based?",
+          "a": "Greenleaf is a company based in Suzhou, China. It offers products in many areas, including skincare, make-up, personal care, home and cleaning. Find out more on the [Greenleaf](/hakkimizda/greenleaf) page."
+        },
+        {
+          "id": "greenleaf-alt-markalar",
+          "q": "What are the names such as Carich, Easylove and iLife on the site?",
+          "a": "They are sub-brands of Greenleaf. You can filter the products by brand on the [all products](/urunler) page."
+        },
+        {
+          "id": "greenleaf-iletisim",
+          "q": "How can I contact you?",
+          "a": "Our contact details will be on the [About Us](/hakkimizda/biz-kimiz#iletisim) page when they are ready."
+        }
+      ]
+    },
+    {
+      "key": "bulucu",
+      "title": "Skin type finder",
+      "intro": "About the tool that helps you find products for your skin.",
+      "items": [
+        {
+          "id": "bulucu-nasil-calisir",
+          "q": "How does the skin type finder work?",
+          "a": "Choose your skin type, sensitivity and the needs that matter most to you, and the results appear right away. You can use it on the [Find products for your skin](/cilt-tipine-gore) page."
+        },
+        {
+          "id": "bulucu-dermatolog",
+          "q": "Do the results replace a dermatologist's advice?",
+          "a": "No. The finder is only a general guide to make choosing products easier; it is not a medical assessment or diagnosis. If you have a skin concern, see a dermatologist."
+        },
+        {
+          "id": "bulucu-eposta",
+          "q": "Do I need to give my email address to use the finder?",
+          "a": "No. Results appear right away without asking for your email. When results can be sent by email, this will be optional."
+        },
+        {
+          "id": "bulucu-secimler",
+          "q": "Are my choices saved?",
+          "a": "Your choices appear in the page address, so you can share the result as a link or open it again later."
+        }
+      ]
+    },
+    {
+      "key": "sertifikalar",
+      "title": "Certificates",
+      "intro": "About the manufacturer's documents.",
+      "items": [
+        {
+          "id": "sertifika-hangileri",
+          "q": "Which certificates do you mean?",
+          "a": "Greenleaf's manufacturer documents include ISO 22716, GMP and Halal documents. They are published on the [Certificates](/sertifikalar) page as they become available."
+        },
+        {
+          "id": "sertifika-urun-duzeyi",
+          "q": "Does every product have all these documents?",
+          "a": "The documents apply to the manufacturer; this does not mean that every product has every document. If a product has its own document, this is stated on its page."
+        }
+      ]
+    }
+  ]
+}

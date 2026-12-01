@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { getStockImage } from "@/lib/images";
 import { CategoryIllustration } from "@/components/illustrations/category-icons";
 import { TextureGrain } from "@/components/illustrations/textures";

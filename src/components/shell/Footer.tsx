@@ -5,15 +5,17 @@
  * legal links always flat (visible), seller band + stripe last. Certificate mini badges: none until PDFs exist (K-058).
  * Motion hooks: data-motion="footer-stripe" | "footer-watermark".
  */
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { BrandStripe } from "@/components/brand/BrandStripe";
 import { LeafCluster } from "@/components/brand/LeafCluster";
 import { TextureGrain } from "@/components/illustrations/textures";
 import { ComingSoonBadge, ComingSoonLink, siteReady } from "@/components/coming-soon";
 import { Logo } from "@/components/brand/Logo";
 import { MotionToggle } from "@/components/motion/MotionToggle";
+import { LanguageLinks } from "./LanguageSwitcher";
 import { HideOnHome } from "./HideOnHome";
 import { ArrowRight, Mail, Phone, Sprout } from "@/components/ui/lucide";
+import { isPagePassive } from "@/config/page-status";
 import { site } from "@/config/site";
 import { t } from "@/lib/ui-text";
 import type { SiteNavGroup } from "@/lib/site-nav";
@@ -72,9 +74,9 @@ export function Footer({ roots, siteNav }: { roots: MenuRootNav[]; siteNav: Site
             </span>
             <p className="text-base">
               {t("footer.pvStrip")}{" "}
-              <Link href="/pv-nedir" className="font-medium text-green-700 underline underline-offset-4 transition-colors duration-250 hover:text-green-800">
+              <ComingSoonLink href="/pv-nedir" soon={isPagePassive("/pv-nedir")} soonClassName="font-medium text-ink-muted" className="font-medium text-green-700 underline underline-offset-4 transition-colors duration-250 hover:text-green-800">
                 {t("footer.pvStrip.link")}
-              </Link>
+              </ComingSoonLink>
             </p>
           </div>
           <Link href="/cilt-tipine-gore" className="group flex items-start gap-4 md:border-l md:border-line md:pl-8">
@@ -155,7 +157,7 @@ export function Footer({ roots, siteNav }: { roots: MenuRootNav[]; siteNav: Site
         {/* [C] Seller band */}
         <div className="mt-stack flex flex-col gap-3 border-t border-cream-100/20 py-6 text-sm text-cream-100 md:flex-row md:flex-wrap md:items-center md:gap-x-8">
           <p className="font-medium text-cream-200">
-            {siteReady.sellerName ? `${site.sellerName} — ${site.sellerTitle}` : site.sellerTitle}
+            {siteReady.sellerName ? `${site.sellerName} — ${t("site.sellerTitle")}` : t("site.sellerTitle")}
           </p>
           {/* K-182: placeholder contact values are never links — icon + "Çok yakında" pill until site.ts is filled. */}
           <span className="inline-flex min-h-tap-min items-center gap-2">
@@ -171,8 +173,9 @@ export function Footer({ roots, siteNav }: { roots: MenuRootNav[]; siteNav: Site
             </ComingSoonLink>
           </span>
           {/* K-264: visible "Hareketi azalt" switch (site opens with full motion whatever the OS setting) */}
-          <MotionToggle label={t("motion.toggle.label")} hint={t("motion.toggle.hint")} className="md:ml-auto" />
-          <p className="md:basis-full">{t("footer.copyright", { year: site.copyrightYear, seller, unofficial: t("brand.unofficial") })}</p>
+          <LanguageLinks tone="onDark" className="md:ml-auto" />
+          <MotionToggle label={t("motion.toggle.label")} hint={t("motion.toggle.hint")} />
+          <p className="md:basis-full">{t("footer.copyright", { year: site.copyrightYear, seller })}</p>
         </div>
       </div>
 

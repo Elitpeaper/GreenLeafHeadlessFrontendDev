@@ -15,12 +15,12 @@ const BUDGET_KB = { default: 220 }; // K-263 (ÖNERİ): store pages; framework a
 const APP = ".next/server/app";
 // One prerendered product page (PDP): first concrete urun/<slug>.html, skipping the [slug] fallback shell.
 function firstPdp() {
-  const dir = path.join(APP, "urun");
+  const dir = path.join(APP, "tr/urun");
   if (!fs.existsSync(dir)) return null;
   const f = fs.readdirSync(dir).filter((n) => n.endsWith(".html") && !n.startsWith("[")).sort()[0];
-  return f ? `urun/${f}` : null;
+  return f ? `tr/urun/${f}` : null;
 }
-const DEFAULT_ROUTES = ["index.html", "urunler.html", firstPdp(), "sss.html", "hakkimizda.html"].filter(Boolean);
+const DEFAULT_ROUTES = ["tr.html", "tr/urunler.html", firstPdp(), "tr/sss.html", "tr/hakkimizda/greenleaf.html"].filter(Boolean);
 const files = process.argv.slice(2).length ? process.argv.slice(2) : DEFAULT_ROUTES;
 
 let failed = false;

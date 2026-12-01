@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { BrandStripe } from "@/components/brand/BrandStripe";
 import { Logo } from "@/components/brand/Logo";
 import { Mail, Phone } from "@/components/ui/icons";
@@ -15,7 +15,7 @@ export function SiteFooter() {
         <div>
           <Logo height={40} className="h-10 w-auto" />
           <p className="mt-5 max-w-sm text-sm text-ink-muted">
-            Greenleaf ürünlerini Türkiye&apos;de tanıtan bağımsız distribütör sitesi. Online mağazamız çok yakında
+            Greenleaf ürünlerini Türkiye&apos;de sunan bir Greenleaf franchise işletmesinin sitesi. Online mağazamız çok yakında
             açılıyor.
           </p>
         </div>
@@ -24,7 +24,7 @@ export function SiteFooter() {
           <h2 className="text-base text-ink">İletişim</h2>
           <address className="mt-4 space-y-2 text-sm not-italic">
             {siteReady.sellerName && <p className="font-medium text-ink">{site.sellerName}</p>}
-            <p className="text-ink-muted">{site.sellerTitle}</p>
+            <p className="text-ink-muted">{t("site.sellerTitle")}</p>
             <p>
               <ComingSoonLink href={`mailto:${site.email}`} className={`${linkCls} inline-flex items-center gap-2`} soonClassName="text-ink-muted">
                 <Mail className="size-4 shrink-0" />
@@ -69,8 +69,7 @@ export function SiteFooter() {
 
       <div className="mx-auto max-w-page border-t border-line px-gutter py-6 text-xs text-ink-muted">
         <p>
-          © {site.copyrightYear}{siteReady.sellerName ? ` ${site.sellerName}` : ""}. Bu site Greenleaf&apos;in resmî sitesi değildir; bağımsız bir
-          Greenleaf distribütörü tarafından işletilir. Greenleaf adı ve logosu marka sahibine aittir.
+          © {site.copyrightYear} {siteReady.sellerName ? site.sellerName : "Greenleaf Türkiye"}
         </p>
       </div>
       <BrandStripe />

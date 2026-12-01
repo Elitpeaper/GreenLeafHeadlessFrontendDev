@@ -22,5 +22,9 @@
 | G-016 | Eksik sayfalar: Hesabım, yasal şablon, sertifikalar, iletişim (K-310…K-313) | Orkestratör | — | TAMAM (önizleme onayı bekliyor) |
 | G-017 | Yasal metinler (KVKK, çerez, kullanım koşulları, e-posta rızası) → `data/content/legal.tr.json` | icerik-editoru + uzman | K-019 | BEKLİYOR (metin) |
 | G-018 | Sertifika PDF'leri, iletişim bilgileri, iş fırsatı içeriği | Kullanıcı | — | BEKLİYOR |
+| G-019 | Üye ol + PV nedir pasif; Hakkımızda → Greenleaf \| Biz Kimiz, galerili şablon (K-314…K-318) | Orkestratör | — | TAMAM (önizleme onayı bekliyor) |
+| G-020 | Biz Kimiz içeriği ve fotoğrafları (S-071) | Kullanıcı | G-019 | BEKLİYOR |
+| G-021 | Dil altyapısı, dil seçici, arayüz/SSS/blog çevirileri, Rusça katalog (K-321…K-325) | Orkestratör | — | TAMAM (önizleme onayı bekliyor) |
+| G-022 | İngilizce katalog: kalan 1.631 ürün | Orkestratör | S-072 | BEKLİYOR (çeviri yöntemi) |
 
 Durumlar: BEKLİYOR · DEVAM · İNCELEMEDE · TAMAM · BLOKE

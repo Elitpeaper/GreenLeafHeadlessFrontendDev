@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { ArrowRight } from "@/components/ui/lucide";
 import { t } from "@/lib/ui-text";
 import { PostCover } from "./PostCover";

@@ -9,6 +9,9 @@ import productsJson from "@data/products.json";
 import categoriesJson from "@data/categories.json";
 import brandsJson from "@data/brands.json";
 import type { Brand, CategoriesFile, Product } from "@data/schema";
+import { getLocale } from "#i18n-runtime";
+import type { Locale } from "@/lib/i18n/config";
+import { catalogText, localizeVolume, productText } from "@/lib/i18n/content";
 import { PREVIEW_ALL, regulatedCategories, themes } from "@/config/storefront";
 import { resolvePalette } from "@/lib/theme/palette";
 import { isListed, isSellable } from "./gate";
@@ -49,15 +52,18 @@ function resolveAccent(p: Product) {
 
 const textOrNull = (s: string | null | undefined) => (s && s.trim() ? s.trim() : null);
 
-function build(): CatalogSnapshot {
+function build(locale: Locale): CatalogSnapshot {
   const brandMap = new Map<string, BrandRef>(rawBrands.map((b) => [b.slug, { slug: b.slug, title: b.title }]));
-  const catTitle = new Map(rawCategories.consumer.map((c) => [c.slug, c.title_tr]));
+  const catTitle = new Map(rawCategories.consumer.map((c) => [c.slug, catalogText(locale).categories[c.slug] ?? c.title_tr]));
 
   const products: ProductDetail[] = [];
   for (const p of rawProducts) {
     if (!isListed(p, PREVIEW_ALL)) continue;
     const brand = brandMap.get(p.brand) ?? { slug: p.brand, title: p.brand };
-    const titleTr = textOrNull(p.title_tr);
+    // K-321: a product appears in a language only once it is translated; pages never mix languages.
+    const text = productText(locale, p);
+    if (!text) continue;
+    const titleTr = textOrNull(text.title);
     // K-024: Russian never shown. Preview fallback = brand + code, flagged so the UI can mark it.
     const name = titleTr ?? (p.code ? `${brand.title} ${p.code}` : `${brand.title} ürünü`);
     const root = p.consumerCategory.parent;
@@ -90,18 +96,18 @@ function build(): CatalogSnapshot {
       pv: p.pv,
       image: images[0] ?? null,
       hoverImage: images[1] ?? null,
-      volume: textOrNull(p.volume),
+      volume: localizeVolume(locale, textOrNull(p.volume)),
       isSet: p.isSet,
       theme: themeKey,
       accent: resolveAccent(p),
       regulated: regulatedCategories.includes(path),
-      shortDescription: textOrNull(p.shortDescription_tr),
+      shortDescription: textOrNull(text.short),
       images,
       barcode: p.barcode,
-      description: textOrNull(p.description_tr),
-      features: p.features_tr,
-      usage: textOrNull(p.usage_tr),
-      setContents: p.setContents_tr,
+      description: textOrNull(text.description),
+      features: text.features,
+      usage: textOrNull(text.usage),
+      setContents: text.setContents,
       certificates: p.certificates,
       skinType: p.skinType,
       concerns: p.concerns,
@@ -115,12 +121,12 @@ function build(): CatalogSnapshot {
       path: c.slug,
       root,
       child,
-      title: c.title_tr,
+      title: catTitle.get(c.slug) ?? c.title_tr,
       href: `/kategori/${c.slug}`,
       order: c.order,
       icon: c.icon,
       image: c.image,
-      description: c.description_tr,
+      description: locale === "tr" ? c.description_tr : null,
       regulated: regulatedCategories.includes(c.slug),
     };
   });
@@ -133,10 +139,15 @@ function build(): CatalogSnapshot {
   };
 }
 
-let snapshot: CatalogSnapshot | null = null;
+const snapshots = new Map<Locale, CatalogSnapshot>();
 
-/** Builds once per server process (build workers / lambdas). */
+/** Builds once per language and server process (build workers / lambdas). */
 export function loadCatalog(): CatalogSnapshot {
-  snapshot ??= build();
+  const locale = getLocale();
+  let snapshot = snapshots.get(locale);
+  if (!snapshot) {
+    snapshot = build(locale);
+    snapshots.set(locale, snapshot);
+  }
   return snapshot;
 }

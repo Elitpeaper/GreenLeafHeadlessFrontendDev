@@ -185,7 +185,7 @@ export function startMotionRuntime(opts: { bootHref?: string } = {}): Cleanup {
   const fmt = new Map<string, Intl.NumberFormat>();
   const format = (n: number, decimals: number) => {
     const key = String(decimals);
-    if (!fmt.has(key)) fmt.set(key, new Intl.NumberFormat("tr-TR", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }));
+    if (!fmt.has(key)) fmt.set(key, new Intl.NumberFormat(document.documentElement.lang || "tr", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }));
     return fmt.get(key)!.format(n);
   };
   const TICKER_SEL = '[data-motion~="ticker"],[data-motion~="M-19"]';

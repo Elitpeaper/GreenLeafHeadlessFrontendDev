@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { ChevronDown } from "@/components/ui/lucide";
 
 export interface FaqEntry {

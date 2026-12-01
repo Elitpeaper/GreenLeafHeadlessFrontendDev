@@ -1,11 +1,13 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { Fragment, type ReactNode } from "react";
 import { ScenePremiumFrame } from "@/components/illustrations/scenes";
 import { BadgeDrop, BadgePv, LeafLanceSpecimen, LeafOvalSpecimen, SceneHeroLeaves, TextureGrain } from "@/components/illustrations";
 import { SkinTexture } from "@/components/finder/SkinTexture";
 import { HeroIntro, IntroLogo } from "@/components/motion";
+import { ComingSoonBadge } from "@/components/coming-soon/ComingSoonBadge";
 import { ArrowRight } from "@/components/ui/lucide";
+import { isPagePassive } from "@/config/page-status";
 import { SKIN_TYPES } from "@/lib/catalog/skin";
 import type { Collection, ProductSummary } from "@/lib/products";
 import { ThemeScope } from "@/lib/theme/ThemeScope";
@@ -53,7 +55,7 @@ export function HomeHero({
         title={lines(0)}
         body={c(0).body}
         cta={{ href: "/koleksiyon/turkiyede-satista", label: c(0).cta }}
-        secondary={{ href: "/uye-ol", label: t("home.v2.hero.secondary") }}
+        secondary={isPagePassive("/uye-ol") ? undefined : { href: "/uye-ol", label: t("home.v2.hero.secondary") }}
       >
         <HeroLeavesBack intro />
         <PhotoFrame
@@ -322,6 +324,11 @@ function SlideFrame({
           {body}
         </p>
         <div {...part("cta")} className="mt-5 flex flex-col gap-y-1 sm:flex-row sm:items-center sm:gap-x-6 lg:mt-6">
+          {isPagePassive(cta.href) ? (
+            <span className="inline-flex min-h-14 items-center">
+              <ComingSoonBadge size="md" tone="onDark" />
+            </span>
+          ) : (
           <Link
             href={cta.href}
             draggable={false}
@@ -334,6 +341,7 @@ function SlideFrame({
             {cta.label}
             <ArrowRight size={20} className="transition-transform duration-250 motion-safe:group-hover/cta:translate-x-1" />
           </Link>
+          )}
           {secondary && (
             <Link href={secondary.href} draggable={false} className="inline-flex min-h-tap items-center gap-2 text-lg font-medium text-cream-100 underline decoration-current underline-offset-4 transition-[color,text-decoration-color] duration-250 hover:text-white">
               {secondary.label}

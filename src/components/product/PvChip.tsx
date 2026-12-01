@@ -10,8 +10,9 @@
  *   <PvChip value={pv} size="lg" />                        // PDP / PV page
  * Renders NOTHING when value is null (K-098). Never animate the value colour; motion hook data-motion="pv-chip".
  */
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { useEffect, useId, useRef, useState } from "react";
+import { isPagePassive } from "@/config/page-status";
 import { formatPv } from "@/lib/format";
 import { useT } from "@/lib/ui-text/client";
 
@@ -102,12 +103,14 @@ export function PvChip({ value, comingSoon = false, info = true, size = "md", pl
         >
           <span className="block">{t("product.pv.tooltip")}</span>
           {comingSoon && <span className="mt-1.5 block text-ink-muted">{t("product.pv.tooltipComingSoon")}</span>}
+          {!isPagePassive("/pv-nedir") && (
           <Link
             href="/pv-nedir"
             className="mt-2 inline-flex min-h-tap-min items-center font-medium text-green-700 underline underline-offset-4 transition-[color,background-color,border-color,box-shadow,text-decoration-color] duration-250 hover:text-green-800"
           >
             {t("product.pv.learnMore")} →
           </Link>
+          )}
         </span>
       )}
     </span>

@@ -4,7 +4,10 @@
  * Moved from src/components/blog/source.ts (Developer C); that path re-exports this module until imports switch.
  * Backend/CMS migration: keep these signatures, swap the import below for a fetch + "use cache".
  */
+import { getLocale } from "#i18n-runtime";
 import raw from "@data/content/blog.json";
+import { INTL_TAGS, localizeHref, type Locale } from "@/lib/i18n/config";
+import { postText } from "@/lib/i18n/content";
 
 export type PostType = "haber" | "blog";
 
@@ -70,17 +73,35 @@ const COVERS_WITH_RU_TEXT = new Set(["klorsuz-ve-nazik-ev-temizligi", "sicak-ev-
 
 type RawPost = Omit<Post, "categorySlug" | "cover" | "sourceUrl"> & { cover: PostCover | null; sourceUrl?: string | null };
 
-const POSTS: Post[] = (raw as unknown as RawPost[])
+const posts = new Map<Locale, Post[]>();
+
+/** Posts in the current language; an untranslated post is left out (K-321). Category slugs stay Turkish (stable URLs). */
+function loadPosts(): Post[] {
+  const locale = getLocale();
+  let list = posts.get(locale);
+  if (!list) {
+    list = build(locale);
+    posts.set(locale, list);
+  }
+  return list;
+}
+
+const build = (locale: Locale): Post[] => (raw as unknown as RawPost[])
   .filter((p) => p && p.slug && p.title && (p.type === "haber" || p.type === "blog"))
-  .map((p) => ({
+  .flatMap((p) => {
+    const text = postText(locale, p);
+    if (!text) return [];
+    return [{ ...p, ...text, categorySource: p.category }];
+  })
+  .map(({ categorySource, ...p }) => ({
     ...p,
-    categorySlug: slugify(p.category || "genel"),
+    categorySlug: slugify(categorySource || "genel"),
     cover: p.cover && p.cover.src && !COVERS_WITH_RU_TEXT.has(p.slug) ? p.cover : null,
     sourceUrl: p.sourceUrl ?? null,
     readingMinutes: Math.max(1, Math.round(p.readingMinutes || 1)),
-    body_html: sanitize(p.body_html ?? ""),
+    body_html: sanitize(p.body_html ?? "").replace(/href="(\/[^"]*)"/g, (_, href: string) => `href="${localizeHref(locale, href)}"`),
   }))
-  .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, "tr"));
+  .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, locale));
 
 export const POSTS_PAGE_SIZE = 6;
 
@@ -89,38 +110,38 @@ export const postHref = (p: Pick<Post, "type" | "slug">) => `${basePath(p.type)}
 
 export async function getPostCategories(type: PostType): Promise<PostCategory[]> {
   const map = new Map<string, PostCategory>();
-  for (const p of POSTS) {
+  for (const p of loadPosts()) {
     if (p.type !== type) continue;
     const c = map.get(p.categorySlug) ?? { slug: p.categorySlug, title: p.category, count: 0 };
     c.count++;
     map.set(p.categorySlug, c);
   }
-  return [...map.values()].sort((a, b) => b.count - a.count || a.title.localeCompare(b.title, "tr"));
+  return [...map.values()].sort((a, b) => b.count - a.count || a.title.localeCompare(b.title, getLocale()));
 }
 
 export async function countPosts(type: PostType): Promise<number> {
-  return POSTS.filter((p) => p.type === type).length;
+  return loadPosts().filter((p) => p.type === type).length;
 }
 
 export async function getPosts(type: PostType, opts: { category?: string | null; page?: number; pageSize?: number } = {}): Promise<PostPage> {
   const pageSize = opts.pageSize ?? POSTS_PAGE_SIZE;
-  const all = POSTS.filter((p) => p.type === type && (!opts.category || p.categorySlug === opts.category));
+  const all = loadPosts().filter((p) => p.type === type && (!opts.category || p.categorySlug === opts.category));
   const pageCount = Math.max(1, Math.ceil(all.length / pageSize));
   const page = Math.min(Math.max(1, Math.floor(opts.page ?? 1)), pageCount);
   return { items: all.slice((page - 1) * pageSize, page * pageSize), page, pageCount, total: all.length };
 }
 
 export async function getPost(type: PostType, slug: string): Promise<Post | null> {
-  return POSTS.find((p) => p.type === type && p.slug === slug) ?? null;
+  return loadPosts().find((p) => p.type === type && p.slug === slug) ?? null;
 }
 
 export async function getPostSlugs(type: PostType): Promise<string[]> {
-  return POSTS.filter((p) => p.type === type).map((p) => p.slug);
+  return loadPosts().filter((p) => p.type === type).map((p) => p.slug);
 }
 
 /** Same category first, then same type by recency, then the other type. */
 export async function getRelatedPosts(post: Post, limit = 3): Promise<Post[]> {
-  const others = POSTS.filter((p) => p.slug !== post.slug);
+  const others = loadPosts().filter((p) => p.slug !== post.slug);
   const rank = (p: Post) => (p.type === post.type ? 0 : 2) + (p.categorySlug === post.categorySlug ? 0 : 1);
   return others
     .map((p, i) => ({ p, r: rank(p), i }))
@@ -129,5 +150,5 @@ export async function getRelatedPosts(post: Post, limit = 3): Promise<Post[]> {
     .map((x) => x.p);
 }
 
-const DATE_FMT = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-export const formatPostDate = (iso: string) => DATE_FMT.format(new Date(`${iso}T00:00:00Z`));
+export const formatPostDate = (iso: string) =>
+  new Intl.DateTimeFormat(INTL_TAGS[getLocale()], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));

@@ -5,18 +5,20 @@
  * markup, next/image and ProductCardMini stay off the first-load JS (K-263). Remounted per opening (key) = level reset.
  */
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { ProductCardMini } from "@/components/product/ProductCardParts";
 import { CategoryIllustration } from "@/components/illustrations/category-icons";
 import { ChevronDown, ChevronLeft, ChevronRight, Search, X } from "@/components/ui/lucide";
+import { isPagePassive } from "@/config/page-status";
 import type { SiteNavGroup } from "@/lib/site-nav";
 import { useT } from "@/lib/ui-text/client";
 import type { MenuRoot } from "./menu-model";
+import { LanguageLinks } from "./LanguageSwitcher";
 import { OPEN_MOBILE_SEARCH } from "./MobileSearch";
 import { PromoTile } from "./PromoTile";
-import { SiteNavRow } from "./SiteNavRow";
+import { SiteNavRow, SoonPill } from "./SiteNavRow";
 import { Thumb } from "./Thumb";
 
 export default function MobileNavPanel({ roots, siteNav, close }: { roots: MenuRoot[]; siteNav: SiteNavGroup[]; close: () => void }) {
@@ -110,10 +112,19 @@ export default function MobileNavPanel({ roots, siteNav, close }: { roots: MenuR
               ))}
             </div>
 
+            <LanguageLinks className="mt-6" />
+
             <div className="mt-6 border-t border-line pt-6">
+              {isPagePassive("/uye-ol") ? (
+                <span className="flex min-h-control-lg w-full items-center justify-center gap-3 rounded-pill bg-surface-muted text-lg font-medium text-ink-muted ring-1 ring-inset ring-line">
+                  {t("header.cta.membership")}
+                  <SoonPill />
+                </span>
+              ) : (
               <Link href="/uye-ol" onClick={close} className="flex min-h-control-lg w-full items-center justify-center rounded-pill bg-green-700 text-lg font-medium text-white shadow-button transition-[color,background-color,border-color,box-shadow,text-decoration-color] duration-250 hover:bg-green-800">
                 {t("header.cta.membership")}
               </Link>
+              )}
               <p className="mt-3 text-center text-sm text-ink-muted">{t("header.account.note")}</p>
             </div>
           </div>

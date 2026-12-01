@@ -1,5 +1,5 @@
 /**
- * Search primitives (K-028): Turkish character folding, tokenising, light typo tolerance.
+ * Search primitives (K-028): Turkish character folding (Cyrillic kept as is, K-321), tokenising, light typo tolerance.
  * Pure and dependency-free — safe for server and client. The catalog index lives in src/lib/catalog.
  */
 
@@ -10,7 +10,7 @@ export function foldTurkish(input: string): string {
     .replace(/ı/g, "i") // dotless i; ş ğ ö ü ç â î û lose their marks in the NFD step below
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
-    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/[^a-z0-9а-я]+/g, " ") // Cyrillic stays (Russian catalogue); ё/й lose their marks above on both sides
     .trim();
 }
 

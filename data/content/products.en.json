@@ -1,0 +1,539 @@
+{
+ "tr-3857": {
+  "t": "CARICH Make-up Remover Wipes",
+  "s": "Wet wipes that help remove make-up gently, without rubbing.",
+  "d": "Cleanses the face by gently dissolving make-up. No hard rubbing or extra product is needed; can also be used around the eyes and lips. Pack of 30.",
+  "f": [
+   "No hard rubbing needed",
+   "Can be used around the eyes and lips",
+   "30 wet wipes"
+  ]
+ },
+ "gl-997": {
+  "t": "iLiFE SOD Silk Face Cream",
+  "s": "A nourishing face cream with a velvety texture, containing protein, honey and an SOD complex.",
+  "d": "The velvety texture spreads easily, absorbs quickly and feels comfortable without stickiness. The formula with collagen, hyaluronic acid and botanical extract leaves skin looking cared for and smooth.",
+  "f": [
+   "Nourishing, velvety texture",
+   "Absorbs quickly without stickiness",
+   "Suitable for daily facial care"
+  ],
+  "u": "Apply a small amount to cleansed facial skin and massage in gently until fully absorbed. Use in the morning and/or evening."
+ },
+ "gl-988": {
+  "t": "CARICH Vitamin E Skin Milk",
+  "s": "A light emulsion skin milk enriched with vitamin E and hyaluronic acid.",
+  "d": "The smooth emulsion texture is comfortable to use in every season. Contains vitamin E essence and hyaluronic acid; leaves skin feeling moisturised and soft.",
+  "f": [
+   "Contains vitamin E and hyaluronic acid",
+   "Absorbs quickly",
+   "Leaves skin feeling moisturised and smooth"
+  ],
+  "u": "Apply a small amount to the face, spread evenly with gentle movements and leave to absorb."
+ },
+ "tr-4713": {
+  "t": "iLiFE Glycerin Skin Moisturiser",
+  "s": "A daily moisturiser with glycerin, sodium hyaluronate and B vitamins.",
+  "d": "A moisturising care product designed to give skin a hydrated, fresh look. Suitable for daily care of the face and neck.",
+  "f": [
+   "Gives skin a hydrated, fresh look",
+   "Contains glycerin and sodium hyaluronate",
+   "For daily use on the face and neck"
+  ],
+  "u": "Apply regularly to cleansed skin on the face and neck."
+ },
+ "gl-5441": {
+  "t": "Pink Point Pearl Glow Make-up Cream",
+  "s": "A make-up cream with pearl powder for natural radiance.",
+  "d": "Turns into a soft, luminous texture as you apply it and gives skin a glow that seems to come from within. Contains sodium hyaluronate, niacinamide, panthenol and beta-glucan.",
+  "f": [
+   "Pearl extract gives a delicate pearly glow",
+   "Light texture, spreads easily",
+   "Prepares skin for make-up"
+  ]
+ },
+ "tr-1117": {
+  "t": "Greenleaf Smoothing Face Cream",
+  "s": "A daily face cream with natural oils, peptides and colloidal platinum.",
+  "d": "A daily care cream for skin that needs rich moisture and nourishment. Leaves skin looking soft, smooth and cared for.",
+  "f": [
+   "Contains natural oils",
+   "Contains peptides and colloidal platinum",
+   "Leaves skin looking soft and smooth"
+  ]
+ },
+ "gl-1698": {
+  "t": "SEALUXE Green Tea Moisturising Cleanser",
+  "s": "A facial cleanser with green tea and carrageenan extracts and a rich foam.",
+  "d": "The dense mousse-like foam gently covers the face and helps to lift dirt from the pores. Leaves skin feeling clean, fresh and moisturised.",
+  "f": [
+   "Dense, mousse-like foam",
+   "Gently cleanses the face",
+   "Contains green tea extract"
+  ],
+  "u": "Wet your face and lather the required amount in your palm. Massage gently in circular movements, then rinse."
+ },
+ "gl-1054": {
+  "t": "SEALUXE Aloe Vera Moisturising Mask",
+  "s": "A deeply moisturising face mask with aloe vera extract.",
+  "d": "The mask with aloe vera extract deeply moisturises skin and gives it a soft, supple and smooth look.",
+  "f": [
+   "A deeply moisturised feel",
+   "Contains aloe vera extract",
+   "Leaves skin looking soft and smooth"
+  ]
+ },
+ "gl-1050": {
+  "t": "SEALUXE Radiance Cleansing Gel",
+  "s": "A light-textured facial cleansing gel for daily use.",
+  "d": "Gently removes dirt and leaves no tight feeling after washing. The formula with calendula essence and mineral-rich sea water leaves skin looking more radiant.",
+  "f": [
+   "Gently cleanses skin",
+   "Leaves no tight feeling after washing",
+   "Gives a more radiant look"
+  ],
+  "u": "Apply a small amount of gel to a damp face, massage in circular movements and rinse well with lukewarm water. Use morning and evening."
+ },
+ "gl-819": {
+  "t": "SEALUXE Natural Tone Cream Powder",
+  "s": "A multi-purpose cream powder in a natural shade with a light texture.",
+  "d": "In compact packaging, its light texture blends into skin and gives a natural, fresh look all day.",
+  "f": [
+   "Natural shade",
+   "Light texture that blends into skin",
+   "Compact packaging"
+  ]
+ },
+ "gl-5932": {
+  "t": "SEALUXE Star Eyes Charm Eyeliner — Black Tea",
+  "s": "An eyeliner that gives the eyes clear definition.",
+  "d": "Designed to complete your eye make-up quickly and easily. Shade: black tea.",
+  "f": [
+   "Quick and easy to apply",
+   "Black tea shade",
+   "60 mg"
+  ]
+ },
+ "gl-1560": {
+  "t": "CARICH Ginger Volume Shampoo",
+  "s": "A shampoo with ginger and honey extracts for hair that looks fuller.",
+  "d": "Ginger extract cleanses dirt and oil from the scalp and leaves hair looking lighter and fuller. Contains honey extract, sunflower oil, ceramide, provitamin and hydrolysed protein.",
+  "f": [
+   "Leaves hair looking light and full",
+   "Cleanses the scalp",
+   "Contains honey extract and sunflower oil"
+  ]
+ },
+ "gl-2066": {
+  "t": "CARICH Floral Shampoo",
+  "s": "A gentle floral shampoo for daily use.",
+  "d": "Removes dirt and excess oil while keeping hair naturally soft. Makes combing easier and leaves hair looking cared for.",
+  "f": [
+   "Cleanses the hair and scalp",
+   "Gives a soft, smooth feel",
+   "Leaves a lasting floral scent"
+  ],
+  "u": "Apply to wet hair, massage into a lather and rinse well. Repeat if needed."
+ },
+ "gl-1555": {
+  "t": "CARICH Ginger Volume Conditioner",
+  "s": "A conditioner with ginger and honey extracts for hair that feels light.",
+  "d": "Ginger extract gives hair a light, full feel. Honey extract and sunflower seed oil moisturise hair.",
+  "f": [
+   "Gives hair a light, full feel",
+   "Contains honey extract",
+   "Moisturises with sunflower seed oil"
+  ]
+ },
+ "tr-5848": {
+  "t": "CARICH Hair Care Oil Capsules (21 pcs)",
+  "s": "Hair care oil in gelatin capsules for smooth, manageable hair.",
+  "d": "The light, concentrated formula helps frizzy, unruly hair look soft, smooth and shiny. Each capsule contains 0.5 ml.",
+  "f": [
+   "Light, concentrated formula",
+   "Leaves hair looking soft and shiny",
+   "Single-use gelatin capsules"
+  ]
+ },
+ "tr-4359": {
+  "t": "BLUE POINT Leave-in Volume Spray",
+  "s": "A leave-in spray that absorbs oil at the roots and makes hair look fuller.",
+  "d": "Helps refresh hair during the day without water. Absorbs excess oil and gives hair natural volume, lightness and a cared-for look.",
+  "f": [
+   "Refreshes hair without water",
+   "Absorbs excess oil at the roots",
+   "A light, full look"
+  ]
+ },
+ "gl-999": {
+  "t": "iLiFE Moisturising Aloe Vera Gel",
+  "s": "A cooling moisturising gel with aloe vera juice and hyaluronic acid.",
+  "d": "The light gel absorbs quickly, feels pleasantly cool and leaves no stickiness. Contains aloe vera juice, hyaluronic acid and tremella extract.",
+  "f": [
+   "Cooling, light texture",
+   "Absorbs without stickiness",
+   "Suitable for daily use on the face and body"
+  ],
+  "u": "Apply the required amount of gel to clean skin on the face or body and massage gently until fully absorbed. Use daily or as needed."
+ },
+ "gl-998": {
+  "t": "iLiFE Aloe Vera Care Gel",
+  "s": "A multi-purpose care gel based on pure aloe vera juice.",
+  "d": "Absorbs quickly and does not feel sticky. The formula based on aloe vera juice contains vitamins and minerals; can be used on the face and body.",
+  "f": [
+   "Based on aloe vera juice",
+   "Can be used on the face and body",
+   "Absorbs quickly"
+  ]
+ },
+ "gl-996": {
+  "t": "iLiFE Chamomile Foaming Hand Soap",
+  "s": "A liquid hand soap with chamomile extract and an airy foam.",
+  "d": "The airy foam gently cleanses hands and leaves them feeling fresh and soft after every use. Contains chamomile extract, glycerin and bisabolol.",
+  "f": [
+   "Soft, airy foam",
+   "Rinses off easily with water",
+   "Suitable for daily use"
+  ],
+  "u": "Apply the required amount of foam to damp hands, rub them together to lather and rinse well with water."
+ },
+ "gl-1188": {
+  "t": "CARICH Scented Shower Gel",
+  "s": "A scented shower gel with provitamin, panthenol and hyaluronic acid.",
+  "d": "With its delicate scent, this soft, rich gel brings a spa feeling to your shower. Leaves skin feeling smooth, silky and moisturised.",
+  "f": [
+   "Soft, rich texture",
+   "A light scent that lasts all day",
+   "Contains provitamin, panthenol and hyaluronic acid"
+  ]
+ },
+ "gl-1232": {
+  "t": "CARICH Handmade Binchotan Charcoal Soap",
+  "s": "Handmade soap with bamboo charcoal and plant oils.",
+  "d": "Gently cleanses skin and pores and leaves a soft, comfortable feeling after washing. Contains shea butter, olive oil and glycerin.",
+  "f": [
+   "Contains natural bamboo charcoal",
+   "Contains shea butter, olive oil and glycerin",
+   "A soft feeling after washing"
+  ],
+  "u": "Lather the soap in your hands or with a soap net, apply to damp skin, massage gently and rinse well."
+ },
+ "gl-1171": {
+  "t": "CARICH Aloe Vera Moisturising Hand Cream",
+  "s": "A moisturising hand cream with shea butter and aloe vera extract.",
+  "d": "The light texture absorbs quickly and leaves no stickiness. Contains shea butter, aloe vera extract, petroleum jelly and allantoin; leaves a pleasant scent.",
+  "f": [
+   "Light texture, absorbs quickly",
+   "Contains shea butter and aloe vera extract",
+   "Leaves a pleasant scent"
+  ]
+ },
+ "gl-1170": {
+  "t": "CARICH Shea Butter Moisturising Hand Cream",
+  "s": "A moisturising cream with shea butter that softens the skin on your hands.",
+  "d": "Rich in shea butter; leaves the skin on your hands feeling soft and smooth. Absorbs easily without feeling greasy. Also contains honey and vitamin E.",
+  "f": [
+   "Contains shea butter",
+   "Contains honey and vitamin E",
+   "Absorbs easily without feeling greasy"
+  ]
+ },
+ "gl-983": {
+  "t": "iLiFE Aloe Vera Foaming Hand Soap",
+  "s": "A liquid hand soap with aloe vera extract and an airy foam.",
+  "d": "The airy foam gently cleanses hands and leaves them feeling fresh, comfortable and moisturised after every use. Contains aloe vera extract, glycerin and vitamin E.",
+  "f": [
+   "Soft, airy foam",
+   "Rinses off easily with water",
+   "Suitable for homes, offices and shared spaces"
+  ],
+  "u": "Apply the required amount of foam to damp hands, rub them together to lather and rinse well with water."
+ },
+ "gl-1165": {
+  "t": "iLiFE Refreshing Moisturising Shower Gel",
+  "s": "A refreshing shower gel with provitamin and glycerin.",
+  "d": "Gently cleanses skin while helping to keep its natural moisture. Contains panthenol and oleyl glucoside.",
+  "f": [
+   "A refreshing feel",
+   "Contains provitamin and glycerin",
+   "Gentle cleansing"
+  ]
+ },
+ "gl-982": {
+  "t": "iLiFE Pink Aloe Vera Gel",
+  "s": "A moisturising gel with aloe vera, hyaluronic acid and white mushroom extract.",
+  "d": "The formula with aloe vera, hyaluronic acid and white mushroom extract moisturises skin and leaves it feeling soft.",
+  "f": [
+   "Contains aloe vera",
+   "Contains hyaluronic acid and white mushroom extract",
+   "Moisturising care"
+  ]
+ },
+ "gl-1186": {
+  "t": "CARICH Fluoride-Free Seaweed Toothpaste",
+  "s": "A fluoride-free, mint-flavoured toothpaste with seaweed extract.",
+  "d": "Contains seaweed extract and dipotassium glycyrrhizinate; its fresh mint flavour freshens breath. Comes in compact packaging that stands upright.",
+  "f": [
+   "Fluoride-free",
+   "Contains seaweed extract",
+   "Long-lasting mint freshness"
+  ]
+ },
+ "gl-112": {
+  "t": "CARICH Charcoal Toothbrush (2 pcs)",
+  "s": "A soft-bristled toothbrush with charcoal and fine silk.",
+  "d": "Soft black bristles made with charcoal and fine silk; bristle thickness 0.18 mm. The non-slip patterned handle makes it easier to use.",
+  "f": [
+   "Soft bristles with charcoal and fine silk",
+   "Bristle thickness 0.18 mm",
+   "Non-slip patterned handle"
+  ]
+ },
+ "gl-429": {
+  "t": "CARICH Limited Edition Charcoal Toothbrush",
+  "s": "A limited-edition toothbrush with a minimalist design and extended soft bristles.",
+  "d": "Extended soft bristles with wood charcoal. Bristle thickness 0.18 mm, heat-resistant up to 80 °C. Scandinavian-style ergonomic handle.",
+  "f": [
+   "Extended, soft bristles",
+   "Bristles with wood charcoal",
+   "Scandinavian-style ergonomic handle"
+  ],
+  "u": "Put toothpaste on the bristles and brush all tooth surfaces and the gum line for at least 2 minutes. Rinse the brush well with water after use."
+ },
+ "gl-985": {
+  "t": "iLiFE Natural Seaweed Toothpaste",
+  "s": "A fresh mint-flavoured toothpaste with seaweed extract.",
+  "d": "Cleans teeth with a soft, creamy foam and leaves a long-lasting cool feeling and fresh breath. The mint flavour offers natural freshness.",
+  "f": [
+   "Creamy, soft foam",
+   "A long-lasting cool feeling",
+   "Contains seaweed extract"
+  ]
+ },
+ "tr-182": {
+  "t": "Greenleaf Fullerene Set",
+  "s": "A fullerene care set with botanical extracts.",
+  "d": "A care set with a combination of botanical extracts, designed to moisturise skin and give it a natural radiance."
+ },
+ "tr-6481": {
+  "t": "CARICH Starter Set",
+  "s": "A starter set of CARICH products.",
+  "d": "What's in the set:",
+  "c": [
+   "Nilrich soft chewable sweets with 20 vitamins and minerals",
+   "CARICH fluoride-free seaweed toothpaste",
+   "CARICH handmade charcoal and essential oil soap"
+  ]
+ },
+ "tr-6482": {
+  "t": "SEALUXE Hydra Genesis Skincare Set",
+  "s": "A skincare set from the SEALUXE Hydra Genesis range.",
+  "d": "What's in the set:",
+  "c": [
+   "ASF053 — iLiFE Concentrated Laundry Gel (1 kg)",
+   "ASF055 — iLiFE Dish, Vegetable and Fruit Wash",
+   "KLA128-1 — CARICH Bamboo Facial Tissues",
+   "DAA062 — iLiFE Natural Seaweed Toothpaste",
+   "SBE086 — SEALUXE Hydra Genesis skincare set"
+  ]
+ },
+ "tr-6483": {
+  "t": "SEALUXE Bifida Yeast Skincare Collection",
+  "s": "A skincare collection from the SEALUXE Bifida Yeast range.",
+  "d": "What's in the set:",
+  "c": [
+   "ASF053 — iLiFE Concentrated Laundry Gel (1 kg)",
+   "ASF055 — iLiFE Dish, Vegetable and Fruit Wash",
+   "KLA128-1 — CARICH Bamboo Facial Tissues",
+   "DAA062 — iLiFE Natural Seaweed Toothpaste",
+   "SBE089 — SEALUXE Bifida Yeast skincare set"
+  ]
+ },
+ "gl-1623": {
+  "t": "iLiFE Floral Laundry Gel",
+  "s": "A multi-purpose floral laundry gel for daily use.",
+  "d": "The gentle but effective formula removes everyday dirt and gives clothes a lasting floral scent. Contains no phosphates or optical brighteners.",
+  "f": [
+   "Removes everyday dirt and stains",
+   "Lasting floral scent",
+   "No phosphates or optical brighteners"
+  ],
+  "u": "Top-loading machine with an agitator (8–10 items): 30 ml. Drum machine (8–10 items): 25 ml. Hand wash in 3–5 L of water (1–3 items): 10–20 ml."
+ },
+ "gl-5558": {
+  "t": "iLiFE Bamboo Extract Washing-up Liquid",
+  "s": "A grapefruit-scented washing-up liquid with bamboo extract.",
+  "d": "Removes grease and everyday dirt, rinses off easily and leaves no residue. The neutral formula and rich foam are suitable for daily use.",
+  "f": [
+   "Removes grease and dirt",
+   "Rinses off easily, leaves no residue",
+   "Fresh grapefruit scent"
+  ],
+  "u": "Put a small amount on a damp sponge or dissolve it in water. Wash the dishes, then rinse well with clean water."
+ },
+ "gl-995": {
+  "t": "iLiFE Multi-purpose Laundry Gel",
+  "s": "A concentrated, multi-purpose laundry gel for everyday clothes.",
+  "d": "Removes dirt and stains, rinses out easily and leaves no residue on fabric. Contains no phosphates or fluorescent brighteners. Not suitable for silk, wool or delicate fabrics.",
+  "f": [
+   "Removes dirt and stains",
+   "Rinses out easily, leaves no residue",
+   "No phosphates or fluorescent brighteners"
+  ],
+  "u": "Machine wash: 30 ml for 8–10 items. Hand wash: 25 ml for 8–10 items."
+ },
+ "gl-994": {
+  "t": "iLiFE Concentrated Laundry Detergent",
+  "s": "A concentrated, multi-purpose laundry detergent for everyday clothes.",
+  "d": "Removes dirt and stains, rinses out easily and leaves no residue on fabric. Contains no phosphates or fluorescent brighteners.",
+  "f": [
+   "Removes dirt and stains",
+   "Rinses out easily, leaves no residue",
+   "No phosphates or fluorescent brighteners"
+  ],
+  "u": "Machine wash: 30 ml for 8–10 items. Hand wash: 25 ml for 8–10 items. Add 10–20 ml to 3–5 L of water, soak and wash the clothes, then rinse 2–3 times with clean water."
+ },
+ "gl-992": {
+  "t": "iLiFE Washing-up Liquid",
+  "s": "A pleasantly scented washing-up liquid with glycerin.",
+  "d": "The gentle formula with a coconut-derived surfactant helps remove grease and dirt. Contains glycerin and leaves a fresh scent.",
+  "f": [
+   "Removes grease and dirt",
+   "Contains glycerin",
+   "Pleasant, fresh scent"
+  ]
+ },
+ "gl-5525": {
+  "t": "iLiFE Laundry Soap",
+  "s": "A multi-purpose bar soap for cotton, linen and synthetic fabrics.",
+  "d": "Helps remove light to stubborn dirt; contains enzymes. Aloe and chamomile extracts are gentle on your hands during hand washing.",
+  "f": [
+   "For cotton, linen and synthetic fabrics",
+   "Enzyme formula",
+   "Contains aloe and chamomile extracts"
+  ],
+  "u": "Wet the item, apply the soap to the dirty areas, rub gently until it foams, then rinse well with water."
+ },
+ "tr-5283": {
+  "t": "iLiFE Kitchen Grease Cleaner",
+  "s": "A cleaner for grease stains on kitchen surfaces."
+ },
+ "gl-2233": {
+  "t": "Greenleaf Ginger Washing-up Liquid",
+  "s": "A washing-up liquid with ginger extract and no added phosphorus.",
+  "d": "Ginger extract has a deodorising effect and helps remove fishy smells and built-up grease. Contains food-grade ginger flavouring.",
+  "f": [
+   "Formula with no added phosphorus",
+   "Contains ginger extract",
+   "Tackles grease and smells"
+  ]
+ },
+ "gl-5842": {
+  "t": "YIBEILE Children's Toothpaste — Orange",
+  "s": "An orange-flavoured toothpaste for children.",
+  "d": "The juicy orange flavour is designed to make brushing a fun habit. Children will like the cute bunny packaging.",
+  "f": [
+   "Orange flavour",
+   "Formula developed for children",
+   "Cute bunny packaging"
+  ]
+ },
+ "gl-1180": {
+  "t": "YIBEILE Children's Oat Extract Body Cream",
+  "s": "A moisturising body cream with oat extract for children.",
+  "d": "The soft, moist texture moisturises children's skin. Contains oat extract, avocado oil and squalane; developed for children aged 3–12.",
+  "f": [
+   "For children aged 3–12",
+   "Contains oat extract",
+   "The pump makes it easier to control the amount"
+  ]
+ },
+ "gl-5310": {
+  "t": "YIBEILE Children's 2-in-1 Shampoo and Shower Gel",
+  "s": "An amino acid-based shampoo and shower gel for children.",
+  "d": "The mild formula gently cleanses a child's skin and hair. Contains amino acid-based cleansing ingredients and botanical extracts.",
+  "f": [
+   "Shampoo and shower gel in one",
+   "Mild amino acid-based formula",
+   "Leaves hair feeling soft and easy to comb"
+  ],
+  "u": "Apply a small amount to your child's wet hair and skin, lather gently and rinse well with lukewarm water."
+ },
+ "gl-1003": {
+  "t": "CARICH Bamboo Pocket Tissues",
+  "s": "Easy-to-carry pocket tissues made from unbleached bamboo fibre.",
+  "d": "The unbleached fibre keeps bamboo's natural colour. The tissues are soft to the touch, strong and absorbent.",
+  "f": [
+   "Unbleached bamboo fibre",
+   "Soft and strong",
+   "Handy pocket size"
+  ]
+ },
+ "tr-6183": {
+  "t": "CARICH Bamboo Facial Tissues",
+  "s": "Facial tissues made from unbleached bamboo fibre that pull out one after another.",
+  "d": "Made from natural, unbleached bamboo fibre. Thanks to the special design, the tissues pull out one after another, with no need to tear them off.",
+  "f": [
+   "Unbleached bamboo fibre",
+   "Pull-out design",
+   "Suitable for daily use at home, at the office and when travelling"
+  ]
+ },
+ "gl-932": {
+  "t": "JINGHUXI Night Sanitary Pads",
+  "s": "Highly absorbent sanitary pads for night use (8 pcs).",
+  "d": "Designed for comfort and reliable protection during sleep. Highly absorbent and retains liquid. Pack of 8.",
+  "f": [
+   "Suitable for night use",
+   "Highly absorbent",
+   "Pack of 8"
+  ]
+ },
+ "tr-6156": {
+  "t": "Nilrich Krill Oil Softgels",
+  "s": "A food supplement with Antarctic krill oil, a source of omega-3.",
+  "d": "Antarctic krill oil softgels contain omega-3 fatty acids (EPA and DHA), phospholipids and astaxanthin. This is a food supplement.",
+  "f": [
+   "Contains omega-3 (EPA and DHA)",
+   "Contains phospholipids and astaxanthin",
+   "Softgels"
+  ],
+  "u": "Take orally as directed on the packaging. No more than 6 capsules a day."
+ },
+ "gl-706": {
+  "t": "MARVISIA RLS190501 Polarised Sunglasses",
+  "s": "Sunglasses with a TR90 frame and polarised lenses.",
+  "d": "Polarised lenses help reduce reflected glare in bright sunlight. The TR90 frame is light to wear.",
+  "f": [
+   "Polarised lenses",
+   "TR90 frame",
+   "Comfortable to wear in bright sun"
+  ]
+ },
+ "gl-713": {
+  "t": "MARVISIA Y2001 Metal-Frame Polarised Sunglasses",
+  "s": "Stylish sunglasses with a metal frame and polarised lenses.",
+  "d": "Polarised lenses and a metal frame combine style and function. Designed for those who want quality and comfort in bright sun.",
+  "f": [
+   "Polarised lenses",
+   "Metal frame",
+   "Stylish design"
+  ]
+ },
+ "gl-401": {
+  "t": "GREENLEAF Gold Face Mask with Lifting Effect, 25 ml",
+  "s": "A face mask with gold that leaves skin looking firmer and cared for."
+ },
+ "gl-811": {
+  "t": "GREENLEAF Shower Gel with Gold-Plated Microbeads, Love Mood, 500 ml",
+  "s": "A pleasantly scented shower gel with gold-plated microbeads."
+ },
+ "gl-813": {
+  "t": "GREENLEAF Shower Gel with Gold-Plated Microbeads, Morning Dew, 500 ml",
+  "s": "A fresh-scented shower gel with gold-plated microbeads."
+ },
+ "gl-1128": {
+  "t": "GREENLEAF Gold Perfume Perfumed Shower Gel, Ocean Energy, 500 ml",
+  "s": "A perfumed shower gel that cleanses skin with a scent reminiscent of an ocean breeze."
+ }
+}

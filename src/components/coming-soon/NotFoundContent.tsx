@@ -1,4 +1,6 @@
-import Link from "next/link";
+import { initLocale } from "@/lib/i18n/server";
+import { localizeHref } from "@/lib/i18n/config";
+import Link from "@/lib/i18n/Link";
 import { ComingSoonIllustration } from "./ComingSoonIllustration";
 import { ForestPanel, creamCtaClass, creamCtaStyle, ghostOnForestClass } from "./ForestPanel";
 import { ArrowRight, Search } from "@/components/ui/lucide";
@@ -10,6 +12,7 @@ import { t } from "@/lib/ui-text";
  * root src/app/not-found.tsx wraps it in StoreChrome, src/app/(magaza)/not-found.tsx renders it inside the store layout.
  */
 export async function NotFoundContent() {
+  const locale = await initLocale(); // not-found files render on their own, outside the page
   const roots = (await getCategoryTree()).slice(0, 4);
 
   return (
@@ -26,7 +29,7 @@ export async function NotFoundContent() {
         </p>
 
         <form
-          action="/arama"
+          action={localizeHref(locale, "/arama")}
           role="search"
           className="mt-stack flex max-w-lg gap-2"
         >

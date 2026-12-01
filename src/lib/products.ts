@@ -3,10 +3,13 @@
  * All functions are async so a network backend can replace src/lib/catalog/json-source.ts without touching callers.
  * Server-only: do not import from "use client" modules (pass plain props / use getCartCatalog()).
  */
+import { getLocale } from "#i18n-runtime";
 import teaser from "@data/teaser.json";
 import { collections as collectionDefs, PAGE_SIZE, themes, type CollectionDef } from "@/config/storefront";
 import { scoreDoc, tokenize, foldTurkish, type SearchDoc } from "@/lib/search";
 import { loadCatalog } from "@/lib/catalog/json-source";
+import type { Locale } from "@/lib/i18n/config";
+import { t } from "@/lib/ui-text";
 import type {
   BrandFacet,
   BrandRef,
@@ -61,10 +64,14 @@ const imageLast = (a: ProductDetail, b: ProductDetail) => Number(a.image === nul
 const numericId = (id: string) => Number(id.replace(/\D+/g, "")) || 0;
 const trFirst = (a: ProductDetail, b: ProductDetail) => (a.availability === b.availability ? 0 : a.availability === "tr" ? -1 : 1);
 
-let searchDocs: Map<string, SearchDoc> | null = null;
+/** One index per language: names and category titles differ. */
+const searchIndexes = new Map<Locale, Map<string, SearchDoc>>();
 function searchDoc(p: ProductDetail): SearchDoc {
+  const locale = getLocale();
+  let searchDocs = searchIndexes.get(locale);
   if (!searchDocs) {
     searchDocs = new Map();
+    searchIndexes.set(locale, searchDocs);
     for (const x of loadCatalog().products) {
       searchDocs.set(x.id, {
         tokens: tokenize(
@@ -180,7 +187,7 @@ export async function getProducts(query: ProductQuery = {}): Promise<ProductPage
     pageCount,
     hasMore: page < pageCount,
     facets: {
-      brands: [...brandCounts.values()].sort((a, b) => b.count - a.count || a.title.localeCompare(b.title, "tr")),
+      brands: [...brandCounts.values()].sort((a, b) => b.count - a.count || a.title.localeCompare(b.title, getLocale())),
       price: prices.length ? { min: Math.min(...prices), max: Math.max(...prices) } : null,
       availability: availabilityCounts,
     },
@@ -335,6 +342,12 @@ export async function getBrands(): Promise<BrandFacet[]> {
 
 // ------------------------------------------------------------------ collections
 
+const collectionDescription = (key: string): string | null => {
+  const id = `collection.${key}.description`;
+  const text = t(id);
+  return text === id ? null : text;
+};
+
 /** Collection with its products (first `limit`). null when the key is unknown OR the collection is empty. */
 export async function getCollection(key: string, opts: { limit?: number; sort?: SortKey } = {}): Promise<Collection | null> {
   const def = collectionDefs.find((c) => c.key === key);
@@ -349,8 +362,8 @@ export async function getCollection(key: string, opts: { limit?: number; sort?: 
   if (list.length === 0) return null;
   return {
     key: def.key,
-    title: def.title,
-    description: def.description,
+    title: t(`collection.${def.key}.title`),
+    description: collectionDescription(def.key),
     theme: def.theme,
     href: `/koleksiyon/${def.key}`,
     total: list.length,

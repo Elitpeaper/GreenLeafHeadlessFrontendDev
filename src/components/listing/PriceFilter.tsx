@@ -1,6 +1,8 @@
 "use client";
 
 /** Price range (K-029): two labelled number inputs, applied as ?fiyat=min-max. Only covers TR products (note). */
+import { useLocale } from "@/lib/i18n/client";
+import { localizeHref } from "@/lib/i18n/config";
 import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 import { useT } from "@/lib/ui-text/client";
@@ -19,6 +21,7 @@ export function PriceFilter({
 }) {
   const { t } = useT();
   const router = useRouter();
+  const locale = useLocale();
   const [lo, setLo] = useState(min != null ? String(min) : "");
   const [hi, setHi] = useState(max != null ? String(max) : "");
   const id = useId();
@@ -27,7 +30,7 @@ export function PriceFilter({
     if (lo || hi) url.searchParams.set("fiyat", `${lo}-${hi}`);
     else url.searchParams.delete("fiyat");
     url.searchParams.delete("sayfa");
-    router.push(url.pathname + url.search, { scroll: false });
+    router.push(localizeHref(locale, url.pathname + url.search), { scroll: false });
   };
   const field = "h-12 w-full rounded-md border border-line-strong bg-surface px-3 text-base tabular-nums text-ink focus:border-green-700";
   return (

@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { useId, useRef, useState, type FormEvent } from "react";
 import { AlertIcon } from "./AlertIcon";
 import { ComingSoonBadge } from "@/components/coming-soon/ComingSoonBadge";
 import { Check, Mail } from "@/components/ui/lucide";
-import { t } from "@/components/sections/copy";
+import { useT } from "@/lib/ui-text/client";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -18,6 +18,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
  * component yet; the service adapter is frontend-mimar's (CILT-TESTI §9).
  */
 export function EmailCard({ enabled }: { enabled: boolean }) {
+  const { t } = useT();
   const id = useId();
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
@@ -146,6 +147,7 @@ export function EmailCard({ enabled }: { enabled: boolean }) {
 
 /** "Sonucunu sakla" + copy link (no network). */
 export function SaveCard() {
+  const { t } = useT();
   const [copied, setCopied] = useState(false);
   return (
     <div className="rounded-xl bg-surface-muted p-6 ring-1 ring-line">

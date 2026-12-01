@@ -5,6 +5,7 @@
  * Rules (K-181/K-182):
  *  - Internal `href` must point to a real route (enforced by src/lib/site-nav.test.ts).
  *  - A page that exists but has no final content yet gets `soon: true` -> "Çok yakında" badge, link still works.
+ *  - A page switched off in config/page-status.ts (K-314) renders as a passive row + "Çok yakında" automatically.
  *  - External links with no real URL yet (`href: null`) render as a passive row + "Çok yakında", never as a link.
  *  - Not listed on purpose: /arama, /urun/*, 404/500, /yakinda, /svg-kutuphanesi, /hareket-lab* (§4 "kapsam dışı").
  *
@@ -32,7 +33,7 @@ export interface SiteNavLinkDef {
   group: SiteNavGroupKey;
   /** ui-text key (siteNav.*), resolved with t()/useT(). */
   labelKey: `siteNav.${string}`;
-  /** Internal path ("/sss", "/hakkimizda#iletisim"). */
+  /** Internal path ("/sss", "/hakkimizda/biz-kimiz#iletisim"). */
   href: string;
   /** true or a predicate evaluated on the server at render time. */
   soon?: boolean | (() => boolean);
@@ -73,9 +74,10 @@ export const siteNavDefs: readonly SiteNavDef[] = [
   { kind: "link", group: "rehber", labelKey: "siteNav.blog", href: "/blog" },
   { kind: "link", group: "rehber", labelKey: "siteNav.news", href: "/haberler" },
   // Greenleaf
-  { kind: "link", group: "greenleaf", labelKey: "siteNav.about", href: "/hakkimizda" },
+  { kind: "link", group: "greenleaf", labelKey: "siteNav.aboutGreenleaf", href: "/hakkimizda/greenleaf" },
+  { kind: "link", group: "greenleaf", labelKey: "siteNav.aboutUs", href: "/hakkimizda/biz-kimiz" },
   // Contact rows are hidden on the page while site.ts holds placeholders (K-208).
-  { kind: "link", group: "greenleaf", labelKey: "siteNav.contact", href: "/hakkimizda#iletisim", soon: () => /alanadi\.|example\./i.test(site.email) },
+  { kind: "link", group: "greenleaf", labelKey: "siteNav.contact", href: "/hakkimizda/biz-kimiz#iletisim", soon: () => /alanadi\.|example\./i.test(site.email) },
   // PDFs not delivered yet (K-058, K-208). Flip to false when CERTIFICATES in /sertifikalar get their pdf paths.
   { kind: "link", group: "greenleaf", labelKey: "siteNav.certificates", href: "/sertifikalar", soon: true },
   { kind: "link", group: "greenleaf", labelKey: "siteNav.membership", href: "/uye-ol" },

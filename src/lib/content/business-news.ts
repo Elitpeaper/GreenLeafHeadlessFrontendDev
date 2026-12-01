@@ -3,7 +3,8 @@
  * The ONLY module that reads data/content/business-news.tr.json (@data/* only under src/lib).
  * Internal fields (`needsVerification`, `_note`) never leave this module (K-181).
  */
-import raw from "@data/content/business-news.tr.json";
+import { getLocale } from "#i18n-runtime";
+import { businessNewsFile } from "@/lib/i18n/content";
 
 export interface BusinessNewsItem {
   id: string;
@@ -33,6 +34,7 @@ export const BUSINESS_NEWS_HIDDEN: ReadonlyArray<string> = [
 ];
 
 export function getBusinessNews(): BusinessNews | null {
+  const raw = businessNewsFile(getLocale());
   const items = (raw.items as Array<Record<string, unknown>>)
     .filter((i) => !BUSINESS_NEWS_HIDDEN.includes(String(i.id)) && !BUSINESS_NEWS_HIDDEN.includes(String(i.sourceUrl)))
     .map((i) => ({

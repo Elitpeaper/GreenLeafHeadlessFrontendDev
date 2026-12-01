@@ -2,7 +2,7 @@
  * "Cilt tipine göre" chip strip (kategori.md §4, skin-finder.md §0, K-081/K-089): Kuru · Yağlı · Karma · Normal · Hassas.
  * Chips toggle the `tip` filter (same as the filter group); the strip ends with a link to the finder.
  */
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { ArrowRight, Check, Sprout } from "@/components/ui/lucide";
 import { SKIN_TYPES } from "@/lib/catalog/skin";
 import { t } from "@/lib/ui-text";

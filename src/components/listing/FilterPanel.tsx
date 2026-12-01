@@ -3,7 +3,7 @@
  * Marka · Fiyat · Cilt tipi. Each group is a <details> with a visible <summary>. Used both in the desktop sidebar
  * and inside MobileFilterSheet.
  */
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import type { ReactNode } from "react";
 import { Check, ChevronDown } from "@/components/ui/lucide";
 import { SKIN_TYPES } from "@/lib/catalog/skin";

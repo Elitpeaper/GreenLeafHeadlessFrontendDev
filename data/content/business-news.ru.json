@@ -1,0 +1,34 @@
+{
+  "_note": "Translation of business-news.tr.json. Items hidden by S-069 are left out until confirmed.",
+  "disclaimer": "Доход зависит от личных усилий и не гарантирован.",
+  "attribution": "Источник: объявления официального магазина Greenleaf (август–октябрь 2026 г.) и маркетинг-план.",
+  "items": [
+    {
+      "id": "gunluk-urunlerle-is",
+      "date": "2026-10-09",
+      "title": "Бизнес на товарах повседневного спроса",
+      "summary": "Greenleaf предлагает бизнес-модель на основе товаров, которыми пользуются регулярно: чистящих средств, косметики и средств личной гигиены. Когда товар заканчивается, довольные покупатели заказывают его снова. Участники продают товары, формируют круг постоянных покупателей, создают команду и могут получать вознаграждения по маркетинг-плану.",
+      "facts": [
+        "В источнике указано более 5000 наименований товаров.",
+        "В источнике указаны скидка 50 % и кешбэк для деловых партнёров, а также 12 видов дохода в маркетинг-плане."
+      ],
+      "caveat": "Регулярный доход не возникает сам по себе: нужны работа, обучение и поддержка команды.",
+      "sourceUrl": "https://global.green-leaf.shop/novosti-kompanii-greenleaf/biznes-greenleaf-tovary-ezhednevnogo-sprosa",
+      "needsVerification": [
+        "%50 indirim ve 12 gelir türünün Türkiye pazarlama planında aynen geçerli olup olmadığı"
+      ]
+    },
+    {
+      "id": "girisimciler-icin-yeni-imkanlar",
+      "date": "2026-08-10",
+      "title": "Новые возможности для предпринимателей",
+      "summary": "Greenleaf объявила о новой партнёрской программе для малого и среднего бизнеса. Участники программы могут пользоваться специальными предложениями и скидками на товары компании.",
+      "facts": [],
+      "caveat": "Подробности программы и условия участия смотрите в исходном объявлении.",
+      "sourceUrl": "https://global.green-leaf.shop/novosti-kompanii-greenleaf/novye-vozmozhnosti-dlya-biznesa-s-green-leaf",
+      "needsVerification": [
+        "Program koşulları ve Türkiye’de geçerliliği"
+      ]
+    }
+  ]
+}

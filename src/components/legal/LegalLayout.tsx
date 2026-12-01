@@ -1,4 +1,6 @@
-import Link from "next/link";
+import { getLocale } from "#i18n-runtime";
+import { INTL_TAGS } from "@/lib/i18n/config";
+import Link from "@/lib/i18n/Link";
 import type { ReactNode } from "react";
 import { ComingSoonBadge } from "@/components/coming-soon/ComingSoonBadge";
 import { ArrowRight, Info, ShieldCheck } from "@/components/ui/lucide";
@@ -82,7 +84,7 @@ export function LegalLayout({
             {t("legal.eyebrow")}
           </p>
           <h1 className="mt-3 text-balance text-4xl text-ink md:text-5xl">{title}</h1>
-          <p className="mt-3 text-sm text-ink-muted">{t("legal.updated", { tarih: new Date(text.updated).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }) })}</p>
+          <p className="mt-3 text-sm text-ink-muted">{t("legal.updated", { tarih: new Date(text.updated).toLocaleDateString(INTL_TAGS[getLocale()], { day: "numeric", month: "long", year: "numeric" }) })}</p>
           {text.sections.length > 2 && (
             <nav aria-label={t("legal.toc")} className="mt-8 rounded-tile bg-cream-50 p-5 ring-1 ring-line">
               <p className="text-sm font-semibold text-ink">{t("legal.toc")}</p>

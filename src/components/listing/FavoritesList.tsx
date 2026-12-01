@@ -1,7 +1,7 @@
 "use client";
 
 /** Favourites grid (K-033). Reads slugs from the device store, fetches ProductSummary[] and renders ProductGrid. */
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { useEffect, useState } from "react";
 import { LeafCluster } from "@/components/brand/LeafCluster";
 import { ProductCardSkeleton } from "@/components/product/ProductCardParts";
@@ -23,7 +23,7 @@ export function FavoritesList() {
     if (!hydrated) return;
     if (!key) return;
     const ctrl = new AbortController();
-    fetch(`/api/urunler?slug=${encodeURIComponent(key)}`, { signal: ctrl.signal })
+    fetch(`/api/urunler?lang=${document.documentElement.lang}&slug=${encodeURIComponent(key)}`, { signal: ctrl.signal })
       .then((r) => (r.ok ? (r.json() as Promise<ProductSummary[]>) : []))
       .then((list) => setItems(list))
       .catch(() => {});

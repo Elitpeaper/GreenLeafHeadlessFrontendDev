@@ -9,6 +9,7 @@
  * <dialog>, or the open mega menu. Inner scroll boxes stay native (allowNestedScroll + [data-scroll-native]).
  * K-304: product pages (NATIVE_ROUTES) always scroll natively. Same-page anchor links glide, then move focus like native navigation. Spec: docs/tasarim/hareket.md §26.
  */
+import { stripLocale } from "@/lib/i18n/config";
 import type Lenis from "lenis";
 import { loadGsapCore, scrollTriggerUpdate } from "./gsap";
 
@@ -20,7 +21,7 @@ const NATIVE = "[data-scroll-native],dialog,[role='dialog'],[role='listbox'],sel
  * so client-side navigation needs no extra wiring.
  */
 const NATIVE_ROUTES = /^\/(urunler|urun|kategori|koleksiyon|arama|favoriler)(\/|$)/;
-export const nativeScrollRoute = () => NATIVE_ROUTES.test(location.pathname);
+export const nativeScrollRoute = () => NATIVE_ROUTES.test(stripLocale(location.pathname));
 
 /** Seconds per wheel glide (K-265: Nakkaş 1.7; 1.5 keeps the weight but answers a little faster). */
 export const LENIS_DURATION = 1.5;

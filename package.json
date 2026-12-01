@@ -2,6 +2,12 @@
   "name": "greenleaf-tr-frontend",
   "version": "0.1.0",
   "private": true,
+  "imports": {
+    "#i18n-runtime": {
+      "react-server": "./src/lib/i18n/runtime.server.ts",
+      "default": "./src/lib/i18n/runtime.client.ts"
+    }
+  },
   "scripts": {
     "tokens": "node scripts/tokens/build-tokens.mjs",
     "data:teaser": "node scripts/data/build-teaser.mjs",

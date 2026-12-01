@@ -5,16 +5,19 @@
  * - Sub-navigation row (≥ 1024px) is NOT sticky: it scrolls away, which gives the "compact" state with zero layout
  *   shift (header.md §4). Height-shrink motion (H6) is left to hareket-tasarimcisi.
  */
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
+import { ComingSoonBadge } from "@/components/coming-soon/ComingSoonBadge";
 import { Logo } from "@/components/brand/Logo";
 import { TintBackdrop } from "@/components/motion/TintBackdrop";
 import { stockPhoto } from "@/components/listing/stock";
 import { Sprout } from "@/components/ui/lucide";
+import { isPagePassive } from "@/config/page-status";
 import type { SiteNavGroup } from "@/lib/site-nav";
 import { t } from "@/lib/ui-text";
 import { ExploreCompass, ExploreHost, ExploreTrigger } from "./Explore";
 import { AccountMenu, CartButton, FavoritesLink } from "./HeaderActions";
 import { HeaderSearch } from "./HeaderSearch";
+import { LanguageMenu } from "./LanguageSwitcher";
 import type { MenuRootNav } from "./menu-model";
 import { MobileNav } from "./MobileNav";
 import { MobileSearch } from "./MobileSearch";
@@ -46,10 +49,17 @@ export function Header({ roots, siteNav }: { roots: MenuRootNav[]; siteNav: Site
             <div className="flex items-center gap-0.5 lg:ml-auto lg:gap-1">
               <MobileSearch roots={roots} quickLinks={sheetLinks} />
               <ExploreCompass />
+              <LanguageMenu />
               <AccountMenu />
               <FavoritesLink />
               <CartButton />
             </div>
+            {isPagePassive("/uye-ol") ? (
+              <span className="hidden min-h-control items-center gap-2 rounded-pill bg-surface-muted pl-5 pr-2 font-medium text-ink-muted ring-1 ring-inset ring-line xl:inline-flex">
+                {t("header.cta.membership")}
+                <ComingSoonBadge />
+              </span>
+            ) : (
             <Link
               href="/uye-ol"
               data-motion="cta-member"
@@ -57,6 +67,7 @@ export function Header({ roots, siteNav }: { roots: MenuRootNav[]; siteNav: Site
             >
               {t("header.cta.membership")}
             </Link>
+            )}
           </div>
           <ExploreHost nav={siteNav} photo={stockPhoto("nature.sunlit-branch")} />
         </div>
@@ -81,12 +92,19 @@ export function Header({ roots, siteNav }: { roots: MenuRootNav[]; siteNav: Site
             {t("siteNav.news")}
           </Link>
           <span className="ml-auto" />
+          {isPagePassive("/pv-nedir") ? (
+            <span className="hidden items-center gap-2 text-ink-muted xl:inline-flex">
+              {t("header.nav.pv")}
+              <ComingSoonBadge />
+            </span>
+          ) : (
           <Link href="/pv-nedir" className="subnav-link inline-flex items-center gap-2 text-lime-700">
             <span aria-hidden="true" className="rounded-pill bg-lime-100 px-2 py-0.5 text-xs font-semibold">
               PV
             </span>
             {t("header.nav.pv")}
           </Link>
+          )}
           <Link href="/sss" className="subnav-link">
             {t("siteNav.faq")}
           </Link>

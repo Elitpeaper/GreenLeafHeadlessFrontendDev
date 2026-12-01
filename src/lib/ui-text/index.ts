@@ -1,39 +1,36 @@
 /**
  * UI copy accessor (MIKRO-METIN / data/content/ui.tr.json, owner icerik-editoru).
- * SERVER-SIDE accessor. Client components must NOT import this file (it would put the whole JSON into the client
- * bundle); they use `useT()` from ./client, fed by `pickClientText()` through <UiTextProvider> (see StoreChrome).
+ * Language-aware (K-321): "#i18n-runtime" reads the request's dictionary on the server and the provided subset in the
+ * client layer, so modules rendered on both sides may import this file. Render-time only: "use client" components with
+ * event handlers use `useT()` from ./client. The subset is `pickClientText()` (StoreChrome, FinderPage).
  *
  * Added by frontend-gelistirici (no helper existed). Ownership: frontend-mimar may move/reshape — keep `t`, `tc`.
- * `pending.tr.json` holds strings requested from icerik-editoru; ui.tr.json always wins.
+ * Dictionaries: src/lib/i18n/dictionaries.ts (Turkish = pending.tr.json under ui.tr.json).
  */
-import ui from "@data/content/ui.tr.json";
-import pending from "./pending.tr.json";
-import { CLIENT_TEXT_PREFIXES, fill, type TextVars } from "./fill";
-
-const dict: Record<string, unknown> = { ...pending, ...ui };
+import { getDict, getLocale } from "#i18n-runtime";
+import { CLIENT_TEXT_PREFIXES, fill, pluralKey, type TextVars } from "./fill";
 
 export { fill };
 export type { TextVars };
 
 /** String entries whose key starts with a client prefix — the payload for <UiTextProvider>. */
-export function pickClientText(): Record<string, string> {
+export function pickClientText(prefixes: readonly string[] = CLIENT_TEXT_PREFIXES): Record<string, string> {
   const out: Record<string, string> = {};
-  for (const [k, v] of Object.entries(dict)) {
-    if (typeof v === "string" && CLIENT_TEXT_PREFIXES.some((p) => k.startsWith(p))) out[k] = v;
+  for (const [k, v] of Object.entries(getDict())) {
+    if (typeof v === "string" && prefixes.some((p) => k.startsWith(p))) out[k] = v;
   }
   return out;
 }
 
 /** Text by key. A missing key returns the key itself (visible in review, never crashes). */
 export function t(key: string, vars?: TextVars): string {
-  const v = dict[key];
+  const v = getDict()[key];
   return fill(typeof v === "string" ? v : key, vars);
 }
 
 /** Plural: picks `${base}_one` / `${base}_other`, `{count}` filled automatically. */
 export function tc(base: string, count: number, vars?: TextVars): string {
-  const key = count === 1 && `${base}_one` in dict ? `${base}_one` : `${base}_other`;
-  return t(key in dict ? key : base, { count, ...vars });
+  return t(pluralKey(getDict(), getLocale(), base, count), { count, ...vars });
 }
 
 /**
@@ -43,6 +40,6 @@ export function tc(base: string, count: number, vars?: TextVars): string {
 export function tRaw<T>(key: string): T | null;
 export function tRaw<T>(key: string, fallback: T): T;
 export function tRaw<T>(key: string, fallback: T | null = null): T | null {
-  const v = dict[key];
+  const v = getDict()[key];
   return v !== undefined && typeof v !== "string" ? (v as T) : fallback;
 }

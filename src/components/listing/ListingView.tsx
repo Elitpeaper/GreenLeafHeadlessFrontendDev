@@ -8,7 +8,7 @@
  * K-173: numbered pagination (?sayfa=N, 1-based) with a page-size switch (?adet=24|48). Plain links: crawlable,
  * works without JS, back-navigation from a PDP returns to the same page.
  */
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import type { ReactNode } from "react";
 import { LeafCluster } from "@/components/brand/LeafCluster";
 import { SceneFinderLeaves } from "@/components/illustrations/scenes";

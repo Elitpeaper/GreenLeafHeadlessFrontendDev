@@ -430,3 +430,40 @@ Kaynak: `docs/tasarim/briefler/fotograf-ve-svg-yerlesim.md`, `docs/tasarim/biles
 | K-311 | Yasal sayfa şablonu (SAYFA-HARITASI §2.4) | Tüm `/yasal/*` sayfalarında sol yapışkan menü (tüm yasal sayfalar, metni olmayanlarda "Çok yakında") + SSS yardım kartı; metin `data/content/legal.tr.json` içine girince başlık, son güncelleme, içindekiler ve numaralı bölümlerle yayınlanır ve indekslenir; metin yokken "Çok yakında" paneli. Hukuki metin yazılmadı (K-019) | ÖNERİ | Orkestratör · `src/components/legal/LegalLayout.tsx` | 2026-11-24 |
 | K-312 | Sertifika kartları (K-058 uygulaması) | Her kart: imza bandı, mühür ikonu, kısa ad + tam ad + standardın neyi kapsadığına dair olgusal tek cümle, alt satırda belge durumu (PDF gelince tüm kart bağlantı olur, yoksa "Çok yakında") | ÖNERİ | Orkestratör · `src/app/(magaza)/sertifikalar/page.tsx` | 2026-11-24 |
 | K-313 | İletişim bölümü | `/hakkimizda#iletisim` iki sütun: iletişim kartları (site.ts gerçek bilgiyle dolunca bağlantı, yoksa "Çok yakında") + orman zeminli "Aradığın cevap burada olabilir" kartı (SSS + üye ol). İletişim formu yok (K-018) | ÖNERİ | Orkestratör · `src/app/(magaza)/hakkimizda/page.tsx` | 2026-11-24 |
+
+## Kullanıcı kararları (2026-12-01)
+
+| ID | Konu | Karar | Durum | Kaynak | Tarih |
+|---|---|---|---|---|---|
+| K-314 | Üye ol ve PV nedir sayfaları pasif (geçici; K-016, K-062, K-086'nın sayfa kısmını askıya alır) | `/uye-ol` ve `/pv-nedir` şimdilik pasif | ONAYLI | Kullanıcı | 2026-12-01 |
+| K-315 | Hakkımızda ikiye ayrılır (K-033, K-313'ü günceller) | Hakkımızda alanı **Greenleaf \| Biz Kimiz** olarak ayrılır. Biz Kimiz, sitenin sahibi olan Greenleaf franchise işletmesini tanıtan, galerili bir sayfa şablonudur | ONAYLI | Kullanıcı | 2026-12-01 |
+
+## Orkestratör uygulamaları (2026-12-01; önizlemede onaya açık)
+
+| ID | Konu | Karar | Durum | Kaynak | Tarih |
+|---|---|---|---|---|---|
+| K-316 | Pasif sayfa davranışı (K-314 uygulaması) | Tek anahtar `src/config/page-status.ts`; içerik silinmedi. Adres "Çok yakında" paneli + noindex; menü, header, hesap sayfası, footer, ana sayfa kapıları ve PV slaytı bağlantısız + "Çok yakında"; ürün, sepet, bulucu, PV ipucu ve gold koleksiyondaki yönlendirmeler gizli. Header'daki iki pasif öğe yalnız ≥ 1280 px'te. SSS'de `aPassive` yedek yanıtı kullanılır, yedeği olmayan soru gizlenir. Kart ve sepetteki üye fiyatı ile PV değerleri değişmedi | ÖNERİ | Orkestratör | 2026-12-01 |
+| K-317 | Hakkımızda adresleri ve Biz Kimiz şablonu (K-315 uygulaması) | `/hakkimizda/greenleaf` + `/hakkimizda/biz-kimiz`, hero altında iki sekmeli geçiş; `/hakkimizda` → greenleaf, `/biz-kimiz` ve `/iletisim` → Biz Kimiz (307). Bölümler: hero, işletme sahibi, kısaca biz, hikâye (+ kilometre taşları), ekip, galeri, iletişim. İçerik `data/content/biz-kimiz.tr.json` + `site.ts`; boş alan gizlenir, hikâye "Çok yakında". Galeri: bento ızgara, ≥ 2 kategoride filtre, Swiper'lı tam ekran görüntüleyici; gerçek fotoğraf gelene kadar lisanslı doğa fotoğrafları (işletme fotoğrafı gibi sunulmaz) | ÖNERİ | Orkestratör | 2026-12-01 |
+| K-318 | Satıcı tanımı (K-047'yi günceller) | Arayüzdeki "bağımsız distribütör" ifadeleri "Greenleaf franchise işletmesi" oldu; not için bkz. K-319. Kesin unvan bilinmiyor (S-071) | ÖNERİ | Orkestratör · K-315 | 2026-12-01 |
+
+## Kullanıcı kararları (2026-12-01, devam)
+
+| ID | Konu | Karar | Durum | Kaynak | Tarih |
+|---|---|---|---|---|---|
+| K-319 | "Resmî site değildir" notu | Not siteden tamamen kaldırılır, yerine bir şey yazılmaz (iletişim, footer, `/yakinda`, ilgili SSS sorusu). Sitenin resmî olduğu da söylenmez | ONAYLI | Kullanıcı | 2026-12-01 |
+| K-320 | Biz Kimiz geçici metinleri (K-181'e yalnız bu sayfada istisna; K-317'yi günceller) | Gerçek içerik gelene kadar işletme sahibi, hikâye, kilometre taşları ve ekip lorem ipsum. Uygulama: `biz-kimiz.tr.json › placeholder: true` iken sayfa noindex; e-posta ve telefon "Çok yakında" kalır (K-182) | ONAYLI | Kullanıcı (noindex: Orkestratör) | 2026-12-01 |
+
+## Kullanıcı kararları (dil desteği)
+
+| ID | Konu | Karar | Durum | Kaynak | Tarih |
+|---|---|---|---|---|---|
+| K-321 | İngilizce ve Rusça dil desteği (K-021'i iptal eder) | Site Türkçe, İngilizce ve Rusça. Arayüz, sayfalar, kategoriler, SSS, blog/haberler ve **bütün ürünler** iki dilde de yer alır; işi ana oturum tek başına yapar | ONAYLI | Kullanıcı | 2026-12-01 |
+| K-322 | Ürün metinlerinin kaynağı (K-024'ün "Rusça metin görünmez" kısmını ve K-039/K-067 iddia denetimini, CLAUDE.md kural 6'yı yalnız bu ürün metinleri için değiştirir) | Rusça ürün adı ve kısa açıklaması resmî kaynaktan **olduğu gibi** yayınlanır, iddia taraması yapılmaz. İngilizcede de mümkünse aynısı yapılır (resmî Rusça metnin filtrelenmemiş çevirisi). Türkçe metinler değişmez. TİTCK riski kullanıcıya bildirildi | ONAYLI | Kullanıcı | 2026-12-01 |
+
+## Orkestratör uygulaması (dil desteği; önizlemede onaya açık)
+
+| ID | Konu | Karar | Durum | Kaynak | Tarih |
+|---|---|---|---|---|---|
+| K-323 | Dil altyapısı (K-321 uygulaması; K-120, K-126, K-145'i günceller) | Sayfalar `src/app/[lang]` altında (`next/root-params`). Türkçe adresler öneksiz (next.config rewrite), `/en` ve `/ru` önekli; yol adları her dilde aynı, tarayıcı diline göre otomatik yönlendirme yok. Dil istek başına: sunucuda `initLocale()` (unutulursa build hata verir), tarayıcıda context (`#i18n-runtime`). Bağlantılar `@/lib/i18n/Link`. canonical + hreflang. Fiyat her dilde TL, yazılışı dile göre; Rusça çoğul ekleri; arama Kiril destekler. Dil seçici header, mobil menü ve footer'da; aynı sayfada kalır, filtreleri korur. `/yakinda` yalnız Türkçe | ÖNERİ | Orkestratör · `src/lib/i18n/` | 2026-12-01 |
+| K-324 | Çeviri dosyaları ve eksik çeviri (K-321/K-322 uygulaması) | `data/content/{ui,catalog,products,blog,sss,business-news}.{en,ru}.json`; eksikler `translations.test.ts` ile yakalanır. Satıştaki 51 ürün iki dilde de elle çevrildi (Türkçe metinden). Kalan 1.635 Rusça ürün doğrudan `products.json`'dan gelir; kaynakta adı bozuk 8 sandaletin adı Türkçesinden çevrildi. İngilizcede çevrilmemiş ürün gizlenir. Rusça SSS'de `urunler-kozmetik-dil` yok (K-322 sonrası yanlış olur). Biz Kimiz'deki lorem ipsum üç dilde aynı | ÖNERİ | Orkestratör | 2026-12-01 |
+| K-325 | Yerel çeviri modelleri kullanılmaz | Denendi: OPUS-MT (tr→en→ru, ru→en) ve M2M100 (tr→en, tr→ru). Çıktılar yayınlanamaz ("gece pedi" → "Night Ablutions", bozulan marka adları, uydurma cümleler). Projeye paket eklenmedi | ÖNERİ | Orkestratör | 2026-12-01 |

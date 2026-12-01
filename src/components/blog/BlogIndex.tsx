@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { BlogHero } from "./BlogHero";
 import { Suspense } from "react";
 import { ComingSoonPage } from "@/components/coming-soon";

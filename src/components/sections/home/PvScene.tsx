@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { PvChip } from "@/components/product/PvChip";
 import type { ProductSummary } from "@/lib/products";
 import { formatPv } from "@/lib/format";

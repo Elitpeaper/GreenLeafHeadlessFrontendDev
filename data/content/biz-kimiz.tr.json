@@ -1,0 +1,73 @@
+{
+  "_note": "K-320: owner, story, milestones and team are lorem ipsum; replace them and set placeholder to false (the page is noindex until then). K-315 /hakkimizda/biz-kimiz content. Photos go to public/images/biz-kimiz/. An empty field hides its block (owner.photo, owner.message, milestones, team) or shows 'Çok yakında' (story). Name, title, e-mail and phone come from src/config/site.ts. While gallery.items is empty the page shows licensed nature photos (gallery.fallbackSlots, data/content/stock-images.json). Examples: owner.photo { \"src\": \"/images/biz-kimiz/sahibi.webp\", \"alt\": \"...\" } · owner.message [\"paragraf\"] · story [\"paragraf\"] · milestones [{ \"year\": \"2026\", \"title\": \"...\", \"text\": \"...\" }] · team [{ \"name\": \"...\", \"role\": \"...\", \"photo\": { \"src\": \"...\", \"alt\": \"...\" } }] · gallery.items [{ \"src\": \"/images/biz-kimiz/magaza-1.webp\", \"alt\": \"...\", \"caption\": \"...\", \"category\": \"Mağazamız\" }]. Filter chips appear once the gallery has two or more categories.",
+  "placeholder": true,
+  "owner": {
+    "name": "Lorem Ipsum",
+    "photo": null,
+    "message": [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    ]
+  },
+  "story": [
+    "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+  ],
+  "milestones": [
+    {
+      "year": "0000",
+      "title": "Lorem ipsum",
+      "text": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem."
+    },
+    {
+      "year": "0000",
+      "title": "Dolor sit amet",
+      "text": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem."
+    },
+    {
+      "year": "0000",
+      "title": "Consectetur elit",
+      "text": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem."
+    },
+    {
+      "year": "0000",
+      "title": "Sed do eiusmod",
+      "text": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem."
+    }
+  ],
+  "team": [
+    {
+      "name": "Lorem Ipsum",
+      "role": "Dolor sit",
+      "photo": null
+    },
+    {
+      "name": "Dolor Amet",
+      "role": "Consectetur",
+      "photo": null
+    },
+    {
+      "name": "Tempor Magna",
+      "role": "Adipiscing",
+      "photo": null
+    },
+    {
+      "name": "Veniam Nostrud",
+      "role": "Eiusmod",
+      "photo": null
+    }
+  ],
+  "gallery": {
+    "items": [],
+    "fallbackSlots": [
+      "nature.bright-sky",
+      "nature.maple-sun",
+      "lifestyle.window-plant",
+      "about.home",
+      "about.growth",
+      "brand.story.2",
+      "lifestyle.bathroom",
+      "page.favoriler.hero"
+    ]
+  }
+}

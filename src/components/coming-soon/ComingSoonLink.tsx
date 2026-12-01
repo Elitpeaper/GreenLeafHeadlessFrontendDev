@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import type { ReactNode } from "react";
 import { t } from "@/lib/ui-text";
 import { ComingSoonBadge, type ComingSoonBadgeProps } from "./ComingSoonBadge";

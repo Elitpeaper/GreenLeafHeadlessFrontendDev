@@ -10,7 +10,7 @@ import { collections } from "../config/storefront.ts";
  * anchor must exist in the source, every label key must exist in the ui-text dictionary.
  */
 const root = path.resolve(import.meta.dirname, "../..");
-const appDir = path.join(root, "src/app");
+const appDir = path.join(root, "src/app/[lang]");
 const read = (p: string) => fs.readFileSync(path.join(root, p), "utf8");
 
 /** App-router page routes as segment arrays; route groups "(x)" removed. */
@@ -45,7 +45,7 @@ const dict: Record<string, unknown> = {
   ...JSON.parse(read("data/content/ui.tr.json")),
 };
 const categories = (JSON.parse(read("data/categories.json")) as { consumer: { slug: string }[] }).consumer.map((c) => c.slug);
-const legal = read("src/app/(magaza)/yasal/[slug]/page.tsx");
+const legal = read("src/app/[lang]/(magaza)/yasal/[slug]/page.tsx");
 const skin = read("src/lib/catalog/skin.ts");
 
 const hrefs: string[] = [];

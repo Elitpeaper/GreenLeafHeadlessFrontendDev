@@ -4,12 +4,14 @@
  * Header icon group (header.md §2.4): account panel (K-017), favourites (count), cart (count, opens drawer).
  * 48px targets; text labels under icons ≥ 1280px; counts are part of the accessible name and announced politely.
  */
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { useEffect, useId, useRef, useState } from "react";
 import { useFavoritesCount, useFavoritesHydration } from "@/components/product/favorites";
 import { Heart, ShoppingBag, User, UserPlus } from "@/components/ui/lucide";
+import { isPagePassive } from "@/config/page-status";
 import { useCartActions, useCartCount } from "@/lib/cart";
 import { useT } from "@/lib/ui-text/client";
+import { SoonPill } from "./SiteNavRow";
 
 const iconBtn =
   "relative inline-flex min-h-12 min-w-12 flex-col items-center justify-center rounded-md px-1.5 text-ink transition-[color,background-color,border-color,box-shadow,text-decoration-color] duration-250 hover:bg-surface-muted";
@@ -103,6 +105,13 @@ export function AccountMenu() {
             <span aria-hidden="true">→</span>
           </Link>
           <p className="text-sm text-ink-muted">{t("header.account.note")}</p>
+          {isPagePassive("/uye-ol") ? (
+            <span className="mt-3 flex min-h-control items-center justify-center gap-2 rounded-pill bg-surface-muted font-medium text-ink-muted ring-1 ring-inset ring-line">
+              <UserPlus size={20} />
+              {t("header.account.membership")}
+              <SoonPill />
+            </span>
+          ) : (
           <Link
             href="/uye-ol"
             onClick={() => setOpen(false)}
@@ -111,6 +120,7 @@ export function AccountMenu() {
             <UserPlus size={20} />
             {t("header.account.membership")}
           </Link>
+          )}
         </div>
       )}
     </div>

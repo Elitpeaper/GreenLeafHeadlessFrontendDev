@@ -1,6 +1,8 @@
 "use client";
 
 /** Sort control (K-029). Hrefs are precomputed on the server; the select only navigates (no scroll jump). */
+import { useLocale } from "@/lib/i18n/client";
+import { localizeHref } from "@/lib/i18n/config";
 import { useRouter } from "next/navigation";
 import { useId } from "react";
 import { ArrowUpDown } from "@/components/ui/lucide";
@@ -17,6 +19,7 @@ const LABELS: Record<SortKey, string> = {
 export function SortSelect({ value, hrefs, className = "" }: { value: SortKey; hrefs: Record<SortKey, string>; className?: string }) {
   const { t } = useT();
   const router = useRouter();
+  const locale = useLocale();
   const id = useId();
   return (
     <div className={`relative inline-flex items-center ${className}`}>
@@ -27,7 +30,7 @@ export function SortSelect({ value, hrefs, className = "" }: { value: SortKey; h
       <select
         id={id}
         value={value}
-        onChange={(e) => router.push(hrefs[e.target.value as SortKey], { scroll: false })}
+        onChange={(e) => router.push(localizeHref(locale, hrefs[e.target.value as SortKey]), { scroll: false })}
         className="min-h-control w-full appearance-none rounded-pill border border-line-strong bg-surface py-2 pl-11 pr-10 text-base text-ink transition-[color,background-color,border-color,box-shadow,text-decoration-color] duration-250 hover:border-green-700"
       >
         {(Object.keys(LABELS) as SortKey[]).map((k) => (

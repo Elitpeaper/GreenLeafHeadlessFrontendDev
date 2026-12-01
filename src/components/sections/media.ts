@@ -7,16 +7,39 @@ import { getStockImage, type StockImage } from "@/lib/images";
 
 export type { StockImage };
 
+/** Getters, not values: the alt text depends on the request's language. */
 export const ATMOSPHERE = {
-  homeHero: getStockImage("home.hero.1"),
-  homeHeroMobile: getStockImage("home.hero.1", { mobile: true }),
-  homeHero2: getStockImage("home.hero.2"),
-  homeHero3: getStockImage("home.hero.3"),
-  homeStory: getStockImage("brand.story.1"),
-  homeStory2: getStockImage("brand.story.2"),
-  finderHero: getStockImage("skinFinder.hero"),
-  finderDewy: getStockImage("skinFinder.texture.dewy"),
-  membershipHero: getStockImage("membership.scene"),
-  pvHero: getStockImage("pv.scene"),
-  premium: getStockImage("premium.gold.1"),
+  get homeHero() {
+    return getStockImage("home.hero.1");
+  },
+  get homeHeroMobile() {
+    return getStockImage("home.hero.1", { mobile: true });
+  },
+  get homeHero2() {
+    return getStockImage("home.hero.2");
+  },
+  get homeHero3() {
+    return getStockImage("home.hero.3");
+  },
+  get homeStory() {
+    return getStockImage("brand.story.1");
+  },
+  get homeStory2() {
+    return getStockImage("brand.story.2");
+  },
+  get finderHero() {
+    return getStockImage("skinFinder.hero");
+  },
+  get finderDewy() {
+    return getStockImage("skinFinder.texture.dewy");
+  },
+  get membershipHero() {
+    return getStockImage("membership.scene");
+  },
+  get pvHero() {
+    return getStockImage("pv.scene");
+  },
+  get premium() {
+    return getStockImage("premium.gold.1");
+  },
 } satisfies Record<string, StockImage | null>;

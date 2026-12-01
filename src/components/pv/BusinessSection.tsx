@@ -1,3 +1,5 @@
+import { getLocale } from "#i18n-runtime";
+import { INTL_TAGS } from "@/lib/i18n/config";
 import { getBusinessNews } from "@/lib/content/business-news";
 import { t, tRawPlan } from "./plan";
 
@@ -51,7 +53,7 @@ export function BusinessSection() {
             return (
               <li key={it.id} className="flex flex-col rounded-lg bg-surface p-5 ring-1 ring-line">
                 <time dateTime={it.date} className="text-sm text-ink-muted">
-                  {new Date(it.date).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" })}
+                  {new Date(it.date).toLocaleDateString(INTL_TAGS[getLocale()], { day: "numeric", month: "long", year: "numeric" })}
                 </time>
                 <h3 className="mt-1 text-xl font-medium text-ink">{it.title}</h3>
                 <p className="mt-2 text-base text-ink-muted">{it.summary}</p>
@@ -71,7 +73,7 @@ export function BusinessSection() {
                   className="mt-auto inline-flex min-h-tap items-center pt-3 text-base font-medium text-green-700 underline underline-offset-4"
                 >
                   {t("pv.business.sourceLink")}
-                  <span className="sr-only"> (yeni sekmede açılır): {it.title}</span>
+                  <span className="sr-only"> ({t("common.opensNewTab")}): {it.title}</span>
                 </a>
               </li>
             );

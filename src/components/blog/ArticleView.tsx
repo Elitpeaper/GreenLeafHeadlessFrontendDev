@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { DividerLeafVine } from "@/components/illustrations/dividers";
 import { ScrollSvg } from "@/components/motion";
 import { ProductCard } from "@/components/product/ProductCard";

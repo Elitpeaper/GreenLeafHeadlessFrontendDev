@@ -1,5 +1,5 @@
 /** Breadcrumb (kategori.md §1). Desktop: full trail; mobile: only "‹ parent". JSON-LD belongs to seo-uzmani. */
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { ChevronLeft, ChevronRight } from "@/components/ui/lucide";
 import { t } from "@/lib/ui-text";
 
@@ -12,7 +12,7 @@ export function Breadcrumb({ items, className = "" }: { items: Crumb[]; classNam
   const trail: Crumb[] = [{ href: "/", label: t("product.breadcrumb.home") }, ...items];
   const parent = trail[trail.length - 2];
   return (
-    <nav aria-label="Breadcrumb" className={`text-sm ${className}`}>
+    <nav aria-label={t("product.breadcrumb.aria")} className={`text-sm ${className}`}>
       {parent && (
         <Link href={parent.href} className="inline-flex min-h-tap-min items-center gap-1 font-medium text-green-700 sm:hidden">
           <ChevronLeft size={18} />

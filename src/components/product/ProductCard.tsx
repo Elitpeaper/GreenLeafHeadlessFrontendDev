@@ -36,7 +36,7 @@
  * no wrapper, the second hover image is the only optional extra. Hover state is a single [data-product-card]:hover in
  * motion.css (no :has(), no group-hover utilities), and the card root carries `contain: layout style`.
  */
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { GoldDoubleRule } from "@/components/brand/ornaments";
 import { AddToCartButton } from "@/components/shell/AddToCartButton";
 import { ArrowRight } from "@/components/ui/lucide";

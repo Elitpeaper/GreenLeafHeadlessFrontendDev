@@ -4,6 +4,7 @@
  * getMenuMedia() = images / featured / promo, served by the static route /api/menu and fetched on menu intent.
  * Never import from a client module.
  */
+import { isPagePassive } from "@/config/page-status";
 import { megaCampaign, megaFeatured, regulatedCategories } from "@/config/storefront";
 import { getCollection, getProducts, getProductsByCodes } from "@/lib/products";
 import type { CatalogImage, CategoryNode, ProductSummary } from "@/lib/products";
@@ -48,6 +49,7 @@ async function promoFor(node: CategoryNode, premiumHref: string | null): Promise
   if (node.root === "cilt-bakimi" || node.root === "makyaj") return { kind: "finder", href: "/cilt-tipine-gore", photo: stockPhoto("promo.mega") };
   if (node.root === "setler" && premiumHref) return { kind: "sets", href: premiumHref, theme: "premium-gold", photo: stockPhoto("premium.gold.2") };
   if (node.trCount > 0) return { kind: "inStock", href: `${node.href}?stok=tr`, photo: stockPhoto("promo.mega") };
+  if (isPagePassive("/pv-nedir")) return null; // K-314
   return { kind: "pv", href: "/pv-nedir", photo: stockPhoto("promo.mega") };
 }
 

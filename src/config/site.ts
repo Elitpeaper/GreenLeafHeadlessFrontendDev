@@ -6,7 +6,7 @@
 export const site = {
   /** Shown in footer + membership block. */
   sellerName: "Ad Soyad",
-  sellerTitle: "Bağımsız Greenleaf Distribütörü",
+  /* sellerTitle is translated text: ui.<lang>.json › "site.sellerTitle" */
   email: "iletisim@alanadi.com.tr",
   /** E.164 for the tel: link, display string for the UI. */
   phone: { e164: "+905000000000", display: "+90 500 000 00 00" },

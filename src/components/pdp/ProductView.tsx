@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/lib/i18n/Link";
 import { CornerFlourish, GoldDoubleRule, GoldFrame } from "@/components/brand/ornaments";
 import { Badge } from "@/components/product/Badge";
 import { FavoriteButton } from "@/components/product/FavoriteButton";
@@ -7,6 +7,7 @@ import { PriceBlock, PricePair } from "@/components/product/Price";
 import { ProductCard } from "@/components/product/ProductCard";
 import { Rail } from "@/components/sections/Rail";
 import { ChevronDown, ChevronRight, Info, ShieldCheck, Sprout } from "@/components/ui/lucide";
+import { isPagePassive } from "@/config/page-status";
 import { getSkinType } from "@/lib/catalog/skin";
 import type { ProductDetail, ProductSummary } from "@/lib/products";
 import { ThemeScope } from "@/lib/theme/ThemeScope";
@@ -142,9 +143,11 @@ export function ProductView({ product: p, related, inPremiumCollection }: { prod
                           maxQty: t("product.maxQty", { max: 10 }),
                         }}
                       />
+                      {!isPagePassive("/uye-ol") && (
                       <Link href="/uye-ol" className="mt-4 inline-flex min-h-tap-min items-center gap-1.5 font-medium text-green-700 underline decoration-transparent underline-offset-4 transition-[color,background-color,border-color,box-shadow,text-decoration-color] duration-250 hover:decoration-current">
                         {t("product.membership.nudge")} <span aria-hidden="true">→</span>
                       </Link>
+                      )}
                     </div>
                   ) : null}
 
