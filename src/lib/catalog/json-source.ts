@@ -12,7 +12,7 @@ import type { Brand, CategoriesFile, Product } from "@data/schema";
 import { getLocale } from "#i18n-runtime";
 import type { Locale } from "@/lib/i18n/config";
 import { catalogText, localizeVolume, productText } from "@/lib/i18n/content";
-import { PREVIEW_ALL, regulatedCategories, themes } from "@/config/storefront";
+import { HIDE_LIST_PRICE_FOR_SETS, PREVIEW_ALL, regulatedCategories, themes } from "@/config/storefront";
 import { resolvePalette } from "@/lib/theme/palette";
 import { isListed, isSellable } from "./gate";
 import type { BrandRef, CatalogImage, CategoryNode, ProductDetail } from "./types";
@@ -93,6 +93,7 @@ function build(locale: Locale): CatalogSnapshot {
       sellable,
       price: sellable ? p.price : null,
       memberPrice: sellable ? p.memberPrice : null,
+      listPriceHidden: HIDE_LIST_PRICE_FOR_SETS && p.isSet,
       pv: p.pv,
       image: images[0] ?? null,
       hoverImage: images[1] ?? null,

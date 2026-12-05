@@ -14,14 +14,21 @@ export function MountWhen({ query, sync = false, children }: { query: string; sy
   const [on, setOn] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia(query);
+    let live = true;
     const apply = () => {
-      if (!mq.matches) return;
+      if (!live || !mq.matches) return;
       if (sync) flushSync(() => setOn(true));
       else setOn(true);
     };
-    apply();
+    // Effects run inside React's commit, where flushSync is not allowed. A microtask runs right after it, still before
+    // PinStage's IntersectionObserver callback can look for the content. The change event below is a safe place.
+    if (sync) queueMicrotask(apply);
+    else apply();
     mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
+    return () => {
+      live = false;
+      mq.removeEventListener("change", apply);
+    };
   }, [query, sync]);
   return on ? <>{children}</> : null;
 }

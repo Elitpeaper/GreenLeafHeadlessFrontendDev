@@ -17,6 +17,8 @@
  *       The full block every product surface uses: PricePair + PvChip. For availability "yakinda": no prices,
  *       the "price announced later" line + PV chip (K-052, K-062). `pvInfo={false}` hides the ⓘ popover.
  *
+ *   hideList: show only the member price (set products while HIDE_LIST_PRICE_FOR_SETS is on). `price` is still required.
+ *
  * No strike-through, no percentage, no "savings" anywhere (K-036). Never put a price on a dark/gold surface.
  * K-305 "card" / "lg": the member price is a green notched ticket (price.css), the list price a quiet line above it.
  */
@@ -56,7 +58,8 @@ function MemberTicket({ value, label, size }: { value: number; label: string; si
 }
 
 /** K-305 list price line: "Fiyat ₺X" + optional trailing slot (the PV chip). */
-function ListLine({ value, label, size, children }: { value: number; label: string; size: "card" | "lg"; children?: ReactNode }) {
+function ListLine({ value, label, size, children }: { value: number | null; label: string; size: "card" | "lg"; children?: ReactNode }) {
+  if (value == null) return children ? <div className="gl-price-line">{children}</div> : null;
   return (
     <div className="gl-price-line">
       <dl>
@@ -73,15 +76,30 @@ function ListLine({ value, label, size, children }: { value: number; label: stri
 export interface PricePairProps {
   price: number | null | undefined;
   memberPrice: number | null | undefined;
+  /** Show only the member price. */
+  hideList?: boolean;
   size?: PriceSize;
   className?: string;
 }
 
-export function PricePair({ price, memberPrice, size = "card", className = "" }: PricePairProps) {
+export function PricePair({ price, memberPrice, hideList = false, size = "card", className = "" }: PricePairProps) {
   const { t } = useT();
   if (price == null || memberPrice == null) return null;
   const priceLabel = t("product.price.label");
   const memberLabel = t("product.memberPrice.label");
+
+  if (hideList && (size === "mini" || size === "line")) {
+    return (
+      <dl className={`flex flex-wrap items-center gap-x-2 gap-y-1 text-sm ${className}`}>
+        <div className="flex items-baseline gap-1 rounded-sm bg-green-700 px-2 py-0.5 text-xs font-semibold text-white">
+          <dt>{memberLabel}</dt>
+          <dd>
+            <Money value={memberPrice} />
+          </dd>
+        </div>
+      </dl>
+    );
+  }
 
   if (size === "mini") {
     return (
@@ -125,7 +143,7 @@ export function PricePair({ price, memberPrice, size = "card", className = "" }:
   const sz = size === "lg" ? "lg" : "card";
   return (
     <div className={`flex flex-col ${sz === "lg" ? "gap-3" : "gap-2"} ${className}`}>
-      <ListLine value={price} label={priceLabel} size={sz} />
+      <ListLine value={hideList ? null : price} label={priceLabel} size={sz} />
       <MemberTicket value={memberPrice} label={memberLabel} size={sz} />
     </div>
   );
@@ -136,6 +154,8 @@ export interface PriceBlockProps {
   memberPrice: number | null | undefined;
   pv: number | null | undefined;
   availability: Availability;
+  /** Show only the member price. */
+  hideList?: boolean;
   size?: PriceSize;
   /** ⓘ popover on the PV chip (default: true except "mini"/"line"). */
   pvInfo?: boolean;
@@ -144,7 +164,7 @@ export interface PriceBlockProps {
 
 const PV_SIZE: Record<PriceSize, PvChipSize> = { card: "md", mini: "sm", line: "sm", lg: "lg" };
 
-export function PriceBlock({ price, memberPrice, pv, availability, size = "card", pvInfo, className = "" }: PriceBlockProps) {
+export function PriceBlock({ price, memberPrice, pv, availability, hideList = false, size = "card", pvInfo, className = "" }: PriceBlockProps) {
   const { t } = useT();
   const comingSoon = availability === "yakinda";
   const info = pvInfo ?? (size === "card" || size === "lg");
@@ -173,7 +193,7 @@ export function PriceBlock({ price, memberPrice, pv, availability, size = "card"
     const sz = size === "lg" ? "lg" : "card";
     return (
       <div className={`flex flex-col ${sz === "lg" ? "gap-3" : "gap-2"} ${className}`}>
-        <ListLine value={price} label={t("product.price.label")} size={sz}>
+        <ListLine value={hideList ? null : price} label={t("product.price.label")} size={sz}>
           <PvChip value={pv} info={info} size={sz === "lg" ? "md" : "sm"} placement={sz === "lg" ? "bottom" : "top"} />
         </ListLine>
         <MemberTicket value={memberPrice} label={t("product.memberPrice.label")} size={sz} />
@@ -182,7 +202,7 @@ export function PriceBlock({ price, memberPrice, pv, availability, size = "card"
   }
   return (
     <div className={`flex items-start gap-2 ${size === "mini" ? "flex-row flex-wrap items-center" : "flex-col"} ${size === "lg" ? "gap-3" : ""} ${className}`}>
-      <PricePair price={price} memberPrice={memberPrice} size={size} className="" />
+      <PricePair price={price} memberPrice={memberPrice} hideList={hideList} size={size} className="" />
       {chip}
     </div>
   );

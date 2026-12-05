@@ -17,6 +17,12 @@ export const PREVIEW_ALL = process.env.NEXT_PUBLIC_PREVIEW_ALL === "1";
 /** K-068: online checkout is not open. Flip only when a payment backend exists. */
 export const CHECKOUT_ENABLED = false;
 
+/**
+ * Hide the "Fiyat" (list price) on set products (isSet) for now; member price, PV and add-to-cart stay.
+ * The list price stays in data (sorting, price filter); only display and cart totals change. Set to false to restore.
+ */
+export const HIDE_LIST_PRICE_FOR_SETS = true;
+
 /** K-031: max quantity per cart line. */
 export const CART_MAX_QTY = 10;
 

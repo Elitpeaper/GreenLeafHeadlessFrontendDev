@@ -64,7 +64,8 @@ export function PvChip({ value, comingSoon = false, info = true, size = "md", pl
   const label = `PV ${formatPv(value)}`;
   const chipClass = `inline-flex items-center gap-1.5 rounded-pill bg-lime-100 font-semibold tabular-nums text-lime-700 ${SIZE[size]}`;
 
-  if (!info) {
+  // K-333: while /pv-nedir is switched off, the PV explanation popover is off too; the chip itself stays everywhere
+  if (!info || isPagePassive("/pv-nedir")) {
     return (
       <span className={`${chipClass} ${className}`} data-motion="pv-chip">
         <span aria-hidden="true">{label}</span>

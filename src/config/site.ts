@@ -5,11 +5,13 @@
  */
 export const site = {
   /** Shown in footer + membership block. */
-  sellerName: "Ad Soyad",
+  sellerName: "Mehmet Dönmez",
   /* sellerTitle is translated text: ui.<lang>.json › "site.sellerTitle" */
-  email: "iletisim@alanadi.com.tr",
+  email: "greenleafistanbul@gmail.com",
   /** E.164 for the tel: link, display string for the UI. */
-  phone: { e164: "+905000000000", display: "+90 500 000 00 00" },
+  phone: { e164: "+905315262337", display: "0531 526 23 37" },
+  /** K-334: social accounts (open in a new tab). */
+  instagram: { url: "https://www.instagram.com/greenleafglobal_turkiye/", handle: "@greenleafglobal_turkiye" },
   /** Bare domain, no protocol. Used for metadataBase / canonical / OG. */
   domain: "alanadi.com.tr",
   /** Sponsor registration link (MEMBERSHIP_URL). Opens in a new tab. */

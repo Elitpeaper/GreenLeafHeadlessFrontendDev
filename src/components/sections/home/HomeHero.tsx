@@ -219,8 +219,6 @@ export function HomeHero({
           slide: t("home.v2.hero.controls.status"),
           prev: t("home.v2.hero.controls.prev"),
           next: t("home.v2.hero.controls.next"),
-          pause: t("home.v2.hero.controls.pause"),
-          play: t("home.v2.hero.controls.play"),
           goTo: t("home.v2.hero.controls.goTo"),
         }}
       />

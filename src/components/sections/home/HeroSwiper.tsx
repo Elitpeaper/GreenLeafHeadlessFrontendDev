@@ -11,8 +11,8 @@ import { motionTier, onMotionTier } from "@/lib/motion/preference";
  * never move; only each slide's text block + collage cross-fade. Slides are server-rendered children.
  * Autoplay (Swiper Autoplay) starts only after the K-233 entrance (whenHeroIntroDone) and then gives slide 1 its full
  * interval. K-309: it does NOT pause on mouse hover (the 100vh hero is under the pointer almost all the time, so slides
- * never changed); it pauses on keyboard focus inside and hidden tab (Swiper), has a visible pause
- * button (WCAG 2.2.2) and never starts under reduced motion. The active dot shows the remaining time
+ * never changed); it pauses on keyboard focus inside and hidden tab (Swiper), has no pause
+ * button (user request 2026-12-05) and never starts under reduced motion. The active dot shows the remaining time
  * (autoplayTimeLeft drives one compositor animation per slide, no per-frame style writes; P-07) and autoplay stops while
  * the hero is off screen (IntersectionObserver). Inactive slides are `inert`. Arrow keys work while focus is inside (not page-wide).
  * Swiper core is loaded lazily and initialised on the server-rendered markup (slide 1 is visible before it arrives, so
@@ -26,8 +26,6 @@ export interface HeroSwiperLabels {
   slide: string; // "{n} / {total}"
   prev: string;
   next: string;
-  pause: string;
-  play: string;
   goTo: string; // "{n}. slayta git"
 }
 
@@ -56,9 +54,7 @@ export function HeroSwiper({ slides, names, labels }: { slides: ReactNode[]; nam
   const api = useRef<Swiper | null>(null);
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState(0);
-  const [userPaused, setUserPaused] = useState(false);
   const [reduced, setReduced] = useState(false); // site motion tier (K-264)
-  const [userPlay, setUserPlay] = useState(false); // explicit "play" while reduced: autoplay only, speed stays gentle
   const [introDone, setIntroDone] = useState(false);
   const [onScreen, setOnScreen] = useState(true);
   // K-295: slides 2..n keep their text block in the first HTML (it sets the hero height: no CLS) but their collage (SVGs,
@@ -66,7 +62,7 @@ export function HeroSwiper({ slides, names, labels }: { slides: ReactNode[]; nam
   const [full, setFull] = useState(false);
   const barAnim = useRef<{ el: HTMLElement; anim: Animation } | null>(null);
 
-  const manual = userPaused || (reduced && !userPlay);
+  const manual = reduced; // no autoplay in the reduced tier (no pause button any more, user request 2026-12-05)
   const allowed = total > 1 && introDone && !manual && onScreen;
 
   // P-07: no autoplay clock (Swiper rAF + timer) while the hero is scrolled out of view
@@ -254,21 +250,6 @@ export function HeroSwiper({ slides, names, labels }: { slides: ReactNode[]; nam
               })}
             </ol>
             <div className="pointer-events-auto flex shrink-0 gap-2">
-              <button
-                type="button"
-                className={ctrl}
-                aria-label={manual ? labels.play : labels.pause}
-                aria-pressed={manual}
-                onClick={() => {
-                  if (manual) {
-                    setUserPaused(false);
-                    if (reduced) setUserPlay(true);
-                  } else if (reduced) setUserPlay(false);
-                  else setUserPaused(true);
-                }}
-              >
-                {manual ? <PlayIcon /> : <PauseIcon />}
-              </button>
               <button type="button" className={ctrl} aria-label={labels.prev} onClick={() => api.current?.slidePrev()}>
                 <ChevronLeft size={22} />
               </button>
@@ -283,19 +264,3 @@ export function HeroSwiper({ slides, names, labels }: { slides: ReactNode[]; nam
   );
 }
 
-function PauseIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width={20} height={20} aria-hidden="true" fill="currentColor">
-      <rect x="6" y="5" width="4" height="14" rx="1" />
-      <rect x="14" y="5" width="4" height="14" rx="1" />
-    </svg>
-  );
-}
-
-function PlayIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width={20} height={20} aria-hidden="true" fill="currentColor">
-      <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" />
-    </svg>
-  );
-}

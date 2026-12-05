@@ -4,6 +4,12 @@ import { notFound } from "next/navigation";
 import { ProductView } from "@/components/pdp/ProductView";
 import { getCollection, getProduct, getRelatedProducts, getStaticProductSlugs } from "@/lib/products";
 
+/**
+ * Dev-only check off: this page reads `params` and waits on purpose. No skeleton (K-192: it shifted the layout), slow
+ * navigations show the forest curtain (K-308), and unknown addresses keep a real 404 status.
+ */
+export const instant = false;
+
 /** Prerender all TR products + themed + a sample of "yakında"; other slugs render on first request. */
 export async function generateStaticParams() {
   return (await runWithLocale("tr", () => getStaticProductSlugs())).map((slug) => ({ slug }));

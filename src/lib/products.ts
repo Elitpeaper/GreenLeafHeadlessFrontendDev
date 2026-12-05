@@ -44,6 +44,7 @@ export function toProductSummary(p: ProductDetail): ProductSummary {
     sellable: p.sellable,
     price: p.price,
     memberPrice: p.memberPrice,
+    listPriceHidden: p.listPriceHidden,
     pv: p.pv,
     image: p.image,
     hoverImage: p.hoverImage,
@@ -275,6 +276,7 @@ export async function searchProductsScoped(
     availability: p.availability,
     price: p.price,
     memberPrice: p.memberPrice,
+    listPriceHidden: p.listPriceHidden,
     pv: p.pv,
   }));
   return { hits, total, scope: resolved };
@@ -404,6 +406,7 @@ export async function getCartCatalog(): Promise<CartCatalog> {
       image: p.image,
       price: p.price,
       memberPrice: p.memberPrice,
+      listPriceHidden: p.listPriceHidden,
       pv: p.pv,
     };
   }

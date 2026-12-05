@@ -48,6 +48,22 @@ export function startFx(): FxController {
   const waiting = new Set<HTMLElement>();
   const wired = new WeakSet<Element>();
 
+  // Same rule as runtime.ts: an element is touched only once React owns it, otherwise React reports a hydration mismatch
+  // (a Suspense boundary can hydrate after the runtime has started). Skipped ones are retried; after 10 s all are ready.
+  const t0 = performance.now();
+  let retryTimer = 0;
+  const owned = (el: Element) => {
+    if (performance.now() - t0 > 10000 || Object.keys(el).some((k) => k.startsWith("__reactFiber$"))) return true;
+    if (!retryTimer && !stopped)
+      retryTimer = window.setTimeout(() => {
+        retryTimer = 0;
+        if (stopped) return;
+        markHeadings(doc);
+        if (kit) scanInto(doc);
+      }, 300);
+    return false;
+  };
+
   // ------------------------------------------------------------ 1. headings: pre-mark (sync) so nothing flashes
   const main = () => doc.getElementById("icerik") ?? doc.querySelector("main");
   const markHeadings = (node: ParentNode) => {
@@ -57,6 +73,8 @@ export function startFx(): FxController {
       if (wired.has(h) || !m.contains(h) || !h.textContent?.trim()) return;
       const skip = h.closest(SPLIT_SKIP);
       if (skip && m.contains(skip)) return; // html[data-motion] itself is not a reason to skip
+      if (!kit && performance.now() - t0 > 3500) return; // GSAP is slow or failed: failSafe (4 s) would miss a later mark
+      if (!owned(h)) return;
       if (h.getBoundingClientRect().top < innerHeight) return; // above the fold: never hidden (LCP)
       wired.add(h);
       h.setAttribute("data-split-wait", "");
@@ -102,11 +120,6 @@ export function startFx(): FxController {
   const scrubCtx = new Map<HTMLElement, gsap.Context>();
   let lease: ScrollTriggerLease | null = null;
   let leasing: Promise<ScrollTriggerLease> | null = null;
-  let refreshTimer = 0;
-  const refresh = () => {
-    window.clearTimeout(refreshTimer);
-    refreshTimer = window.setTimeout(() => lease?.ScrollTrigger.refresh(), 120);
-  };
   const getLease = (): Promise<ScrollTriggerLease> =>
     lease
       ? Promise.resolve(lease)
@@ -164,7 +177,6 @@ export function startFx(): FxController {
       scrubCtx.delete(el);
     }
     if (!near.size) {
-      window.clearTimeout(refreshTimer);
       lease?.release(); // last lease: killAll + disable -> no idle rAF
       lease = null;
       return;
@@ -172,13 +184,11 @@ export function startFx(): FxController {
     getLease()
       .then((l) => {
         if (stopped || l !== lease) return;
-        let added = false;
+        // Each new ScrollTrigger measures itself. A global refresh() here re-measured every trigger, the pin included, in
+        // the middle of a scroll: a 100-130 ms freeze at 4x CPU.
         for (const el of near) {
-          if (scrubCtx.has(el)) continue;
-          scrubCtx.set(el, l.gsap.context(() => wireScrub(el, l)));
-          added = true;
+          if (!scrubCtx.has(el)) scrubCtx.set(el, l.gsap.context(() => wireScrub(el, l)));
         }
-        if (added) refresh();
       })
       .catch(() => {}); // chunk failed or nothing left to wire: the scenes simply stay static
   }
@@ -252,12 +262,12 @@ export function startFx(): FxController {
       }
     });
     node.querySelectorAll<HTMLElement>(BANDS).forEach((b) => {
-      if (wired.has(b)) return;
+      if (wired.has(b) || !owned(b)) return;
       wired.add(b);
       observeScrub(b);
     });
     node.querySelectorAll<HTMLElement>("[data-scroll-svg]").forEach((s) => {
-      if (wired.has(s)) return;
+      if (wired.has(s) || !owned(s)) return;
       wired.add(s);
       wireSvg(s);
     });
@@ -422,6 +432,7 @@ export function startFx(): FxController {
     },
     stop() {
       stopped = true;
+      window.clearTimeout(retryTimer);
       window.clearTimeout(failSafe);
       headIo.disconnect();
       viewIo.disconnect();

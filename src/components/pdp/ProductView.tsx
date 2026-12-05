@@ -108,7 +108,7 @@ export function ProductView({ product: p, related, inPremiumCollection }: { prod
                   )}
 
                   <div className="mt-6 border-t border-line pt-6">
-                    <PriceBlock price={p.price} memberPrice={p.memberPrice} pv={p.pv} availability={p.availability} size="lg" />
+                    <PriceBlock price={p.price} memberPrice={p.memberPrice} hideList={p.listPriceHidden} pv={p.pv} availability={p.availability} size="lg" />
                     {!comingSoon && <p className="mt-2 text-sm text-ink-muted">{t("common.currencyNote")}</p>}
                   </div>
 
@@ -333,7 +333,7 @@ export function ProductView({ product: p, related, inPremiumCollection }: { prod
             {comingSoon ? (
               <Badge tone="comingSoon" />
             ) : (
-              <PricePair price={p.price} memberPrice={p.memberPrice} size="mini" />
+              <PricePair price={p.price} memberPrice={p.memberPrice} hideList={p.listPriceHidden} size="mini" />
             )}
           </div>
           {comingSoon ? (

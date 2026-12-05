@@ -274,6 +274,7 @@ function Results({
   const sum = (f: (p: FinderProduct) => number | null) => tr.reduce((a, p) => a + (f(p) ?? 0), 0);
   const total = sum((p) => p.product.price);
   const member = sum((p) => p.product.memberPrice);
+  const listHidden = tr.some((p) => p.product.listPriceHidden); // a hidden list price must not leak through the total
   const pv = Math.round(sum((p) => p.product.pv) * 100) / 100;
 
   const profile = [
@@ -398,12 +399,14 @@ function Results({
                     {added ? t("finder.added") : t("finder.cta.addAll", { count: tr.length })}
                   </button>
                   <dl className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-                    <div className="flex gap-1">
-                      <dt className="text-ink-muted">{t("pv.example.total")}</dt>
-                      <dd className="font-semibold text-ink">
-                        <Money value={total} />
-                      </dd>
-                    </div>
+                    {!listHidden && (
+                      <div className="flex gap-1">
+                        <dt className="text-ink-muted">{t("pv.example.total")}</dt>
+                        <dd className="font-semibold text-ink">
+                          <Money value={total} />
+                        </dd>
+                      </div>
+                    )}
                     <div className="flex gap-1 rounded-sm bg-green-700 px-2 py-0.5 text-white">
                       <dt>{t("pv.example.memberTotal")}</dt>
                       <dd className="font-semibold">
@@ -483,7 +486,7 @@ function RoutineCard({ p, why, compact = false }: { p: FinderProduct; why: strin
         {!compact && <p className="mt-1 text-sm text-ink-muted">{why}</p>}
         <div className="relative mt-2 flex flex-wrap items-center gap-2">
           {s.availability === "yakinda" && <Badge tone="comingSoon" />}
-          <PriceBlock price={s.price} memberPrice={s.memberPrice} pv={s.pv} availability={s.availability} size="line" pvInfo={false} />
+          <PriceBlock price={s.price} memberPrice={s.memberPrice} hideList={s.listPriceHidden} pv={s.pv} availability={s.availability} size="line" pvInfo={false} />
         </div>
       </div>
     </article>

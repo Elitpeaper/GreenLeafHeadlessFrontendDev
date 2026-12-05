@@ -1,3 +1,4 @@
+import { InlineScript } from "@/components/InlineScript";
 import { motionBootScript } from "@/lib/motion/boot";
 import { t } from "@/lib/ui-text";
 import { ForestCurtain } from "./ForestCurtain";
@@ -15,7 +16,7 @@ import { MotionRuntime } from "./MotionRuntime";
 export function MotionRoot() {
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: motionBootScript }} />
+      <InlineScript html={motionBootScript} />
       <MotionRuntime />
       <ForestCurtain />
       <a

@@ -43,7 +43,7 @@ export function Brands({ brands }: { brands: BrandFacet[] }) {
         </div>
       </div>
       <div className="relative mt-10 [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)]">
-        <BrandSlider label={t("home.v2.brands.title")} pauseLabel={t("home.v2.brands.pause")} playLabel={t("home.v2.brands.play")}>
+        <BrandSlider label={t("home.v2.brands.title")}>
           {items.map((b) => {
             const logo = LOGOS[b.slug]!;
             return (

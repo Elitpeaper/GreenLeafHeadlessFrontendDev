@@ -17,6 +17,12 @@ import { getCollection, getCollectionKeys, type Collection } from "@/lib/product
 import { ThemeScope } from "@/lib/theme/ThemeScope";
 import { t } from "@/lib/ui-text";
 
+/**
+ * Dev-only check off: this page reads `params` and waits on purpose. No skeleton (K-192: it shifted the layout), slow
+ * navigations show the forest curtain (K-308), and unknown addresses keep a real 404 status.
+ */
+export const instant = false;
+
 /** Non-empty collections only (empty = 404 + hidden, SAYFA-HARITASI #4). */
 export async function generateStaticParams() {
   return (await runWithLocale("tr", () => getCollectionKeys())).map((key) => ({ key }));

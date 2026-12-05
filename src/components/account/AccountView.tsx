@@ -11,10 +11,9 @@ import Link from "@/lib/i18n/Link";
 import type { ReactNode } from "react";
 import { ComingSoonBadge } from "@/components/coming-soon/ComingSoonBadge";
 import { EmptyCart, EmptyDocument, EmptyFavorites } from "@/components/illustrations/empty-states";
-import { MotionToggle } from "@/components/motion/MotionToggle";
 import { Money } from "@/components/product/Price";
 import { useFavoritesHydration, useFavoritesStore } from "@/components/product/favorites";
-import { ArrowRight, ArrowUpRight, Heart, Leaf, Lock, Package, ShoppingBag, SlidersHorizontal, User, UserPlus } from "@/components/ui/lucide";
+import { ArrowRight, ArrowUpRight, Heart, Leaf, Lock, Package, ShoppingBag, User, UserPlus } from "@/components/ui/lucide";
 import { isPagePassive } from "@/config/page-status";
 import { useCart, useCartActions } from "@/lib/cart";
 import { formatPv } from "@/lib/format";
@@ -33,7 +32,6 @@ const SECTIONS = [
   { id: "sepet", icon: ShoppingBag },
   { id: "favoriler", icon: Heart },
   { id: "uyelik", icon: Leaf },
-  { id: "tercihler", icon: SlidersHorizontal },
 ] as const;
 
 function Panel({ id, title, lead, badge, children }: { id: string; title: string; lead?: string; badge?: boolean; children: ReactNode }) {
@@ -330,14 +328,6 @@ export function AccountView({ copy, memberLoginUrl }: { copy: AccountCopy; membe
           </div>
         </Panel>
 
-        {/* ------------------------------------------------ preferences (live) */}
-        <Panel id="tercihler" title={c("prefs.title")} lead={c("prefs.lead")}>
-          {/* the switch is drawn for dark grounds (footer): same forest plate here */}
-          <div className="flex flex-col gap-1 rounded-xl bg-gradient-forest-deep p-5">
-            <MotionToggle label={c("prefs.motion")} />
-            <p className="text-sm text-cream-100/75">{c("prefs.motionHint")}</p>
-          </div>
-        </Panel>
       </div>
     </div>
   );

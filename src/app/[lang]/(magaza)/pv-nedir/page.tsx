@@ -35,7 +35,7 @@ export default async function PvPage() {
   const trItems = (tr?.products ?? []).filter((p) => !p.regulated && p.pv != null && p.image);
   const example = trItems[0] ?? null;
   const calc: CalcItem[] = trItems.slice(1, 4).flatMap((p) =>
-    p.price != null && p.memberPrice != null && p.pv != null
+    !p.listPriceHidden && p.price != null && p.memberPrice != null && p.pv != null
       ? [{ code: p.code, name: p.name, href: p.href, image: p.image?.src ?? null, price: p.price, memberPrice: p.memberPrice, pv: p.pv }]
       : [],
   );

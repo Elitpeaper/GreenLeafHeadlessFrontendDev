@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { FontSwitcher } from "@/components/dev/FontSwitcher";
+import { InlineScript } from "@/components/InlineScript";
 import { MotionRoot } from "@/components/motion/MotionRoot";
 import { site, siteUrl } from "@/config/site";
 import { LocaleProvider } from "@/lib/i18n/client";
@@ -55,7 +56,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     <html lang={locale} className={`${fontVariables} antialiased`} suppressHydrationWarning>
       <head>
         {/* Applies ?font= before first paint (K-042 preview comparison). */}
-        <script dangerouslySetInnerHTML={{ __html: fontBootScript }} />
+        <InlineScript html={fontBootScript} />
       </head>
       <body className="min-h-dvh bg-surface font-sans text-ink">
         <LocaleProvider locale={locale}>

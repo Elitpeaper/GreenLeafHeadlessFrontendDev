@@ -201,6 +201,7 @@ export function ProductCard({ product: p, priority = false, sizes = CARD_GRID_SI
       <PriceBlock
         price={comingSoon ? null : p.price}
         memberPrice={comingSoon ? null : p.memberPrice}
+        hideList={p.listPriceHidden}
         pv={p.pv}
         availability={comingSoon ? "yakinda" : p.availability}
         size="card"

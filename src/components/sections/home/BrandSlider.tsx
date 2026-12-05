@@ -1,28 +1,44 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import type { Swiper } from "swiper";
 import { motionTier, onMotionTier } from "@/lib/motion/preference";
 
 /**
  * K-307 brand logo slider on Swiper.js (K-256): one continuous, linear row of logo tiles (autoplay delay 0 + long speed),
- * loop, pauses on hover/focus and with the visible pause button (WCAG 2.2.2). Server-rendered slides: before Swiper
+ * loop, pauses on hover/focus (no pause button: user request 2026-12-05). It also stops while off screen (K-158):
+ * its endless transition made every scroll frame of the whole page dearer, not only the part where it is visible. Server-rendered slides: before Swiper
  * arrives (lazy chunk) and in the reduced tier the same markup is a native horizontal scroll strip, never empty.
  * Children must be `.swiper-slide` elements.
  */
-export function BrandSlider({ children, label, pauseLabel, playLabel }: { children: ReactNode; label: string; pauseLabel: string; playLabel: string }) {
+export function BrandSlider({ children, label }: { children: ReactNode; label: string }) {
   const el = useRef<HTMLDivElement>(null);
   const sw = useRef<Swiper | null>(null);
-  const [paused, setPaused] = useState(false);
-  const [ready, setReady] = useState(false);
+  const onScreen = useRef(false);
+
+  /** Runs only while visible. */
+  const sync = () => {
+    const a = sw.current?.autoplay;
+    if (!a) return;
+    const run = onScreen.current;
+    if (run && !a.running) a.start();
+    else if (!run && a.running) a.stop();
+  };
 
   useEffect(() => {
     let live = true;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        onScreen.current = !!e?.isIntersecting;
+        sync();
+      },
+      { rootMargin: "100px 0px" },
+    );
+    if (el.current) io.observe(el.current);
     let off = () => {};
     const build = async (tier: string) => {
       sw.current?.destroy(true, true);
       sw.current = null;
-      setReady(false);
       if (tier !== "on" || !el.current) return;
       const { Swiper, A11y, Autoplay } = await import("@/lib/motion/swiper");
       if (!live || !el.current) return;
@@ -37,25 +53,18 @@ export function BrandSlider({ children, label, pauseLabel, playLabel }: { childr
         autoplay: { delay: 0, disableOnInteraction: false, pauseOnMouseEnter: true },
         a11y: { enabled: true, slideRole: "group" },
       });
-      setReady(true);
+      sync();
     };
     build(motionTier()).catch(() => {}); // chunk failed: the native strip stays usable
     off = onMotionTier((tier) => void build(tier).catch(() => {}));
     return () => {
       live = false;
+      io.disconnect();
       off();
       sw.current?.destroy(true, true);
       sw.current = null;
     };
   }, []);
-
-  const toggle = () => {
-    const s = sw.current;
-    if (!s) return;
-    if (paused) s.autoplay.start();
-    else s.autoplay.stop();
-    setPaused(!paused);
-  };
 
   return (
     <div className="relative">
@@ -65,33 +74,11 @@ export function BrandSlider({ children, label, pauseLabel, playLabel }: { childr
         role="region"
         aria-label={label}
         onFocus={() => sw.current?.autoplay.pause()}
-        onBlur={() => !paused && sw.current?.autoplay.resume()}
+        onBlur={() => sw.current?.autoplay.resume()}
         className="swiper !overflow-visible"
       >
         <div className="swiper-wrapper">{children}</div>
       </div>
-      {ready && (
-        <button
-          type="button"
-          onClick={toggle}
-          aria-pressed={paused}
-          className="mx-auto mt-8 flex min-h-tap-min items-center gap-2 rounded-pill px-4 text-sm font-medium text-ink-muted ring-1 ring-line-strong hover:bg-surface hover:text-ink"
-        >
-          <span aria-hidden="true" className="inline-flex gap-[3px]">
-            {paused ? (
-              <svg viewBox="0 0 12 12" className="size-3" fill="currentColor">
-                <path d="M3 1.5v9l7.5-4.5z" />
-              </svg>
-            ) : (
-              <>
-                <span className="h-3 w-[3px] rounded-sm bg-current" />
-                <span className="h-3 w-[3px] rounded-sm bg-current" />
-              </>
-            )}
-          </span>
-          {paused ? playLabel : pauseLabel}
-        </button>
-      )}
     </div>
   );
 }

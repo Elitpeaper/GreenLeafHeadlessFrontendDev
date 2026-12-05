@@ -25,6 +25,7 @@ import { useT } from "@/lib/ui-text/client";
 export default function CartDrawerPanel() {
   const { t, tc } = useT();
   const cart = useCart();
+  const listHidden = cart.lines.some((l) => l.product.listPriceHidden); // a hidden list price must not leak through "Toplam"
   const { close, setQty, remove, add, dismissDropped } = useCartActions();
   const checkout = useCheckout();
   const ref = useRef<HTMLDialogElement>(null);
@@ -135,7 +136,7 @@ export default function CartDrawerPanel() {
                         {p.name}
                       </Link>
                       <div className="mt-1.5 flex flex-wrap items-center gap-2">
-                        <PricePair price={p.price} memberPrice={p.memberPrice} size="line" />
+                        <PricePair price={p.price} memberPrice={p.memberPrice} hideList={p.listPriceHidden} size="line" />
                         <PvChip value={p.pv} info={false} size="sm" />
                       </div>
                       <div className="mt-2 flex items-center justify-between gap-3">
@@ -172,7 +173,7 @@ export default function CartDrawerPanel() {
                         </div>
                         <p className="text-right">
                           <span className="sr-only">{t("cart.line.lineTotal")}: </span>
-                          <Money value={l.lineTotal} className="text-lg font-semibold" />
+                          <Money value={p.listPriceHidden ? l.lineMemberTotal : l.lineTotal} className="text-lg font-semibold" />
                         </p>
                       </div>
                     </div>
@@ -199,15 +200,17 @@ export default function CartDrawerPanel() {
             {/* Sticky summary */}
             <div className="shrink-0 border-t border-line bg-surface px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_30px_-18px_rgb(28_36_29/0.25)]" data-motion="cart-totals">
               <p className="sr-only" aria-live="polite">
-                {t("cart.live.totals", { total: formatPrice(cart.total), memberTotal: formatPrice(cart.memberTotal) })}
+                {listHidden ? `${t("cart.totals.memberTotal")}: ${formatPrice(cart.memberTotal)}` : t("cart.live.totals", { total: formatPrice(cart.total), memberTotal: formatPrice(cart.memberTotal) })}
               </p>
               <dl className="space-y-1.5 sm:space-y-2">
-                <div className="flex items-baseline justify-between gap-3">
-                  <dt className="text-base">{t("cart.totals.total")}</dt>
-                  <dd>
-                    <Money value={cart.total} className="text-xl font-semibold" />
-                  </dd>
-                </div>
+                {!listHidden && (
+                  <div className="flex items-baseline justify-between gap-3">
+                    <dt className="text-base">{t("cart.totals.total")}</dt>
+                    <dd>
+                      <Money value={cart.total} className="text-xl font-semibold" />
+                    </dd>
+                  </div>
+                )}
                 <div className="flex items-center justify-between gap-3">
                   <dt className="text-base">{t("cart.totals.memberTotal")}</dt>
                   <dd className="rounded-md bg-green-700 px-3 py-1 text-white">

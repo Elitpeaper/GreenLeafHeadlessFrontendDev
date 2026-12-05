@@ -19,8 +19,8 @@ export async function GET(request: NextRequest) {
   for (const slug of slugs) {
     const p = await runWithLocale(locale, () => getProduct(slug));
     if (!p) continue;
-    const { id, href, code, name, nameIsFallback, brand, category, availability, sellable, price, memberPrice, pv, image, volume, isSet, theme, accent, regulated, shortDescription } = p;
-    out.push({ id, slug, href, code, name, nameIsFallback, brand, category, availability, sellable, price, memberPrice, pv, image, volume, isSet, theme, accent, regulated, shortDescription });
+    const { id, href, code, name, nameIsFallback, brand, category, availability, sellable, price, memberPrice, listPriceHidden, pv, image, volume, isSet, theme, accent, regulated, shortDescription } = p;
+    out.push({ id, slug, href, code, name, nameIsFallback, brand, category, availability, sellable, price, memberPrice, listPriceHidden, pv, image, volume, isSet, theme, accent, regulated, shortDescription });
   }
   return Response.json(out, { headers: { "Cache-Control": "public, max-age=60, s-maxage=600" } });
 }

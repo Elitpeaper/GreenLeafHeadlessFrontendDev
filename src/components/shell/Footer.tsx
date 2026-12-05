@@ -11,10 +11,9 @@ import { LeafCluster } from "@/components/brand/LeafCluster";
 import { TextureGrain } from "@/components/illustrations/textures";
 import { ComingSoonBadge, ComingSoonLink, siteReady } from "@/components/coming-soon";
 import { Logo } from "@/components/brand/Logo";
-import { MotionToggle } from "@/components/motion/MotionToggle";
 import { LanguageLinks } from "./LanguageSwitcher";
 import { HideOnHome } from "./HideOnHome";
-import { ArrowRight, Mail, Phone, Sprout } from "@/components/ui/lucide";
+import { ArrowRight, Instagram, Mail, Phone, Sprout } from "@/components/ui/lucide";
 import { isPagePassive } from "@/config/page-status";
 import { site } from "@/config/site";
 import { t } from "@/lib/ui-text";
@@ -28,9 +27,10 @@ export function Footer({ roots, siteNav }: { roots: MenuRootNav[]; siteNav: Site
   // K-266: every link column except the shop roots comes from the single siteNav source (same as Keşfet panel + drawer).
   const toLinks = (g: SiteNavGroup | undefined): FLink[] =>
     (g?.items ?? []).map((i) => ({ href: i.href, label: i.label, soon: i.soon, external: i.external }));
-  const columns: { title: string; links: FLink[] }[] = [
-    { title: t("footer.col.shop"), links: roots.map((r) => ({ href: r.href, label: r.title })) },
-    ...siteNav.filter((g) => g.key !== "yardim").map((g) => ({ title: g.label, links: toLinks(g) })),
+  // `key` is a fixed id: titles are translated text and two columns may share one ("Alışveriş").
+  const columns: { key: string; title: string; links: FLink[] }[] = [
+    { key: "shop", title: t("footer.col.shop"), links: roots.map((r) => ({ href: r.href, label: r.title })) },
+    ...siteNav.filter((g) => g.key !== "yardim").map((g) => ({ key: g.key, title: g.label, links: toLinks(g) })),
   ];
   const legalGroup = siteNav.find((g) => g.key === "yardim");
   const legal: FLink[] = toLinks(legalGroup);
@@ -105,7 +105,7 @@ export function Footer({ roots, siteNav }: { roots: MenuRootNav[]; siteNav: Site
 
           {/* Desktop columns */}
           {columns.map((c, i) => (
-            <div key={c.title} className="hidden lg:block">
+            <div key={c.key} className="hidden lg:block">
               <h2 className="font-sans text-sm font-semibold tracking-normal text-cream-200">{c.title}</h2>
               <ul className={`mt-3 ${i === 0 ? "grid grid-cols-2 gap-x-4" : ""}`}>
                 {c.links.map((l) => (
@@ -130,7 +130,7 @@ export function Footer({ roots, siteNav }: { roots: MenuRootNav[]; siteNav: Site
           {/* Mobile accordions */}
           <div className="divide-y divide-cream-100/20 border-y border-cream-100/20 lg:hidden">
             {columns.map((c) => (
-              <details key={c.title} className="group/acc">
+              <details key={c.key} className="group/acc">
                 <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between text-base font-semibold [&::-webkit-details-marker]:hidden">
                   <h2 className="font-sans text-base font-semibold tracking-normal text-cream-200">{c.title}</h2>
                   <span aria-hidden="true" className="mr-1 size-2.5 -translate-y-0.5 rotate-45 border-b-2 border-r-2 border-cream-100 transition-transform duration-250 group-open/acc:-rotate-[135deg] group-open/acc:translate-y-0.5" />
@@ -172,9 +172,17 @@ export function Footer({ roots, siteNav }: { roots: MenuRootNav[]; siteNav: Site
               {site.phone.display}
             </ComingSoonLink>
           </span>
-          {/* K-264: visible "Hareketi azalt" switch (site opens with full motion whatever the OS setting) */}
+          <a
+            href={site.instagram.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-tap-min items-center gap-2 transition-colors duration-250 hover:text-white"
+          >
+            <Instagram size={18} />
+            {site.instagram.handle}
+            <span className="sr-only"> ({t("common.opensNewTab")})</span>
+          </a>
           <LanguageLinks tone="onDark" className="md:ml-auto" />
-          <MotionToggle label={t("motion.toggle.label")} hint={t("motion.toggle.hint")} />
           <p className="md:basis-full">{t("footer.copyright", { year: site.copyrightYear, seller })}</p>
         </div>
       </div>

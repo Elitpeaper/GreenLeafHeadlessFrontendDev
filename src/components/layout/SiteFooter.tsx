@@ -4,6 +4,7 @@ import { Logo } from "@/components/brand/Logo";
 import { Mail, Phone } from "@/components/ui/icons";
 import { ComingSoonLink, siteReady } from "@/components/coming-soon";
 import { site } from "@/config/site";
+import { Instagram } from "@/components/ui/lucide";
 import { t } from "@/lib/ui-text";
 
 const linkCls = "rounded-sm text-ink-muted transition-colors hover:text-green-700";
@@ -36,6 +37,13 @@ export function SiteFooter() {
                 <Phone className="size-4 shrink-0" />
                 {siteReady.phone ? site.phone.display : t("about.contact.phone")}
               </ComingSoonLink>
+            </p>
+            <p>
+              <a href={site.instagram.url} target="_blank" rel="noopener noreferrer" className={`${linkCls} inline-flex items-center gap-2`}>
+                <Instagram className="size-4 shrink-0" />
+                {site.instagram.handle}
+                <span className="sr-only"> ({t("common.opensNewTab")})</span>
+              </a>
             </p>
           </address>
         </div>

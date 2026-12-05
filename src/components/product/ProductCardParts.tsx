@@ -63,6 +63,7 @@ export interface MiniProduct {
   availability: Availability;
   price: number | null;
   memberPrice: number | null;
+  listPriceHidden?: boolean;
   pv: number | null;
   accent?: ProductSummary["accent"];
 }
@@ -78,6 +79,7 @@ export function toMiniProduct(p: ProductSummary): MiniProduct {
     availability: p.availability === "tr" && !p.sellable ? "yakinda" : p.availability,
     price: p.sellable ? p.price : null,
     memberPrice: p.sellable ? p.memberPrice : null,
+    listPriceHidden: p.listPriceHidden,
     pv: p.pv,
     accent: p.accent,
   };
@@ -121,7 +123,7 @@ export function ProductCardMini({
         <span className="line-clamp-2 text-sm font-medium leading-snug text-ink transition-colors duration-250 group-hover/mini:text-green-800">{p.name}</span>
         {p.availability === "yakinda" && <Badge tone="comingSoon" className="mt-1 self-start" />}
         {showPrice && (
-          <PriceBlock price={p.price} memberPrice={p.memberPrice} pv={p.pv} availability="tr" size="mini" pvInfo={false} className="mt-1" />
+          <PriceBlock price={p.price} memberPrice={p.memberPrice} hideList={p.listPriceHidden} pv={p.pv} availability="tr" size="mini" pvInfo={false} className="mt-1" />
         )}
       </span>
     </Link>

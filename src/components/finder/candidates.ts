@@ -36,6 +36,7 @@ export async function getFinderCandidates(): Promise<FinderProduct[]> {
       sellable: d.sellable,
       price: d.price,
       memberPrice: d.memberPrice,
+      listPriceHidden: d.listPriceHidden,
       pv: d.pv,
       image: d.image,
       volume: d.volume,

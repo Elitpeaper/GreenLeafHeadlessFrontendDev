@@ -12,7 +12,6 @@
  *
  * Sources, strongest first (single source for every gate, see preference.ts):
  *   1. ?motion=off|reduced|on|full preview switch (sessionStorage gl-motion-preview; ?motion=auto clears it)
- *   2. the visitor's footer choice (localStorage gl-motion = "reduced" | "on")
- *   3. default "on"
+ *   2. default "on" (K-332: the visible "Hareketi azalt" switch was removed; an old stored gl-motion choice is cleared)
  */
-export const motionBootScript = `(function(){try{var d=document.documentElement,q=new URLSearchParams(location.search),s=window.sessionStorage,l=window.localStorage;d.setAttribute('data-intro','');var p=q.get('motion');if(p!==null){if(p==='auto')s.removeItem('gl-motion-preview');else s.setItem('gl-motion-preview',p)}var m=s.getItem('gl-motion-preview')||l.getItem('gl-motion')||'on';if(m==='off')return;d.setAttribute('data-motion',m==='reduced'?'reduced':'on');if(!s.getItem('gl-motion-seen')){d.setAttribute('data-motion-first','');d.setAttribute('data-splash','');s.setItem('gl-motion-seen','1')}}catch(e){document.documentElement.setAttribute('data-motion','on')}})();`;
+export const motionBootScript = `(function(){try{var d=document.documentElement,q=new URLSearchParams(location.search),s=window.sessionStorage,l=window.localStorage;d.setAttribute('data-intro','');var p=q.get('motion');if(p!==null){if(p==='auto')s.removeItem('gl-motion-preview');else s.setItem('gl-motion-preview',p)}var m=s.getItem('gl-motion-preview')||'on';l.removeItem('gl-motion');if(m==='off')return;d.setAttribute('data-motion',m==='reduced'?'reduced':'on');if(!s.getItem('gl-motion-seen')){d.setAttribute('data-motion-first','');d.setAttribute('data-splash','');s.setItem('gl-motion-seen','1')}}catch(e){document.documentElement.setAttribute('data-motion','on')}})();`;

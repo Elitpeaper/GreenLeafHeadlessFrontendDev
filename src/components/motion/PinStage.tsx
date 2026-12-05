@@ -58,7 +58,7 @@ export function PinStage({ children, ...rest }: HTMLAttributes<HTMLDivElement> &
           loading = false;
           if (mm || !wanted()) return kit.release();
           lease = kit;
-          const { gsap, ScrollTrigger } = kit;
+          const { gsap } = kit;
           const q = <T extends Element>(s: string) => Array.from(stage.querySelectorAll<T>(s));
           const images = q<HTMLElement>("[data-stage-image]");
           const texts = q<HTMLElement>("[data-stage-text]");
@@ -162,7 +162,7 @@ export function PinStage({ children, ...rest }: HTMLAttributes<HTMLDivElement> &
               points.forEach((p) => p.removeAttribute("data-active"));
             };
           });
-          ScrollTrigger.refresh();
+          // No refresh() here: GSAP queues a full one for every new pin, a second one only doubled the setup freeze.
         })
         .catch(() => (loading = false)); // chunk failed: the list (Swiper strip) stays the content; the next sync() retries
     };

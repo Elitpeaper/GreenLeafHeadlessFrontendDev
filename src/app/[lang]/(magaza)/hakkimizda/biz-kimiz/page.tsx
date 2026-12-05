@@ -29,8 +29,11 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * K-315 "Biz Kimiz": the Greenleaf franchise business behind this site. A template — everything personal comes from
  * data/content/biz-kimiz.tr.json (lorem ipsum until the real texts arrive, K-320; noindex meanwhile) and src/config/site.ts.
- * Order: hero → switch → owner → three facts → story (+ milestones) → team → gallery → contact.
+ * Order: hero → switch → owner → three facts → story (+ milestones) → team (off: SHOW_TEAM) → gallery → contact.
  */
+/** Team section switched off for now (user request 2026-12-05, K-331). Data stays in biz-kimiz.tr.json; set true to show. */
+const SHOW_TEAM = false;
+
 export default async function AboutUsPage() {
   await initLocale();
   const { owner, story, milestones, team, gallery } = getBizKimiz();
@@ -131,7 +134,7 @@ export default async function AboutUsPage() {
         </div>
       </section>
 
-      {team.length > 0 && (
+      {SHOW_TEAM && team.length > 0 && (
         <section aria-labelledby="team-title" className="mx-auto max-w-page px-gutter pt-section">
           <h2 id="team-title" className="text-3xl text-ink">
             {t("about.us.team.title")}

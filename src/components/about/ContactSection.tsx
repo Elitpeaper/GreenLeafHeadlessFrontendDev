@@ -3,7 +3,7 @@ import { ComingSoonBadge } from "@/components/coming-soon/ComingSoonBadge";
 import { siteReady } from "@/components/coming-soon/placeholders";
 import { t } from "@/components/sections/copy";
 import { creamCta, creamLink } from "@/components/sections/PageHero";
-import { Leaf, Mail, Phone } from "@/components/ui/lucide";
+import { Instagram, Leaf, Mail, Phone } from "@/components/ui/lucide";
 import { isPagePassive } from "@/config/page-status";
 import { site } from "@/config/site";
 
@@ -15,6 +15,7 @@ export function ContactSection() {
   const contact = [
     { key: "email", icon: Mail, label: site.email, href: `mailto:${site.email}`, ready: siteReady.email, name: t("about.contact.email") },
     { key: "phone", icon: Phone, label: site.phone.display, href: `tel:${site.phone.e164}`, ready: siteReady.phone, name: t("about.contact.phone") },
+    { key: "instagram", icon: Instagram, label: site.instagram.handle, href: site.instagram.url, ready: true, name: t("about.contact.instagram"), external: true },
   ];
   return (
     <section id="iletisim" aria-labelledby="contact-title" className="mx-auto max-w-page scroll-mt-32 px-gutter py-section">
@@ -24,12 +25,13 @@ export function ContactSection() {
             {t("about.contact.title")}
           </h2>
           <p className="mt-3 max-w-prose text-lg text-ink-muted">{t("about.contact.lead")}</p>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-            {contact.map(({ key, icon: Icon, label, href, ready, name }) => (
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {contact.map(({ key, icon: Icon, label, href, ready, name, external }) => (
               <li key={key}>
                 {ready ? (
                   <a
                     href={href}
+                    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     className="group flex h-full flex-col gap-4 rounded-tile bg-surface p-6 shadow-xs ring-1 ring-line transition-[box-shadow,translate] duration-250 hover:shadow-tile motion-safe:hover:-translate-y-0.5"
                   >
                     <span className="grid size-12 place-items-center rounded-full bg-green-50 ring-1 ring-green-100">
@@ -38,6 +40,7 @@ export function ContactSection() {
                     <span>
                       <span className="block text-sm text-ink-muted">{name}</span>
                       <span className="mt-1 block break-all text-lg font-medium text-ink group-hover:text-green-800">{label}</span>
+                      {external && <span className="sr-only"> ({t("common.opensNewTab")})</span>}
                     </span>
                   </a>
                 ) : (

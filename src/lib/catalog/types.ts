@@ -52,6 +52,8 @@ export interface ProductSummary {
   price: number | null;
   /** "Üye fiyatı" (TRY). null whenever `price` is null. */
   memberPrice: number | null;
+  /** true = display only the member price, never `price` (HIDE_LIST_PRICE_FOR_SETS). */
+  listPriceHidden: boolean;
   /** null -> do not render the PV element (K-098). */
   pv: number | null;
   image: CatalogImage | null;
@@ -173,6 +175,8 @@ export interface CartProduct {
   image: CatalogImage | null;
   price: number;
   memberPrice: number;
+  /** Display only the member price for this line (HIDE_LIST_PRICE_FOR_SETS). */
+  listPriceHidden?: boolean;
   pv: number | null;
 }
 
@@ -190,5 +194,6 @@ export interface SearchHit {
   availability: Availability;
   price: number | null;
   memberPrice: number | null;
+  listPriceHidden?: boolean;
   pv: number | null;
 }
