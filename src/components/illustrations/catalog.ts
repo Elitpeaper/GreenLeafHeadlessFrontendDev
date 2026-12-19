@@ -120,7 +120,7 @@ export const ILLUSTRATION_GROUPS: IllustrationGroup[] = [
   },
   {
     key: "referans",
-    title: "Referans dili: kâğıt kesimi yapraklar, doku, rozetler",
+    title: "Kâğıt kesimi yapraklar, doku, rozetler",
     note: "v1.2 · orman zemini üzerinde · K-186…K-188",
     items: [
       { name: "SceneHeroLeaves", label: "Katmanlı hero yaprakları", Component: SceneHeroLeaves, interact: "parallax", use: "Hero slaytı sağ yarısı (metin solda), sayfa hero'ları" },

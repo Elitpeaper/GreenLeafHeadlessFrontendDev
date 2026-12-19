@@ -1880,7 +1880,7 @@ html.lenis body {
 /* ######################################################################## v5 (K-264, K-265, K-271, K-272) ######## */
 /* K-264: html[data-motion="on"] is now the DEFAULT tier (OS setting ignored); "reduced" = visitor's footer choice.
    GSAP scenes live in lib/motion/fx.ts (SplitText, ring, band parallax, scroll SVG, magnets); card tilt = vanilla-tilt (card-tilt.ts, K-298)
-   and components/motion/PinStage.tsx (Ravena scene). Hover base timing follows Penta: .3s ease. */
+   and components/motion/PinStage.tsx (pin scene). Hover base timing: .3s ease. */
 
 /* K-297: the GSAP card tilt + glare + sweep are removed (tilt is vanilla-tilt now, K-298); the quick-add pill stays (K-296). */
 
@@ -1968,7 +1968,7 @@ html[data-motion="on"] [data-qa] > button > svg {
     rotate: -360deg;
   }
 }
-/* ---------------------------------------------------------------- K-272 links, tiles, menus, footer (.3s ease, Penta) */
+/* ---------------------------------------------------------------- K-272 links, tiles, menus, footer (.3s ease) */
 [data-link-draw] {
   position: relative;
 }
@@ -2100,7 +2100,7 @@ html[data-motion="on"] [data-split-wait] {
   }
 }
 
-/* ---------------------------------------------------------------- K-265 Ravena pin stage (<PinStage>) */
+/* ---------------------------------------------------------------- K-265 pin stage (<PinStage>) */
 /* The stage exists only once the pin is live ([data-stage-ready]: full tier, > 900 px, fine pointer); otherwise the
    Swiper strip [data-stage-list] is the content. */
 [data-pin-stage] {

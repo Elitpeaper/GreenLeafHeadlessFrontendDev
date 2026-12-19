@@ -12,7 +12,7 @@ type Reason = {
   tint: string;
 };
 
-// Copy: no medical/therapeutic claims, no income promises (CLAUDE.md §5–6).
+// Copy: no medical/therapeutic claims, no income promises.
 export const REASONS: Reason[] = [
   {
     icon: Leaf,

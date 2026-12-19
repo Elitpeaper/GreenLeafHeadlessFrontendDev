@@ -151,3 +151,19 @@ Eksik kalan brandbook motifi: "kalp biçimli yaprak tacı" ve "çimen üstünde 
 Kaynak: resmî Greenleaf sitesi greenleaf-global.com ana sayfasındaki marka şeridi (orijinal boyut dosyaları, `-brands` küçük önizleme eki olmadan). Kullanım: K-102 (1) resmî Greenleaf görselleri. Logolar değiştirilmez; yalnız beyaz kenar boşluğu kırpılır, webp'ye çevrilir, yükseklik ≤ 160 px.
 - Üretim: `node scripts/brands/build-logos.mjs` (girdi `.cache/brands/big/`, çıktı `public/images/brands/*.webp` + `data/content/brand-logos.json`, her kayıtta kaynak URL)
 - 14 marka: Greenleaf, Carich, Sealuxe, iLiFE, Kardli, Nilrich, Marvisia, Yibeile, Maiweis, Pink Point, Blue Point, Yue Zhonggui, Jing Hu Xi, Miao Rou
+
+## Videolar (K-348, K-357; G-031b, 2026-12-18)
+Lisans: Pexels License (ticari kullanım serbest, atıf zorunlu değil). Yüz, yazı, logo, başka marka yok; sessiz kullanılır (ses izi çalınmaz). Manifest: `data/content/stock-videos.json`.
+| Slot | Dosya | Kaynak | Lisans | İndirme | Not |
+|---|---|---|---|---|---|
+| `home.loop` (masaüstü) | `public/videos/home/loop-desktop.mp4` (960×540, 25 fps, 15 sn, 3,16 MB) | https://www.pexels.com/video/856969/ (`856969-sd_960_540_25fps.mp4`) | Pexels License | 2026-12-18 | Güneşli çimende papatyalar. Bütçe ≤ 4 MB sağlandı; brief'teki 1920×1080 + WebM yeniden kodlama gerektirir (ffmpeg yok), yapılmadı |
+| `home.loop` (mobil) | `public/videos/home/loop-mobile.mp4` (640×360, 25 fps, 15 sn, 1,12 MB) | aynı (`856969-sd_640_360_25fps.mp4`) | Pexels License | 2026-12-18 | Bütçe ≤ 1,5 MB sağlandı; dikey 720×1280 kırpım yapılmadı (`object-cover` ile ortadan kırpılır) |
+| `home.loop` poster | `public/videos/home/loop-poster.webp` (960×540, 43 KB) | Pexels video önizleme karesi (`images.pexels.com/videos/856969/free-video-856969.jpg`) | Pexels License | 2026-12-18 | ≤ 120 KB sağlandı; webp'ye sharp ile çevrildi |
+Açık iş (ui-tasarimci): 1920×1080 WebM/AV1 sürümü ve ters ışıklı yaprak/gökyüzü alternatifleri için ffmpeg'li bir makinede yeniden kodlama.
+
+## v4 eki — açılış fragmanı (2026-12-19)
+Açılış fragmanı S3'te "TÜRKİYE'YE" harf maskesinin içi (K-377). Lisans fotoğraf sayfasında 2026-12-19'da "Free to use under the Unsplash License" olarak doğrulandı (Unsplash+ değil). Tanınabilir yüz yok; sol altta küçük bir dükkân tabelası var, harf maskesinde görünmez. 1600 px genişlik, webp q72, 32 px bulanık yer tutucu. Slot gelince fragman `texture.water-blue` yedeğini bırakır.
+
+| Dosya | Slot | Kaynak (fotoğraf sayfası) | Fotoğrafçı | Lisans | Yayın | Boyut | Alt metin |
+|---|---|---|---|---|---|---|---|
+| `opening-istanbul-ortakoy.webp` | `opening.istanbul` | https://unsplash.com/photos/O1n-f15L668 | Spenser Sembrat (@spensersembrat) | [Unsplash License](https://unsplash.com/license) | 2025-11-24 | 1600×1200 · 173 KB | Gün batımında Boğaz Köprüsü ve Ortaköy Camii |

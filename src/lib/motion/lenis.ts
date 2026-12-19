@@ -23,7 +23,13 @@ const NATIVE = "[data-scroll-native],dialog,[role='dialog'],[role='listbox'],sel
 const NATIVE_ROUTES = /^\/(urunler|urun|kategori|koleksiyon|arama|favoriler)(\/|$)/;
 export const nativeScrollRoute = () => NATIVE_ROUTES.test(stripLocale(location.pathname));
 
-/** Seconds per wheel glide (K-265: Nakkaş 1.7; 1.5 keeps the weight but answers a little faster). */
+/**
+ * K-335: Lenis is switched off site-wide (native scrolling everywhere) while the JS is audited for performance.
+ * Set to true to bring the glide back; nothing else changes (the lenis chunk is never imported while false).
+ */
+export const SMOOTH_SCROLL_ENABLED = false;
+
+/** Seconds per wheel glide (K-281). */
 export const LENIS_DURATION = 1.5;
 
 let lenis: Lenis | null = null;
@@ -54,6 +60,7 @@ function locked(): boolean {
 }
 
 export function startSmoothScroll(): () => void {
+  if (!SMOOTH_SCROLL_ENABLED) return () => {};
   const root = document.documentElement;
   const fine = matchMedia("(hover: hover) and (pointer: fine)");
   let alive = true;
@@ -100,7 +107,7 @@ export function startSmoothScroll(): () => void {
     }
     const [{ default: LenisCtor }, { gsap }] = mods;
     if (!alive || lenis || !wanted()) return;
-    // Penta / Nakkaş feel (K-265): duration-based glide (Nakkaş uses duration 1.7) with Lenis' default expo-out easing.
+    // Duration-based glide (K-281) with Lenis' default expo-out easing.
     const l = new LenisCtor({
       duration: LENIS_DURATION,
       allowNestedScroll: true,

@@ -8,7 +8,7 @@
  * (`_rafBugFix`) plus a 250 ms sync interval: 13–27 % main-thread at 4x CPU with the mouse standing still. So it is
  * loaded only by a scene that really scrubs or pins, when that scene comes near the viewport, and the last release
  * kills every trigger and DISABLES the plugin (killAll alone keeps the rAF loop alive). The next acquire enables it.
- * Plugins are registered exactly once here. SplitText and DrawSVG ship free in gsap >= 3.13 (K-265 Penta stack).
+ * Plugins are registered exactly once here. SplitText and DrawSVG ship free in gsap >= 3.13 (K-265).
  */
 import type { gsap as GsapCore } from "gsap";
 import type { ScrollTrigger as ScrollTriggerType } from "gsap/ScrollTrigger";

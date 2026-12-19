@@ -15,7 +15,7 @@ const tr: Dict = { ...json<Dict>("src/lib/ui-text/pending.tr.json"), ...json<Dic
 
 /** Key families built at run time (t(`finder.level.${x}`)). */
 const DYNAMIC = [
-  "about.switch.", "about.us.facts.", "account.", "certificates.badge.", "certificates.desc.", "certificates.full.", "collection.",
+  "about.switch.", "about.us.facts.", "account.", "auth.", "forum.", "member.", "certificates.badge.", "certificates.desc.", "certificates.full.", "collection.",
   "finder.concern.", "finder.level.", "finder.routineStep.", "finder.skinType.", "finder.typePage.", "legal.title.",
   "siteNav.", "why.",
 ];

@@ -7,7 +7,7 @@ import { ArrowRight } from "@/components/ui/lucide";
 import { getStockImage } from "@/lib/images";
 
 /**
- * /blog and /haberler short forest hero (TASARIM-INCELEME-1 C-3, K-186 vitrin surface, REFERANS-CIKARIM §7.7).
+ * /blog and /haberler short forest hero (TASARIM-INCELEME-1 C-3, K-186 vitrin surface).
  * `gradient.forest-hero` + grain, H1 cream-200, lead cream-100, right: SceneBlog (cream line work) + paper leaf + badge.
  * Mobile: illustration on top, text below. The only signature stripe on the page is the eyebrow's inline stripe.
  */

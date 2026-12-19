@@ -2,7 +2,7 @@
 kimden: proje-yoneticisi
 kime: ui-tasarimci
 tarih: 2026-11-16
-durum: AÇIK
+durum: KAPANDI   # 2026-12-16 ui-tasarimci: eskidi, K-072…K-084 ve sonraki tasarım sürümlerinde karşılandı
 ilgili: K-062…K-071, K-085 (ONAYLI); K-086…K-099 (ÖNERİ); docs/plan/wireframe/{ana-sayfa,mega-menu,pv,premium-tema,sepet-drawer,cilt-tipine-gore,kategori,urun-detay}.md; docs/tasarim/bilesenler/*
 ---
 

@@ -1,0 +1,734 @@
+/* =====================================================================================================================
+   Opening trailer (K-377, docs/tasarim/briefler/acilis-fragmani.md; hareket.md §30).
+   Base rules = STATIC layout (reduced tier, ?motion=off, no JS, GSAP chunk failure): S2, S5, S6, S7 as plain blocks.
+   FILM layout = html[data-motion="on"] and not [data-op-static]: one stage, scenes stacked, GSAP timeline (timeline.ts).
+   Only transform / opacity / clip-path ever animate. The official logo artwork is never touched (wrapper moves only).
+   ===================================================================================================================== */
+
+[data-opening] {
+  --op-bar: max(4vh, 44px);
+  --op-d: 0ms;
+  position: relative;
+  isolation: isolate;
+  color: var(--color-cream-100);
+  background: var(--color-forest-950);
+}
+@media (min-width: 768px) {
+  [data-opening] {
+    --op-bar: max(6vh, 48px);
+  }
+}
+[data-opening][data-mode="pin"] {
+  --op-top: 69px; /* sticky header: 4 px stripe + 64 px row + 1 px border; JS measures the real value */
+}
+@media (min-width: 1024px) {
+  [data-opening][data-mode="pin"] {
+    --op-top: 81px;
+  }
+}
+html[data-splash] [data-opening] {
+  --op-d: 1300ms; /* K-308: the entrance waits for the forest curtain */
+}
+
+/* ------------------------------------------------------------------------------------------------ shared pieces */
+[data-op-stage] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+[data-op-ground] {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 42%, var(--color-forest-800), var(--color-forest-950) 72%);
+}
+[data-opening] .op-fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+[data-op="shade"] {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(closest-side at 50% 50%, transparent 55%, rgb(5 20 9 / 0.6) 100%),
+    rgb(5 20 9 / 0.38);
+}
+[data-op-scene] {
+  position: relative;
+  z-index: 4;
+}
+.op-eyebrow {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-cream-200);
+}
+[data-op="logo"] {
+  display: block;
+  width: clamp(88px, 12vmin, 148px);
+}
+[data-op-logo-roll] {
+  display: inline-block;
+  width: 100%;
+  border-radius: 9999px;
+  box-shadow: 0 18px 50px -12px rgb(0 0 0 / 0.55);
+}
+[data-op-logo-roll] img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.op-brand {
+  margin: 0;
+  font-family: var(--font-role-display);
+  font-size: min(var(--text-ultra), 15vw);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--color-cream-100);
+}
+[data-op-char] {
+  display: inline-block;
+}
+[data-op="line"] {
+  display: block;
+  width: min(28rem, 70%);
+  height: 2px;
+  background: var(--color-lime-200);
+  transform-origin: 50% 50%;
+}
+.op-tagline {
+  margin: 0;
+  max-width: 34ch;
+  font-size: clamp(1.0625rem, 0.95rem + 0.6vw, 1.375rem);
+  color: var(--color-cream-100);
+}
+.op-journey-text {
+  font-family: var(--font-role-display);
+  font-size: 190px;
+  font-weight: 800;
+}
+[data-op-num] {
+  display: inline-block;
+  font-family: var(--font-role-display);
+  font-size: var(--text-colossal);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-cream-100);
+}
+.op-stat-label {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: clamp(1rem, 0.8rem + 1vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: var(--color-lime-200);
+}
+[data-op="frame"] {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: 46% 10% 46% 10% / 34% 8% 34% 8%; /* leaf cut */
+  background: var(--color-forest-800);
+  box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.7);
+}
+[data-op="portrait"] {
+  position: absolute;
+  inset: 0;
+}
+[data-opening] .op-photo {
+  object-fit: cover;
+}
+.op-monogram {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-role-display);
+  font-size: clamp(5rem, 9rem + 4vw, 13.75rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--color-cream-100);
+  background: radial-gradient(80% 70% at 50% 40%, var(--color-forest-700), var(--color-forest-900));
+}
+.op-owner-name {
+  margin: 0;
+  font-family: var(--font-role-display);
+  font-size: min(var(--text-mega), 14vw);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--color-cream-100);
+}
+[data-op-line] {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+[data-op-line] > span {
+  display: inline-block;
+}
+.op-owner-title {
+  margin: 1.25rem 0 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-lime-200);
+}
+.op-owner-quote {
+  margin: 1.25rem 0 0;
+  max-width: 34ch;
+  font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem);
+  line-height: 1.5;
+  color: var(--color-cream-100);
+}
+.op-owner-quote p {
+  margin: 0;
+}
+[data-op-packs] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-op-pack] {
+  position: relative;
+  width: clamp(72px, 9vw + 2rem, 150px);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: var(--color-cream-50);
+  box-shadow: 0 16px 40px -14px rgb(0 0 0 / 0.6);
+  rotate: var(--r, 0deg);
+}
+[data-op-pack] img {
+  object-fit: contain;
+  padding: 14%;
+  mix-blend-mode: multiply;
+}
+.op-finale {
+  margin: 0;
+  text-align: center;
+}
+.op-kicker {
+  display: block;
+  font-size: clamp(1rem, 0.8rem + 1.2vw, 2rem);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: var(--color-lime-200);
+}
+.op-word {
+  display: block;
+  font-family: var(--font-role-display);
+  font-size: min(var(--text-ultra), 16vw);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--color-cream-100);
+}
+.op-dot {
+  color: var(--color-lime-200);
+}
+.op-lead {
+  margin: 0 auto;
+  max-width: 40ch;
+  text-align: center;
+  font-size: clamp(1rem, 0.92rem + 0.4vw, 1.25rem);
+  color: var(--color-cream-100);
+}
+.op-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.25rem;
+}
+.op-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 52px;
+  padding: 0 1.75rem;
+  border-radius: 9999px;
+  background: var(--color-cream-100);
+  color: var(--color-forest-900);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  text-decoration: none;
+}
+.op-cta-primary:hover {
+  background: var(--color-cream-50);
+}
+html[data-motion="on"] .op-cta-primary:hover {
+  translate: 0 -2px;
+}
+.op-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--color-cream-100);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.op-skip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-cream-100);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.op-timecode,
+.op-scroll {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-cream-200);
+  opacity: 0.75;
+  white-space: nowrap;
+}
+[data-op-end-anchor] {
+  display: block;
+  height: 0;
+  outline: none;
+}
+
+/* ------------------------------------------------------------------------------------------------ STATIC layout */
+[data-op-stage] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(3.5rem, 2rem + 5vw, 6rem);
+  padding: clamp(3rem, 2rem + 4vw, 6rem) var(--spacing-gutter, 1.25rem);
+}
+[data-op-leaves],
+[data-op="glow"],
+[data-op-flashes],
+[data-op-scene="s3"],
+[data-op-scene="s4"],
+[data-op-bar],
+.op-scroll,
+.op-timecode {
+  display: none;
+}
+[data-op-scene="s2"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  text-align: center;
+}
+[data-op-scene="s5"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: min(100%, 64rem);
+}
+[data-op-scene="s5"] [data-op="frame"] {
+  width: min(320px, 70vw);
+}
+@media (min-width: 768px) {
+  [data-op-scene="s5"] {
+    flex-direction: row-reverse;
+    justify-content: center;
+    gap: 3rem;
+  }
+}
+[data-op-scene="s6"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+[data-op-packs] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+html[data-motion="reduced"] [data-opening] [data-op-scene] {
+  animation: gl-fade 320ms linear backwards; /* K-231: gentle opacity only */
+}
+
+/* ------------------------------------------------------------------------------------------------ FILM layout */
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-stage] {
+  display: block;
+  padding: 0;
+  container-type: size;
+}
+html[data-motion="on"] [data-opening][data-mode="pin"]:not([data-op-static]) [data-op-track] {
+  height: calc(100svh - var(--op-top) + 400svh);
+}
+@media (min-width: 768px) {
+  html[data-motion="on"] [data-opening][data-mode="pin"]:not([data-op-static]) [data-op-track] {
+    height: calc(100svh - var(--op-top) + 500svh);
+  }
+}
+html[data-motion="on"] [data-opening][data-mode="pin"]:not([data-op-static]) [data-op-stage] {
+  position: sticky;
+  top: var(--op-top);
+  height: calc(100svh - var(--op-top));
+}
+html[data-motion="on"] [data-opening][data-mode="modal"]:not([data-op-static]) [data-op-stage] {
+  height: 100dvh;
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) :is([data-op-leaves], [data-op-flashes]) {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-flashes] {
+  z-index: 1;
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-leaves] {
+  z-index: 2;
+}
+[data-op-flash] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+[data-op-leaf] {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  translate: -50% -50%;
+}
+[data-op-leaf] svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  rotate: var(--r);
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op="glow"] {
+  display: block;
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  width: 70cqmin;
+  aspect-ratio: 1;
+  margin: -35cqmin 0 0 -35cqmin;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgb(206 229 125 / 0.3), rgb(206 229 125 / 0.12) 45%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-scene] {
+  position: absolute;
+  inset: var(--op-bar) 0;
+  padding: 0 var(--spacing-gutter, 1.25rem);
+  pointer-events: none;
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-scene]:not([data-op-scene="s2"]) {
+  opacity: 0; /* the timeline brings each scene in; still read by assistive tech */
+}
+html[data-motion="on"] [data-opening]:not([data-op-static])[data-op-end] [data-op-scene="s7"],
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-scene="s2"] {
+  pointer-events: auto;
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-scene="s2"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2.4cqh, 1.5rem);
+  text-align: center;
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-scene="s3"] {
+  display: block;
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-scene="s3"] svg {
+  position: absolute;
+  left: 3%;
+  top: 50%;
+  width: 94%;
+  height: auto;
+  translate: 0 -50%;
+  overflow: visible;
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-scene="s4"] {
+  display: grid;
+  place-items: center;
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-stat] {
+  grid-area: 1 / 1;
+  text-align: center;
+  opacity: 0;
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-scene="s5"] {
+  display: grid;
+  grid-template-rows: auto auto;
+  align-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  width: auto;
+  text-align: center;
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-scene="s5"] [data-op="frame"] {
+  width: auto;
+  height: min(44cqh, 26rem);
+}
+@media (min-width: 768px) {
+  html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-scene="s5"] {
+    grid-template-columns: 1.2fr 1fr;
+    grid-template-rows: none;
+    gap: 4cqw;
+    padding-inline: 6cqw;
+    text-align: left;
+    justify-items: start;
+  }
+  html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-scene="s5"] [data-op="frame"] {
+    grid-column: 2;
+    grid-row: 1;
+    height: min(72cqh, 44rem);
+    justify-self: center;
+  }
+  html[data-motion="on"] [data-opening]:not([data-op-static]) .op-owner-text {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-scene="s6"] {
+  display: block;
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-packs] {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-pack] {
+  position: absolute;
+  left: var(--mx);
+  top: var(--my);
+  margin: calc(clamp(72px, 9vw + 2rem, 150px) / -2) 0 0 calc(clamp(72px, 9vw + 2rem, 150px) / -2);
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-pack]:not([data-op-mobile]) {
+  display: none;
+}
+@media (min-width: 768px) {
+  html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-pack] {
+    left: var(--x);
+    top: var(--y);
+  }
+  html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-pack]:not([data-op-mobile]) {
+    display: block;
+  }
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) .op-finale {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 54%;
+  translate: 0 -50%;
+}
+@media (min-width: 768px) {
+  html[data-motion="on"] [data-opening]:not([data-op-static]) .op-finale {
+    top: 58%;
+  }
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-scene="s7"] {
+  inset: auto 0 calc(var(--op-bar) + 3cqh);
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-bar] {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  height: var(--op-bar);
+  background: var(--color-forest-950);
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-bar="top"] {
+  display: block;
+  top: 0;
+  transform-origin: 50% 0;
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-bar="bottom"] {
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 var(--spacing-gutter, 1.25rem);
+  transform-origin: 50% 100%;
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) :is(.op-timecode, .op-scroll) {
+  display: inline;
+}
+@media (max-width: 767px) {
+  html[data-motion="on"] [data-opening]:not([data-op-static]) .op-scroll {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------------------------------------ pin entrance
+   S0–S2 on a full load (html[data-intro], K-244), pure CSS, fill-mode backwards: the resting frame is the final state,
+   so nothing stays hidden if animations never run. K-233 logo roll reuses motion.css `gl-logo-roll`. */
+@keyframes op-line-in {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes op-leaf-in {
+  0% {
+    opacity: 0;
+    translate: var(--fx) var(--fy);
+    rotate: var(--fr);
+    scale: 0.7;
+  }
+  15% {
+    opacity: 1;
+  }
+  55% {
+    translate: calc(var(--cx) * 0.9) calc(var(--cy) * 0.9);
+    rotate: calc(var(--fr) / 3);
+    scale: 0.45;
+  }
+}
+@keyframes op-glow {
+  0% {
+    opacity: 0;
+    scale: 0.3;
+  }
+  35% {
+    opacity: 0.9;
+    scale: 1.1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.6;
+  }
+}
+@keyframes op-char {
+  from {
+    opacity: 0;
+    translate: 0 60%;
+  }
+}
+html[data-motion="on"][data-intro] [data-opening][data-mode="pin"] [data-op="line"] {
+  animation: op-line-in 900ms var(--motion-ease-in-out, ease-in-out) var(--op-d) backwards;
+}
+html[data-motion="on"][data-intro] [data-opening][data-mode="pin"] [data-op="date"] {
+  animation: gl-fade 600ms var(--motion-ease-out) calc(var(--op-d) + 250ms) backwards;
+}
+html[data-motion="on"][data-intro] [data-opening][data-mode="pin"] [data-op-leaf] svg {
+  animation: op-leaf-in 1500ms cubic-bezier(0.5, 0, 0.2, 1) calc(var(--op-d) + 300ms + var(--i) * 40ms) backwards;
+}
+html[data-motion="on"][data-intro] [data-opening][data-mode="pin"] [data-op="glow"] {
+  animation: op-glow 1100ms var(--motion-ease-out) calc(var(--op-d) + 1150ms) backwards;
+}
+html[data-motion="on"][data-intro] [data-opening][data-mode="pin"] [data-op-logo-roll] {
+  animation: gl-logo-roll 900ms var(--motion-ease-out) calc(var(--op-d) + 1200ms) backwards;
+}
+html[data-motion="on"][data-intro] [data-opening][data-mode="pin"] [data-op-char] {
+  animation: op-char 600ms var(--motion-ease-out) calc(var(--op-d) + 1750ms + var(--i) * 45ms) backwards;
+}
+html[data-motion="on"][data-intro] [data-opening][data-mode="pin"] [data-op="tagline"] {
+  animation: gl-rise-sm 500ms var(--motion-ease-out) calc(var(--op-d) + 2350ms) backwards;
+}
+html[data-motion="on"][data-intro] [data-opening][data-mode="pin"] [data-op-bar="bottom"] > * {
+  animation: gl-fade 500ms var(--motion-ease-out) calc(var(--op-d) + 2600ms) backwards;
+}
+
+/* ------------------------------------------------------------------------------------------------ modal (dialog) */
+dialog[data-opening] {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  z-index: var(--z-overlay, 50);
+}
+/* modal film: blank black-out until the timeline has set its S0 frame (no flash of the resting frame) */
+html[data-motion="on"] dialog[data-opening]:not([data-op-ready]):not([data-op-static]) :is([data-op-scene="s2"], [data-op-leaves]) {
+  opacity: 0;
+}
+dialog[data-opening]:not([open]) {
+  display: none;
+}
+dialog[data-opening]::backdrop {
+  background: var(--color-forest-950);
+}
+/* M-1: the dialog rises like the K-308 curtain (clip from the bottom), fades out on close */
+html[data-motion="on"] dialog[data-opening][open] {
+  transition:
+    clip-path 700ms var(--motion-ease-out-expo),
+    opacity 250ms linear;
+  clip-path: inset(0 0 0 0);
+}
+@starting-style {
+  html[data-motion="on"] dialog[data-opening][open] {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+html[data-motion="reduced"] dialog[data-opening][open] {
+  transition: opacity 320ms linear;
+}
+@starting-style {
+  html[data-motion="reduced"] dialog[data-opening][open] {
+    opacity: 0;
+  }
+}
+[data-op-controls] {
+  position: fixed;
+  top: 0.5rem;
+  right: 0.75rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.op-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 9999px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.op-control-skip {
+  padding: 0 1.125rem;
+  font-size: 0.875rem;
+  color: var(--color-cream-100);
+  background: rgb(5 20 9 / 0.55);
+  box-shadow: inset 0 0 0 1px rgb(239 223 195 / 0.45);
+}
+.op-control-skip:hover {
+  background: rgb(5 20 9 / 0.8);
+}
+.op-control-close {
+  width: 48px;
+  height: 48px;
+  color: var(--color-forest-900);
+  background: var(--color-cream-100);
+}
+.op-control-close:hover {
+  background: var(--color-cream-50);
+}
+
+/* M-3: while the dialog is up the K-233 hero entrance holds at its first frame and plays when it closes. The boot
+   script clears the attribute after 6 s if the dialog never opened, so the hero can never stay hidden. */
+html[data-opening-modal] :is([data-motion~="hero-intro"], [data-motion~="M-24"]) [data-motion-part] {
+  animation-play-state: paused !important;
+}

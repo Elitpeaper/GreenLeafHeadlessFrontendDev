@@ -48,7 +48,7 @@ out.sort((x, y) => y.date.localeCompare(x.date) || x.slug.localeCompare(y.slug))
 fs.mkdirSync('data/content', { recursive: true });
 fs.writeFileSync('data/content/blog.json', JSON.stringify(out, null, 2) + '\n');
 
-let md = `# Blog kaynakları\n\nKaynak: global.green-leaf.shop (kullanım izni: K-180). Çekim: ${new Date().toISOString().slice(0, 10)}, UA \`${UA}\`, istekler arası >=1 sn, robots.txt'e uyuldu, önbellek \`.cache/blog/\`. Metinler çeviri değil, Türkçe uyarlamadır (tedavi edici iddia, bölgesel/Rusya'ya özgü ayrıntılar, yapay zeka danışmanı tanıtımı ve kişi adları çıkarıldı).\n\n## Yayınlananlar (${out.length})\n\n| Slug | Tür | Tarih | Kaynak URL | Birleştirilen ek kaynaklar |\n|---|---|---|---|---|\n`;
+let md = `# Blog kaynakları\n\nKaynak: global.green-leaf.shop (kullanım izni: K-180). Çekim: ${new Date().toISOString().slice(0, 10)}, UA \`${UA}\`, istekler arası >=1 sn, robots.txt'e uyuldu, önbellek \`.cache/blog/\`. Metinler çeviri değil, Türkçe uyarlamadır (tedavi edici iddia, bölgesel/Rusya'ya özgü ayrıntılar, ürün dışı tanıtımlar ve kişi adları çıkarıldı).\n\n## Yayınlananlar (${out.length})\n\n| Slug | Tür | Tarih | Kaynak URL | Birleştirilen ek kaynaklar |\n|---|---|---|---|---|\n`;
 for (const a of articles) md += `| ${a.slug} | ${a.type} | ${a.date} | ${BASE + a.src} | ${(a.srcAlso || []).map(s => BASE + s).join('<br>') || '-'} |\n`;
 const used = new Set(articles.flatMap(a => [a.src, ...(a.srcAlso || [])]).map(s => BASE + s));
 md += `\n## Taranıp alınmayanlar\n\n| Kaynak URL | Gerekçe |\n|---|---|\n`;

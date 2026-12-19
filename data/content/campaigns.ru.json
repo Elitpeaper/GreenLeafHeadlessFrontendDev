@@ -1,0 +1,105 @@
+{
+  "_meta": {
+    "owner": "frontend-gelistirici",
+    "note": "Example campaigns (K-378/K-379): same ids, dates and targets in every language. Replaced by panel/backend data; see src/lib/campaigns/json-source.ts."
+  },
+  "campaigns": [
+    {
+      "id": "uyelere-ozel-vucut",
+      "status": "active",
+      "audience": "members",
+      "placements": [
+        "home"
+      ],
+      "startsAt": "2026-12-01T00:00:00+03:00",
+      "endsAt": null,
+      "priority": 30,
+      "eyebrow": "Только для участников",
+      "title": "Дополнительная выгода 10% для участников",
+      "teaser": "Зарегистрируйтесь, чтобы получить дополнительную выгоду на средства для ухода за телом.",
+      "body": "Дополнительная выгода для участников на средства для ухода за телом. Подробности в личном кабинете.",
+      "media": {
+        "src": "lifestyle.bathroom",
+        "alt": "Натуральные средства для ухода за телом в ванной",
+        "focal": [
+          0.5,
+          0.5
+        ]
+      },
+      "theme": "brand",
+      "cta": {
+        "label": "Уход за телом",
+        "href": "/kategori/vucut-bakimi"
+      },
+      "target": {
+        "kind": "category",
+        "key": "vucut-bakimi"
+      },
+      "showCountdown": false
+    },
+    {
+      "id": "yeni-yil-firsati",
+      "status": "active",
+      "audience": "all",
+      "placements": [
+        "home"
+      ],
+      "startsAt": "2026-12-10T00:00:00+03:00",
+      "endsAt": "2026-12-31T23:59:00+03:00",
+      "priority": 20,
+      "eyebrow": "Последние дни года",
+      "title": "Новогоднее предложение 15%",
+      "body": "Обновите уход за полостью рта до конца года.",
+      "media": {
+        "src": "nature.sunlit-branch",
+        "alt": "Зелёная ветка на солнце",
+        "focal": [
+          0.5,
+          0.5
+        ]
+      },
+      "theme": "lime",
+      "cta": {
+        "label": "Смотреть предложения",
+        "href": "/kategori/agiz-ve-dis-bakimi"
+      },
+      "target": {
+        "kind": "category",
+        "key": "agiz-ve-dis-bakimi"
+      },
+      "showCountdown": true
+    },
+    {
+      "id": "acilis-kampanyasi",
+      "status": "active",
+      "audience": "all",
+      "placements": [
+        "home"
+      ],
+      "startsAt": "2026-11-16T00:00:00+03:00",
+      "endsAt": null,
+      "priority": 10,
+      "eyebrow": "Акция в честь открытия",
+      "title": "Подборка к открытию в Турции",
+      "body": "Откройте для себя продукты Greenleaf, доступные в Турции.",
+      "media": {
+        "src": "nature.bright-sky",
+        "alt": "Яркое синее небо",
+        "focal": [
+          0.5,
+          0.5
+        ]
+      },
+      "theme": "blue",
+      "cta": {
+        "label": "Все товары",
+        "href": "/urunler"
+      },
+      "target": {
+        "kind": "collection",
+        "key": "turkiyede-satista"
+      },
+      "showCountdown": false
+    }
+  ]
+}

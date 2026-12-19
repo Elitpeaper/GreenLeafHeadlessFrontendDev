@@ -1,5 +1,5 @@
 /**
- * Product card tilt + cursor glare (K-298) with the vanilla-tilt library — Penta values. Client only, started by the runtime.
+ * Product card tilt + cursor glare (K-298) with the vanilla-tilt library. Client only, started by the runtime.
  *
  * - Only for a fine hover pointer and the full tier (html[data-motion="on"]); checked on every hover, so the footer
  *   "Hareketi azalt" switch and pointer changes apply live.
@@ -18,7 +18,7 @@ import type { TiltOptions } from "vanilla-tilt";
 type Cleanup = () => void;
 type TiltEl = HTMLElement & { vanillaTilt?: VanillaTiltType | null };
 
-/** Penta collection cards (K-265, K-298). */
+/** Card tilt settings (K-265, K-298). */
 export const CARD_TILT: TiltOptions = {
   max: 7.5,
   speed: 1000,

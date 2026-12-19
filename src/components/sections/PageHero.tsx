@@ -5,7 +5,7 @@ import { IconBadge, SceneHeroLeaves, TextureGrain, type BadgeGlyph } from "@/com
 import { InlineStripe, SignatureStripe } from "./parts";
 
 /**
- * Short forest hero for the promo pages (/pv-nedir, /uye-ol, /cilt-tipine-gore, /hakkimizda) — REFERANS-CIKARIM §6 + §7.7
+ * Short forest hero for the promo pages (/pv-nedir, /uye-ol, /cilt-tipine-gore, /hakkimizda)
  * (K-186/K-187). Layers back to front: forest-hero gradient → grain → text column (left) + visual column (right) →
  * signature stripe on the bottom edge (the one stripe on screen).
  * Text never sits on a photo or paper layer. Mobile: visual on top (order-first), text below on the flat ground.

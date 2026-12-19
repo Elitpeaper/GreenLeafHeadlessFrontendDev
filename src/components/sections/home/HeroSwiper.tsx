@@ -139,7 +139,7 @@ export function HeroSwiper({ slides, names, labels }: { slides: ReactNode[]; nam
       });
       api.current = s;
       setReady(true);
-    });
+    }).catch(() => {}); // chunk failed (offline, deploy swap): slide 1 stays as server-rendered, no unhandled rejection
     return () => {
       live = false;
       api.current = null;

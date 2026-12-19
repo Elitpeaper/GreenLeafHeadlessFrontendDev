@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { TextureGrain } from "@/components/illustrations";
 
 /**
- * Forest panel shared by "Çok yakında" pages and 404 (TASARIM-INCELEME-1 C-5, K-186/K-188, REFERANS-CIKARIM §7.7):
+ * Forest panel shared by "Çok yakında" pages and 404 (TASARIM-INCELEME-1 C-5, K-186/K-188):
  * cream-50 page ground + centred `rounded-panel shadow-long` panel on `gradient.forest-deep` with grain.
  * Values are tokens.json › gradient literals (emitted as CSS vars later; the var() is picked up when it exists).
  * `layout="inline"` = compact block inside another page (no full-page ground / min height).

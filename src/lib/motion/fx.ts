@@ -1,5 +1,5 @@
 /**
- * Site-wide GSAP scenes, Penta style (K-265, K-264, K-271, K-272; hareket.md §27). Client only, started by the runtime in
+ * Site-wide GSAP scenes (K-265, K-264, K-271, K-272; hareket.md §27). Client only, started by the runtime in
  * the full tier (html[data-motion="on"]) and reverted when the visitor picks "Hareketi azalt".
  *
  *  1. SplitText headings   main h2 (and [data-split]) below the fold: lines rise from a mask, y 90 -> 0, stagger .12.

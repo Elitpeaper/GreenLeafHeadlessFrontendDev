@@ -1,6 +1,6 @@
 /**
  * Mega menu / mobile drawer promo tile (zone 4, mega-menu.md §1.4). Editorial only: no %, no countdown, no urgency.
- * No AI imagery (K-102): an illustrated tile (icon + leaf motif) unless the campaign config supplies an image.
+ * Licensed imagery only (K-102): an illustrated tile (icon + leaf motif) unless the campaign config supplies an image.
  * Text never sits on an image; it lives on the panel below.
  */
 import Image from "next/image";

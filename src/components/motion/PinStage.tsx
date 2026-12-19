@@ -5,11 +5,11 @@ import { acquireScrollTrigger, type ScrollTriggerLease } from "@/lib/motion/gsap
 import { getLenis } from "@/lib/motion/lenis";
 import { onMotionTier } from "@/lib/motion/preference";
 
-/** Viewports that get the pinned scene (Ravena: width > 900; fine pointer so Lenis drives the transform pin). */
+/** Viewports that get the pinned scene (width > 900; fine pointer so Lenis drives the transform pin). */
 export const PIN_STAGE_QUERY = "(min-width: 901px) and (hover: hover) and (pointer: fine)";
 
 /**
- * Ravena-style pinned scene (K-265, K-257; docs/arastirma/penta-hareket-yaklasimi.md §5, hareket.md §27).
+ * Pinned scene (K-265, K-257; hareket.md §27).
  * A 100vh stage is pinned while vertical scrolling scrubs a timeline (scrub 2, snap per item):
  *  - [data-stage-image] ×n  photos stacked in one frame; each next one opens from the bottom like a curtain
  *                           (outer yPercent 100 -> 0, its [data-stage-img] child -100 -> 0: transform-only clip)
@@ -104,7 +104,9 @@ export function PinStage({ children, ...rest }: HTMLAttributes<HTMLDivElement> &
                 },
                 end: () => `+=${Math.round(innerHeight * 0.85 * (n - 1))}`,
                 pin: true,
-                // transform pin: a fixed pin is reported by Chrome as a ~0.9 layout shift (K-260 measurement)
+                // transform pin: a fixed pin is reported by Chrome as a ~0.9 layout shift (K-260 measurement).
+                // K-335: Lenis is off, so this pin now runs on native scrolling; if the stage jitters, try "fixed"
+                // and re-measure CLS.
                 pinType: "transform",
                 scrub: 2,
                 snap: { snapTo: 1 / (n - 1), duration: { min: 0.25, max: 0.7 }, delay: 0.12, ease: "power1.inOut" },

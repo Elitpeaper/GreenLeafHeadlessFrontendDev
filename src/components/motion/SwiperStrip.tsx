@@ -5,7 +5,7 @@ import type { Swiper } from "swiper";
 import { motionTier, onMotionTier } from "@/lib/motion/preference";
 
 /**
- * Card strip on Swiper.js (K-256), the mobile / reduced-tier twin of a <PinStage> (Ravena: ≤ 900 px Swiper,
+ * Card strip on Swiper.js (K-256), the mobile / reduced-tier twin of a <PinStage> (≤ 900 px Swiper,
  * speed 1000, 1 → 1.5 → 2 → 3 slides per view, arrow buttons). Server-rendered slides; until Swiper (lazy chunk)
  * arrives the same markup is a native scroll-snap strip (motion.css [data-swiper-strip]), so it is never empty.
  *

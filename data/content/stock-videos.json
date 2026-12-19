@@ -1,0 +1,18 @@
+{
+  "_meta": {
+    "owner": "frontend-gelistirici",
+    "note": "Licensed muted loop videos (K-102, K-348, K-357). Source + license: docs/tasarim/gorsel-kaynaklari.md §Videolar. No audio track in use; videos are decorative (aria-hidden), meaning is carried by the heading."
+  },
+  "slots": {
+    "home.loop": {
+      "sourceId": "pexels-856969",
+      "label": "Daisies in sunlit green grass",
+      "durationSec": 15,
+      "poster": { "file": "/videos/home/loop-poster.webp", "width": 960, "height": 540, "blurDataURL": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAADwAQCdASoQAAkAA4BaJZACdAELX/kjJAAA/vVv1zTIedpKPRtE/ArpbeMN4Jiec4liAA==" },
+      "sources": [
+        { "src": "/videos/home/loop-mobile.mp4", "type": "video/mp4", "width": 640, "height": 360, "bytes": 1175676, "media": "(max-width: 767px)" },
+        { "src": "/videos/home/loop-desktop.mp4", "type": "video/mp4", "width": 960, "height": 540, "bytes": 3316164 }
+      ]
+    }
+  }
+}

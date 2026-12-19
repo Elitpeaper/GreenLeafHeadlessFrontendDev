@@ -10,7 +10,7 @@ import { MotionRuntime } from "./MotionRuntime";
  * - inline boot script: html[data-motion] before first paint (K-264: full by default / visitor's "Hareketi azalt" / off)
  * - runtime island: reveals, counters, tabs, smart header, hover recolor, interactive SVG, Lenis, GSAP scenes (fx.ts)
  * - loading screen (K-308): forest curtain + logo on the first load of the session and on slow client navigations
- * - scroll-top ring (Penta): appears after half a viewport, its ring fills with the page progress (GSAP scrub in fx.ts);
+ * - scroll-top ring: appears after half a viewport, its ring fills with the page progress (GSAP scrub in fx.ts);
  *   a plain link to #icerik, so it works without JS; the runtime glides it with Lenis and moves focus.
  */
 export function MotionRoot() {

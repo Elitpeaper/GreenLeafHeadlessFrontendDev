@@ -91,6 +91,9 @@ export const announcement: { text: string; href: string | null } | null = {
   href: "/uye-ol",
 };
 
+export type OpeningMode = "pin" | "modal" | "none";
+export type CounterKey = "trProducts" | "products" | "categories" | "brands";
+
 /** Home page (K-094). Variants are switchable on preview with ?home=a|b (frontend-gelistirici wires the param). */
 export const home = {
   variant: "a" as "a" | "b",
@@ -101,6 +104,22 @@ export const home = {
   /** Vitrin 2 tabs: category roots; products already shown in Vitrin 1 are skipped (K-008, no repeats). */
   tabs: ["cilt-bakimi", "vucut-bakimi", "ev-ve-temizlik", "agiz-ve-dis-bakimi"] as string[],
   premiumCollection: "premium-gold",
+  /**
+   * Opening area at the very top (K-347, K-352): "pin" = franchise trailer scene on top, hero slider NOT rendered (code stays);
+   * "modal" = hero slider + closable full-screen box; "none" = hero slider only. Preview override: ?opening=pin|modal|none.
+   */
+  opening: "pin" as OpeningMode,
+  /** Modal repeat rule (ana-sayfa-v3 §3): localStorage key; content version lives in opening.*.json. */
+  openingModal: { storageKey: "gl-opening" },
+  /** Counter band (K-358): items in order; an item under its min (or 0) is hidden. No invented numbers: all come from the catalog. */
+  counters: {
+    items: ["trProducts", "products", "categories", "brands"] as CounterKey[],
+    min: { brands: 3, categories: 5 } as Partial<Record<CounterKey, number>>,
+  },
+  /** Video band (K-357): slot in data/content/stock-videos.json. */
+  video: { manifestKey: "home.loop" },
+  /** Campaign area when no campaign is active (S-078/K-379): the Altın seri collection banner, or hide the section. */
+  campaignFallback: "premium-collection" as "premium-collection" | "none",
 };
 
 /** Mega menu featured cards per root (codes). Empty -> automatic fallback chain in the data layer (K-091). */

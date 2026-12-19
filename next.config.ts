@@ -52,6 +52,10 @@ const nextConfig: NextConfig = {
       { source: "/iletisim", destination: "/hakkimizda/biz-kimiz#iletisim", permanent: false },
       { source: "/hakkimizda", destination: "/hakkimizda/greenleaf", permanent: false },
       { source: "/biz-kimiz", destination: "/hakkimizda/biz-kimiz", permanent: false },
+      // G-030: membership aliases.
+      { source: "/kayit", destination: "/uye-ol", permanent: false },
+      { source: "/uyelik", destination: "/uye-ol", permanent: false },
+      { source: "/hesabim", destination: "/hesap", permanent: false },
       { source: "/kategori", destination: "/", permanent: false },
       { source: "/urun", destination: "/", permanent: false },
       { source: "/koleksiyon", destination: "/", permanent: false },

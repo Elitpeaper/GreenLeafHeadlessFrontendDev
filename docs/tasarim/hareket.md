@@ -481,7 +481,7 @@ Not: `swiper/react` statik olarak içe aktarıldığında ilk yükleme +23,7 KB 
 - **Hareket çalışma zamanı tembel chunk:** `MotionRuntime` yalnız yükleyicidir; `runtime.ts` (gözlemciler, recolor, SVG etkileşimi, mıknatıs/paralaks, Lenis başlatıcı) `load` + boşta `import()` ile gelir (9,2 KB gz). Çalışma zamanı zaten öğelere ancak bu noktadan sonra dokunuyordu (hidrasyon kuralı), görsel davranış değişmez; reveal CSS'i `data-motion-runtime` ile bağlı olduğundan chunk gelmezse sayfa statik ve tam görünür kalır. Tam yükleme adresi ilk chunk'ta yakalanır, chunk gelmeden yapılan istemci gezinmesi de hero girişini iptal eder (K-244).
 - Ölçüm (`npm run perf:js`): `/` 230,5 → **224,5 KB gz**, `/hakkimizda` 227,1 → **219,1 KB gz**. Mağaza kabuğunun ilk yüklemesinde kalan hareket kodu yalnız yükleyici (< 1 KB); `/`'de Lenis yardımcıları + pin ana sayfa chunk'ında (5,4 KB gz, HeroSwiper ile birlikte). Kalan aşım frontend-gelistirici'nin `js-butcesi` notundaki kabuk işinde (`ui.tr.json`, tembel paneller).
 
-## 27. Hareket v5 — tam hareket varsayılanı, Penta/Ravena yaklaşımı (K-264, K-265, K-271, K-272)
+## 27. Hareket v5 — tam hareket varsayılanı ve pin sahnesi (K-264, K-265, K-271, K-272)
 
 ### 27.1 Tek kapı: `html[data-motion]` (K-264)
 - İşletim sisteminin azaltılmış hareket ayarı artık katmanı **belirlemez**. Boot betiği varsayılan `data-motion="on"` yazar.
@@ -490,19 +490,19 @@ Not: `swiper/react` statik olarak içe aktarıldığında ilk yükleme +23,7 KB 
 - Bileşenler `matchMedia("(prefers-reduced-motion)")` okumaz: `src/lib/motion/preference.ts` (`motionTier`, `onMotionTier`, `setMotionChoice`). Tailwind `motion-safe:` / `motion-reduce:` varyantları token üreticisinde `html[data-motion]`'a bağlandı (`scripts/tokens/build-tokens.mjs`).
 - "Azaltılmış" katman K-231 kurallarını korur: konum/ölçek hareketi yok, renk/opaklık 250 ms yumuşak.
 
-### 27.2 Lenis (Penta/Nakkaş)
-- Tüm ince işaretçili cihazlarda, her genişlikte, tam katmanda: `new Lenis({ duration: 1.5 })` (Nakkaş 1.7; varsayılan expo-out), `gsap.ticker` + `lagSmoothing(0)` + `ScrollTrigger.update`. Kilit kuralları (drawer, mobil menü, modal, açık mega menü) aynen.
+### 27.2 Lenis
+- Tüm ince işaretçili cihazlarda, her genişlikte, tam katmanda: `new Lenis({ duration: 1.5 })` (varsayılan expo-out), `gsap.ticker` + `lagSmoothing(0)` + `ScrollTrigger.update`. Kilit kuralları (drawer, mobil menü, modal, açık mega menü) aynen.
 
-### 27.3 Ravena pin sahnesi — Kapılar (K-265, K-257)
+### 27.3 Pin sahnesi — Kapılar (K-265, K-257)
 - `PinStage` (istemci adası) + `HomeDoors`: > 900 px + ince işaretçi + tam katman. 100svh orman sahne; ızgara `52px | 15fr | 24fr`.
-- ScrollTrigger: `start: top top`, `end: +=0.85·vh·(n−1)`, `pin`, **`pinType: "transform"`**, `scrub: 2`, `snap: 1/(n−1)` (0,25–0,7 sn, gecikme 0,12), aktif indeks = `round(progress·(n−1))` (Ravena'nın 20/85 eşik boşluğu yok).
-- Sol çubuk: n çentik + işaretçi (aktif çentiğe 0,3 sn kayar). Orta: metin blokları üst üste; aktif `[data-active]` → opaklık + 30 px yükselme, 0,45 sn, 0,3 sn gecikme (Ravena birebir). Sağ: `door.<key>.tall` fotoğrafları (ui-tasarimci) üst üste; her sonraki fotoğraf **alttan perde** gibi açılır — dış katman `yPercent 100→0`, iç katman `−100→0` (yalnız transform; Ravena `height` yerine). Fotoğraflar `scale 1.12` kırpımda pin boyunca ±%3 yatay paralaks (toplam %6); yeni açılan 1.3→1.12, öncekinin 1.12→1.2.
+- ScrollTrigger: `start: top top`, `end: +=0.85·vh·(n−1)`, `pin`, **`pinType: "transform"`**, `scrub: 2`, `snap: 1/(n−1)` (0,25–0,7 sn, gecikme 0,12), aktif indeks = `round(progress·(n−1))` (eşik boşluğu yok).
+- Sol çubuk: n çentik + işaretçi (aktif çentiğe 0,3 sn kayar). Orta: metin blokları üst üste; aktif `[data-active]` → opaklık + 30 px yükselme, 0,45 sn, 0,3 sn gecikme. Sağ: `door.<key>.tall` fotoğrafları (ui-tasarimci) üst üste; her sonraki fotoğraf **alttan perde** gibi açılır — dış katman `yPercent 100→0`, iç katman `−100→0` (yalnız transform, `height` animasyonu yok). Fotoğraflar `scale 1.12` kırpımda pin boyunca ±%3 yatay paralaks (toplam %6); yeni açılan 1.3→1.12, öncekinin 1.12→1.2.
 - Dev kontur kelime (`home.v2.gates.side`) `stroke-dashoffset` scrub ile çizilir; zemin katmanı `scaleY .35→1` dolar.
 - Pin sırasında akıllı header gizli (`html[data-pin-hold]`). Klavye: bir kapının bağlantısı odak alınca sayfa o kapının durağına atlar; etkin olmayan metinler odaklanabilir (yalnız `pointer-events: none`).
 - Sahne yalnız pin kurulunca görünür (`[data-stage-ready]`); aksi hâlde (mobil, tablet, "Hareketi azalt", JS yok) aynı kapılar **Swiper şeridi** (`SwiperStrip`: 1.12 → 1.5 → 2 → 3 slayt, hız 1000 / azaltılmışta 300, oklar, klavye, A11y; Swiper gelmeden yerel scroll-snap şerit). Ölçülen CLS 0.
-- Ravena'dan sapma: metin fotoğraf üstünde değil yanında (Ravena düzeni), bu yüzden fotoğraf scrim'i yalnız hafif alt gölge; brief §2'deki "metin alt %35 scrim" şerit kartlarında da gereksiz (metin fotoğrafın altında, düz zeminde).
+- Metin fotoğraf üstünde değil yanında, bu yüzden fotoğraf scrim'i yalnız hafif alt gölge; brief §2'deki "metin alt %35 scrim" şerit kartlarında da gereksiz (metin fotoğrafın altında, düz zeminde).
 
-### 27.4 Penta desenleri (site geneli, `src/lib/motion/fx.ts`, tembel GSAP + SplitText + DrawSVG)
+### 27.4 Site geneli desenler (, `src/lib/motion/fx.ts`, tembel GSAP + SplitText + DrawSVG)
 | Desen | Değerler |
 |---|---|
 | SplitText başlık | `main h2` + `[data-split]`, yalnız ilk ekranın altında; satır maskesi, `y 90→0`, opaklık, 1 sn `power3.out`, kademe 0,12; tetik `top 88%` (K-299: IntersectionObserver), bir kez; bitince `revert()` (React metni geri alır). GSAP gelene kadar `[data-split-wait]` gizler, 4 sn emniyet |
@@ -588,3 +588,16 @@ Kullanıcı: kart/vitrin üzerinde fare gezerken CPU yükü kabul edilemez. Perf
 | K-297, tilt yok (3 tekrar) `/` · `/urunler` | %1,7–15,3 · %0,3–10 | 12,5–29 · 8,4–21 ms |
 | K-297 + K-298 vanilla-tilt (1 ölçüm) `/` · `/urunler` | %5,5 · %27,8 | 16,7 · 33,5 ms |
 Headless ölçümde tekrarlar arası oynama büyük; CPU meşguliyeti Playwright girdi dağıtımını da içerdiğinden (%60–97) karşılaştırmada kullanılmadı.
+
+## 30. Açılış fragmanı (K-347, K-352, K-377; G-031a — 2026-12-18)
+Senaryo: `docs/tasarim/briefler/acilis-fragmani.md`. Kod: `src/components/sections/home/opening/` (`OpeningStage` sunucu, `OpeningPin` / `OpeningModal` istemci oynatıcılar, `timeline.ts` tek zaman çizelgesi, `opening.css`), içerik `src/lib/opening.ts` + `data/content/opening.{tr,en,ru}.json` (K-378 örnek içerik).
+
+| Kod | Tetik | Süre / eğri | Azaltılmış / kapalı | Bütçe |
+|---|---|---|---|---|
+| P-1 (S0–S2, pin) | tam yükleme (`html[data-intro]`, K-244), saf CSS | ufuk çizgisi 900 ms; tarih 600 ms (+250); 14 yaprak 1500 ms girdap (+300, kademe 40 ms); ışık 1100 ms (+1150); logo `gl-logo-roll` 900 ms (+1200, K-233); harfler 600 ms (+1750, kademe 45 ms); alt yazı 500 ms (+2350). K-308 perdesi varken hepsi +1300 ms. Toplam ≈ 2,6 sn | statik düzen: logo + başlık + sahip kartı + "açıldı" + bağlantılar, 320 ms opaklık (K-231) | JS yok; son poz = ilk boya |
+| P-2 (S3–S7, pin) | kaydırma: sticky sahne + tek ScrollTrigger `scrub: 1`, snap yok, ilerleme rayı yok (K-346, K-377) | iz: masaüstü 100svh − header + 500svh, mobil + 400svh; zaman çizelgesi ≈ 16,4 birim | — | GSAP + ScrollTrigger tembel; kira (K-299) sahne ±1 ekran yakınındayken |
+| M-1 | `load` + 120 ms sonra açılır | perde: `clip-path` alttan 700 ms `out-expo` (`@starting-style`) | 320 ms opaklık | — |
+| M-2 (S0–S7, modal) | zaman | ≈ 21 sn, kendiliğinden kapanmaz; "Fragmanı geç" sona atlar | zaman çizelgesi yok, statik düzen kutuda kayar | yalnız GSAP çekirdeği |
+| M-3 | `html[data-opening-modal]` (önyükleme betiği) | hero girişi `animation-play-state: paused`; kutu kapanınca oynar | aynı | betik 6 sn'de kutu açılmadıysa bayrağı kaldırır (hero asla gizli kalmaz) |
+
+Kurallar: yalnız transform / opacity / clip-path; ekranda ≤ 14 yaprak; GSAP yalnız sahne gruplarına, dış yaprak sarmalayıcılarına ve logonun dış span'ına dokunur (CSS girişleri iç öğelerde, ikisi aynı özelliğe yazmaz). Logo çizimi değişmez. Harf içi fotoğraf SVG `clipPath` + `<image>`; `href` zaman çizelgesi kurulunca eklenir. Odak bir sahneye gelince sayfa o sahnenin anına kaydırılır; S7 bağlantıları yalnız S7'de tıklanır (`data-op-end`). Hedef: açılış sahnesinde CLS ≤ 0,1 (sticky, pin-spacer yok), mobil LCP ≤ 2,5 sn (LCP = logo veya "GREENLEAF" metni; S3–S7 görselleri düşük öncelikli/tembel).

@@ -22,7 +22,7 @@ export function Brands({ brands }: { brands: BrandFacet[] }) {
   const items = brands.filter((b) => LOGOS[b.slug] && b.count > 0);
   if (items.length < 4) return null;
   return (
-    <section aria-labelledby="brands-title" className="relative -mb-[2.25rem] overflow-hidden bg-cream-50 pb-[calc(var(--spacing-section)+2.25rem)] pt-section">
+    <section id="markalar" aria-labelledby="brands-title" className="relative -mb-[2.25rem] overflow-hidden bg-cream-50 pb-[calc(var(--spacing-section)+2.25rem)] pt-section">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 grid grid-rows-[3px_2px_2px]">
         <span className="bg-brand-green" />
         <span className="bg-brand-lime" />

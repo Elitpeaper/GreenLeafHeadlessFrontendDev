@@ -1,0 +1,47 @@
+{
+  "_meta": "K-378: açılış fragmanı içeriği (senaryo docs/tasarim/briefler/acilis-fragmani.md §2). Franchise içeriği panel gelince bu dosyanın yerini alır. Fotoğraf alanları: stok slot anahtarı, slot adayları dizisi (ilk bulunan) veya { src, alt, width, height } nesnesi. owner.photo null = baş harf monogramı. Ad: src/config/site.ts. contentVersion artınca açılış kutusu (modal modu) bu cihazda bir kez daha açılır.",
+  "contentVersion": 1,
+  "openingDate": "2026-11-16",
+  "dateLabel": "16 KASIM 2026",
+  "headline": "Greenleaf Türkiye'de açıldı",
+  "brandWord": "GREENLEAF",
+  "tagline": "Doğanın gücü, şimdi Türkiye'de.",
+  "journey": {
+    "origin": "SUZHOU'DAN",
+    "destination": "TÜRKİYE'YE",
+    "sentence": "Suzhou'dan Türkiye'ye."
+  },
+  "photos": {
+    "origin": ["opening.origin", "home.hero.3"],
+    "destination": ["opening.istanbul", "texture.water-blue"],
+    "flash": ["category.cilt-bakimi", "category.vucut-bakimi", "category.ev-ve-temizlik"]
+  },
+  "stats": {
+    "products": "ÜRÜN",
+    "categories": "KATEGORİ",
+    "brands": "MARKA",
+    "sentence": "{products} ürün, {categories} kategori, {brands} marka."
+  },
+  "owner": {
+    "title": "Greenleaf Türkiye Franchise Sahibi",
+    "quote": "Greenleaf'i yıllardır kullanan biri olarak bu markayı Türkiye'ye getirmek benim için bir hayaldi. Şimdi kapımız herkese açık.",
+    "photo": null
+  },
+  "finale": {
+    "kicker": "TÜRKİYE'DE",
+    "word": "AÇILDI",
+    "lead": "Kapılarımız açıldı. Greenleaf ürünleri artık Türkiye'de, bir tık uzağında."
+  },
+  "cta": {
+    "primary": { "label": "Mağazayı keşfet", "href": "#vitrin1" },
+    "secondary": { "label": "Hikâyemiz", "href": "/hakkimizda/biz-kimiz" }
+  },
+  "labels": {
+    "region": "Greenleaf Türkiye açılış tanıtımı",
+    "skipIntro": "Açılış tanıtımını geç",
+    "skipTrailer": "Fragmanı geç",
+    "close": "Kapat",
+    "timecode": "GREENLEAF TÜRKİYE",
+    "scroll": "Kaydır"
+  }
+}

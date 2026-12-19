@@ -7,7 +7,8 @@
  * Isomorphic, no imports: safe in client components and node:test.
  */
 const PAGE_ACTIVE: Readonly<Record<string, boolean>> = {
-  "/uye-ol": false,
+  // K-337 / S-085: the site's own sign-up is live (G-030), so /uye-ol is open again. Set false to switch it off.
+  "/uye-ol": true,
   "/pv-nedir": false,
 };
 

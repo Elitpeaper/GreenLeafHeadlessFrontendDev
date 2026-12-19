@@ -1,17 +1,24 @@
 import type { Metadata } from "next";
+import { Suspense, type ReactNode } from "react";
 import { initLocale, localeAlternates } from "@/lib/i18n/server";
+import { CampaignSection } from "@/components/sections/home/CampaignSection";
+import { CounterBand } from "@/components/sections/home/CounterBand";
+import { OpeningStage } from "@/components/sections/home/opening/OpeningStage";
+import { VideoBand } from "@/components/sections/home/VideoBand";
 import { HomeDoors, type DoorDef } from "@/components/sections/home/HomeDoors";
 import { HomeHero } from "@/components/sections/home/HomeHero";
-import { Shelves } from "@/components/sections/home/Shelves";
 import { Showcase } from "@/components/sections/home/Showcase";
 import { Brands } from "@/components/sections/home/StoryBrands";
 import { TabbedShowcase } from "@/components/sections/home/TabbedShowcase";
 import { isPagePassive } from "@/config/page-status";
-import { home } from "@/config/storefront";
+import { home, type OpeningMode } from "@/config/storefront";
+import { getHomeCounts } from "@/lib/home-counts";
+import { getOpening } from "@/lib/opening";
 import { getBrands, getCategoryTree, getCollection, getProducts, getProductsByCodes, type ProductSummary } from "@/lib/products";
 import { t } from "@/components/sections/copy";
 import { DividerLeafVine } from "@/components/illustrations/dividers";
 import { ScrollSvg } from "@/components/motion";
+import { HomeSmoothScroll } from "@/components/motion/HomeSmoothScroll";
 
 const featurable = (p: ProductSummary) => !p.regulated; // K-095: regulated items are never featured
 
@@ -22,24 +29,49 @@ const featurable = (p: ProductSummary) => !p.regulated; // K-095: regulated item
 const NEWS_SOON = false;
 
 /**
- * Home v2 "Maksimalist" (K-233, K-234; brief ana-sayfa-maximalist.md §1): hero "Mühür" (logo roll-in + 5-slide swiper in one
- * scene) → Dev şerit (the page's one band) → Raflar (category bento) → Vitrin 1 → Kapılar (promo bento, K-178) →
- * Vitrin 2 (tabs) → Marka duvarı → footer. The rich PV / premium / finder / membership content stays on its own pages.
- * No product appears in two showcases (K-008); hero packshots show PV only (hero exception, K-062).
+ * Home v3 "Türkiye'de açıldı" (K-347, K-352, K-353; brief ana-sayfa-v3.md §1). `home.opening` picks the top:
+ *  - "pin"   (default): the franchise trailer scene (OpeningStage); HomeHero is NOT rendered (code stays), the doors are a strip;
+ *  - "modal": hero slider + closable full-screen opening box; doors keep the pin scene;
+ *  - "none":  hero slider only.
+ * Then counters → Vitrin 1 → video → campaigns → Vitrin 2 (tabs) → Kapılar → brands. The shelf wall is gone (K-351).
+ * Preview: ?opening=pin|modal|none re-renders the top (and doors) for that request via a dynamic hole; the default
+ * stays in the static shell and is only hidden by CSS, so normal visitors pay nothing. No product repeats (K-008).
  */
 export async function generateMetadata(): Promise<Metadata> {
   await initLocale();
   return { alternates: localeAlternates("/") };
 }
 
-export default async function HomePage() {
+type HomeSearch = Promise<{ opening?: string | string[] }>;
+
+const isOpeningMode = (v: unknown): v is OpeningMode => v === "pin" || v === "modal" || v === "none";
+/** Hides the statically rendered default while a preview override is shown (display only: the default still hydrates). */
+const HIDE_DEFAULT = "[data-opening-default]{display:none!important}";
+
+/** Preview only (?opening=): a dynamic hole, so the page itself stays static. Renders nothing for no/unknown/default values. */
+async function OpeningOverride({ searchParams, part, variants }: { searchParams: HomeSearch; part: "top" | "doors"; variants: Record<OpeningMode, ReactNode> }) {
+  const raw = (await searchParams).opening;
+  const mode = Array.isArray(raw) ? raw[0] : raw;
+  if (!isOpeningMode(mode) || mode === home.opening) return null;
+  if (part === "doors" && (mode === "pin") === (home.opening === "pin")) return null; // modal and none share the pinned doors
+  return (
+    <>
+      <style>{HIDE_DEFAULT}</style>
+      {variants[mode]}
+    </>
+  );
+}
+
+export default async function HomePage({ searchParams }: { searchParams: HomeSearch }) {
   await initLocale();
-  const [hero, primary, premium, tree, brands] = await Promise.all([
+  const [hero, primary, premium, tree, brands, counts, opening] = await Promise.all([
     getProductsByCodes(home.heroCodes),
     getCollection(home.primaryCollection, { limit: 20 }),
     getCollection(home.premiumCollection, { limit: 6 }),
     getCategoryTree(),
     getBrands(),
+    getHomeCounts(),
+    getOpening(),
   ]);
 
   const primaryItems = (primary?.products ?? []).filter(featurable);
@@ -73,29 +105,59 @@ export default async function HomePage() {
   ];
 
   const trBrands = [...brands].sort((a, b) => b.count - a.count);
+  const vitrinCodes = vitrin1.map((p) => p.code);
+  /** Trailer packshots: hero codes first, then more Türkiye products that are not in Vitrin 1 (price-less, hero exception K-062). */
+  const stageProducts = [...hero, ...withImage.slice(8)].filter((p, i, a) => a.findIndex((x) => x.id === p.id) === i).slice(0, 8);
+
+  const top = (mode: OpeningMode) => {
+    const stage = <OpeningStage mode={mode === "pin" ? "pin" : "modal"} data={opening} products={stageProducts} counts={counts} />;
+    const slider = <HomeHero heroProducts={hero} trProducts={slideTr} premium={premium} pvProducts={slidePv} />;
+    if (mode === "pin") return stage;
+    if (mode === "modal") return (<>{slider}{stage}</>);
+    return slider;
+  };
+  const doorsFor = (mode: OpeningMode) => <HomeDoors items={doors} premiumProduct={premiumLead} pvProducts={slidePv} strip={mode === "pin"} />;
+
+  const topVariants: Record<OpeningMode, ReactNode> = { pin: top("pin"), modal: top("modal"), none: top("none") };
+  const doorVariants: Record<OpeningMode, ReactNode> = { pin: doorsFor("pin"), modal: doorsFor("modal"), none: doorsFor("none") };
 
   return (
     <>
-      <HomeHero heroProducts={hero} trProducts={slideTr} premium={premium} pvProducts={slidePv} />
-      <Shelves roots={tree} />
+      <HomeSmoothScroll />
+      <div data-opening-default="" className="contents">
+        {topVariants[home.opening]}
+      </div>
+      <Suspense fallback={null}>
+        <OpeningOverride searchParams={searchParams} part="top" variants={topVariants} />
+      </Suspense>
+      <CounterBand counts={counts} />
       {primary && (
-        <Showcase
-          id="vitrin1-title"
-          eyebrow={t("home.v2.showcase1.eyebrow")}
-          title={t("home.v2.showcase1.title")}
-          lead={t("home.showcase1.body")}
-          href={primary.href}
-          total={primary.total}
-          products={vitrin1}
-        />
+        <div id="vitrin1" className="scroll-mt-24">
+          <Showcase
+            id="vitrin1-title"
+            eyebrow={t("home.v2.showcase1.eyebrow")}
+            title={t("home.v2.showcase1.title")}
+            lead={t("home.showcase1.body")}
+            href={primary.href}
+            total={primary.total}
+            products={vitrin1}
+          />
+        </div>
       )}
-      <div className="bg-surface px-gutter">
+      <VideoBand />
+      <CampaignSection exclude={vitrinCodes} />
+      <TabbedShowcase tabs={tabs} />
+      <div className="bg-cream-50 px-gutter">
         <ScrollSvg mode="draw" className="pointer-events-none mx-auto hidden max-w-page lg:block">
           <DividerLeafVine className="h-auto w-full" />
         </ScrollSvg>
       </div>
-      <HomeDoors items={doors} premiumProduct={premiumLead} pvProducts={slidePv} />
-      <TabbedShowcase tabs={tabs} />
+      <div data-opening-default="" className="contents">
+        {doorVariants[home.opening]}
+      </div>
+      <Suspense fallback={null}>
+        <OpeningOverride searchParams={searchParams} part="doors" variants={doorVariants} />
+      </Suspense>
       <Brands brands={trBrands} />
     </>
   );

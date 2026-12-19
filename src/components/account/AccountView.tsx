@@ -14,6 +14,7 @@ import { EmptyCart, EmptyDocument, EmptyFavorites } from "@/components/illustrat
 import { Money } from "@/components/product/Price";
 import { useFavoritesHydration, useFavoritesStore } from "@/components/product/favorites";
 import { ArrowRight, ArrowUpRight, Heart, Leaf, Lock, Package, ShoppingBag, User, UserPlus } from "@/components/ui/lucide";
+import { ACCOUNT_ENABLED } from "@/config/features";
 import { isPagePassive } from "@/config/page-status";
 import { useCart, useCartActions } from "@/lib/cart";
 import { formatPv } from "@/lib/format";
@@ -147,45 +148,68 @@ export function AccountView({ copy, memberLoginUrl }: { copy: AccountCopy; membe
             </dl>
           </div>
 
-          <div className={card}>
-            <div className="flex flex-wrap items-center gap-3">
-              <Lock size={20} aria-hidden="true" className="text-green-700" />
-              <h3 className="text-xl text-ink">{c("signin.title")}</h3>
-              <ComingSoonBadge />
-            </div>
-            <p className="mt-2 text-sm text-ink-muted">{c("signin.lead")}</p>
-            <form className="mt-5 flex flex-col gap-4" onSubmit={(e) => e.preventDefault()} aria-describedby="signin-note">
-              <Field label={c("signin.email")} type="email" />
-              <Field label={c("signin.password")} type="password" />
-              <button type="button" aria-disabled="true" className="inline-flex min-h-control cursor-not-allowed items-center justify-center gap-2 rounded-pill border border-dashed border-line-strong bg-surface-muted font-medium text-ink-muted">
-                <Lock size={18} aria-hidden="true" />
-                {c("signin.submit")}
-              </button>
-              <p id="signin-note" className="text-xs text-ink-muted">
-                {c("signin.note")}
-              </p>
-            </form>
-            <div className="mt-5 flex flex-wrap gap-3 border-t border-line pt-5">
-              {isPagePassive("/uye-ol") ? (
-                <SoonAction label={c("signin.join")} />
-              ) : (
-                <Link href="/uye-ol" className={btnPrimary}>
-                  <UserPlus size={18} aria-hidden="true" />
-                  {c("signin.join")}
+          {ACCOUNT_ENABLED ? (
+            <div className={card}>
+              <div className="flex flex-wrap items-center gap-3">
+                <Lock size={20} aria-hidden="true" className="text-green-700" />
+                <h3 className="text-xl text-ink">{c("signin.enabled.title")}</h3>
+              </div>
+              <p className="mt-2 text-sm text-ink-muted">{c("signin.enabled.lead")}</p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link href="/giris?donus=/hesap" className={btnPrimary}>
+                  {c("signin.enabled.login")}
                 </Link>
-              )}
-              {memberLoginUrl ? (
-                <a href={memberLoginUrl} target="_blank" rel="noopener" className={btnGhost}>
-                  {c("signin.memberLogin")}
-                  <ArrowUpRight size={18} aria-hidden="true" />
-                </a>
-              ) : (
-                <span className="inline-flex min-h-control items-center gap-2 px-2 text-sm text-ink-muted">
-                  {c("signin.memberLogin")} <ComingSoonBadge />
-                </span>
-              )}
+                {isPagePassive("/uye-ol") ? (
+                  <SoonAction label={c("signin.join")} />
+                ) : (
+                  <Link href="/uye-ol" className={btnGhost}>
+                    <UserPlus size={18} aria-hidden="true" />
+                    {c("signin.join")}
+                  </Link>
+                )}
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className={card}>
+              <div className="flex flex-wrap items-center gap-3">
+                <Lock size={20} aria-hidden="true" className="text-green-700" />
+                <h3 className="text-xl text-ink">{c("signin.title")}</h3>
+                <ComingSoonBadge />
+              </div>
+              <p className="mt-2 text-sm text-ink-muted">{c("signin.lead")}</p>
+              <form className="mt-5 flex flex-col gap-4" onSubmit={(e) => e.preventDefault()} aria-describedby="signin-note">
+                <Field label={c("signin.email")} type="email" />
+                <Field label={c("signin.password")} type="password" />
+                <button type="button" aria-disabled="true" className="inline-flex min-h-control cursor-not-allowed items-center justify-center gap-2 rounded-pill border border-dashed border-line-strong bg-surface-muted font-medium text-ink-muted">
+                  <Lock size={18} aria-hidden="true" />
+                  {c("signin.submit")}
+                </button>
+                <p id="signin-note" className="text-xs text-ink-muted">
+                  {c("signin.note")}
+                </p>
+              </form>
+              <div className="mt-5 flex flex-wrap gap-3 border-t border-line pt-5">
+                {isPagePassive("/uye-ol") ? (
+                  <SoonAction label={c("signin.join")} />
+                ) : (
+                  <Link href="/uye-ol" className={btnPrimary}>
+                    <UserPlus size={18} aria-hidden="true" />
+                    {c("signin.join")}
+                  </Link>
+                )}
+                {memberLoginUrl ? (
+                  <a href={memberLoginUrl} target="_blank" rel="noopener" className={btnGhost}>
+                    {c("signin.memberLogin")}
+                    <ArrowUpRight size={18} aria-hidden="true" />
+                  </a>
+                ) : (
+                  <span className="inline-flex min-h-control items-center gap-2 px-2 text-sm text-ink-muted">
+                    {c("signin.memberLogin")} <ComingSoonBadge />
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
         </section>
 
         {/* ------------------------------------------------ orders */}

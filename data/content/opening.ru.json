@@ -1,0 +1,47 @@
+{
+  "_meta": "K-378: содержимое вступительного ролика, русский. Та же структура, что opening.tr.json.",
+  "contentVersion": 1,
+  "openingDate": "2026-11-16",
+  "dateLabel": "16 НОЯБРЯ 2026",
+  "headline": "Greenleaf открылся в Турции",
+  "brandWord": "GREENLEAF",
+  "tagline": "Сила природы — теперь в Турции.",
+  "journey": {
+    "origin": "ИЗ СУЧЖОУ",
+    "destination": "В ТУРЦИЮ",
+    "sentence": "Из Сучжоу в Турцию."
+  },
+  "photos": {
+    "origin": ["opening.origin", "home.hero.3"],
+    "destination": ["opening.istanbul", "texture.water-blue"],
+    "flash": ["category.cilt-bakimi", "category.vucut-bakimi", "category.ev-ve-temizlik"]
+  },
+  "stats": {
+    "products": "ТОВАРОВ",
+    "categories": "КАТЕГОРИЙ",
+    "brands": "БРЕНДОВ",
+    "sentence": "Товаров: {products}, категорий: {categories}, брендов: {brands}."
+  },
+  "owner": {
+    "title": "Владелец франшизы Greenleaf в Турции",
+    "quote": "Я много лет пользуюсь продукцией Greenleaf, и привезти этот бренд в Турцию было моей мечтой. Теперь наши двери открыты для всех.",
+    "photo": null
+  },
+  "finale": {
+    "kicker": "ОТКРЫТИЕ В",
+    "word": "ТУРЦИИ",
+    "lead": "Наши двери открыты. Продукция Greenleaf теперь в Турции — в один клик."
+  },
+  "cta": {
+    "primary": { "label": "Перейти в магазин", "href": "#vitrin1" },
+    "secondary": { "label": "Наша история", "href": "/hakkimizda/biz-kimiz" }
+  },
+  "labels": {
+    "region": "Вступительный ролик Greenleaf Türkiye",
+    "skipIntro": "Пропустить вступление",
+    "skipTrailer": "Пропустить ролик",
+    "close": "Закрыть",
+    "timecode": "GREENLEAF TÜRKİYE",
+    "scroll": "Листайте"
+  }
+}

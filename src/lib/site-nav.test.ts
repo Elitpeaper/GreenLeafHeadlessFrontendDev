@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { SITE_NAV_GROUPS, siteNavDefs } from "../config/site-nav.ts";
+import { SITE_NAV_GROUPS, buildSiteNavDefs, siteNavDefs } from "../config/site-nav.ts";
 import { collections } from "../config/storefront.ts";
 
 /**
@@ -83,6 +83,12 @@ test("siteNav has all four groups, unique hrefs and known label keys", () => {
   assert.equal(new Set(hrefs).size, hrefs.length, "duplicate href");
   for (const k of [...labels, ...SITE_NAV_GROUPS.map((g) => `siteNav.group.${g}`)]) assert.ok(typeof dict[k] === "string", `missing ui-text key ${k}`);
   assert.ok(hrefs.includes("/sss"), "K-269: /sss must be in the menu");
+});
+
+test("a switched-off forum leaves no menu row (K-371)", () => {
+  const has = (defs: typeof siteNavDefs) => defs.some((d) => d.kind === "link" && d.href === "/forum");
+  assert.ok(has(buildSiteNavDefs({ forum: true })));
+  assert.ok(!has(buildSiteNavDefs({ forum: false })));
 });
 
 test("excluded internal tools are not in the menu", () => {

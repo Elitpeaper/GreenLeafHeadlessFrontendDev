@@ -1,6 +1,6 @@
 # Blog kaynakları
 
-Kaynak: global.green-leaf.shop (kullanım izni: K-180). Çekim: 2026-11-16, UA `GreenleafTR-ContentBot/1.0 (content localisation for owner)`, istekler arası >=1 sn, robots.txt'e uyuldu, önbellek `.cache/blog/`. Metinler çeviri değil, Türkçe uyarlamadır (tedavi edici iddia, bölgesel/Rusya'ya özgü ayrıntılar, yapay zeka danışmanı tanıtımı ve kişi adları çıkarıldı).
+Kaynak: global.green-leaf.shop (kullanım izni: K-180). Çekim: 2026-11-16, UA `GreenleafTR-ContentBot/1.0 (content localisation for owner)`, istekler arası >=1 sn, robots.txt'e uyuldu, önbellek `.cache/blog/`. Metinler çeviri değil, Türkçe uyarlamadır (tedavi edici iddia, bölgesel/Rusya'ya özgü ayrıntılar, ürün dışı tanıtımlar ve kişi adları çıkarıldı).
 
 ## Yayınlananlar (11)
 

@@ -27,7 +27,7 @@ Açılışta ekranı yeşil/lime/mavi üç bant kaplar, renk soldan dolar, bantl
 - **LCP/CLS:** en hafif seçenek, görsel yok, CLS 0. Not: tam ekran marka renkli bantlar K-236'ya göre yalnız ana sayfada kullanılabiliyor, bu yüzden açılış perdesi kural istisnası ister. **GSAP:** yok, saf CSS.
 
 ## D · Orman perdesi ve kâğıt yapraklar
-Orman yeşili perdeye dört kâğıt kesimi yaprak farklı yönlerden süzülür, altta imza şeridi uzar; çıkarken perde kavisli alt kenarıyla yukarı kalkar, yapraklar daha hızlı uçar. Geçişte perde alttan gelir, yeni sayfa hazır olunca kalkar (Ravena/Penta tarzı, K-265).
+Orman yeşili perdeye dört kâğıt kesimi yaprak farklı yönlerden süzülür, altta imza şeridi uzar; çıkarken perde kavisli alt kenarıyla yukarı kalkar, yapraklar daha hızlı uçar. Geçişte perde alttan gelir, yeni sayfa hazır olunca kalkar (K-265).
 - **Ne zaman:** ilk açılış + sayfa geçişi (tam perde; yalnız masaüstü önerilir). **Süre:** açılış en az 1000, en çok 1400 ms + 720 ms çıkış; geçişte gezinme en az ~1,2 sn sürer.
 - **LCP/CLS:** CLS 0; en uzun bekleme bu seçenekte. Geçişte tıklamadan hemen sonra perde boyandığı için INP etkilenmez, ama hızlı sayfalarda bile gezinme yavaş hissedilir. **GSAP:** açılış saf CSS; geçiş GSAP zaman çizelgesi (masaüstünde zaten tembel yüklü chunk).
 

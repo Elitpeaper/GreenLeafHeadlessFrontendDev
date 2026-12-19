@@ -15,6 +15,7 @@
 // Relative .ts imports keep this file loadable by node:test (src/lib/site-nav.test.ts).
 import { businessPlan } from "./storefront.ts";
 import { site } from "./site.ts";
+import { FORUM_ENABLED } from "./features.ts";
 
 export const SITE_NAV_GROUPS = ["alisveris", "rehber", "greenleaf", "yardim"] as const;
 export type SiteNavGroupKey = (typeof SITE_NAV_GROUPS)[number];
@@ -57,7 +58,12 @@ const SKIN_CHIPS = (["kuru", "yagli", "karma", "normal", "hassas"] as const).map
   href: `/cilt-tipine-gore/${s}`,
 }));
 
-export const siteNavDefs: readonly SiteNavDef[] = [
+/** Menu rows; `forum: false` drops the forum row entirely (K-371: a switched-off feature leaves no trace, not even "Çok yakında"). */
+export function buildSiteNavDefs(flags: { forum: boolean }): readonly SiteNavDef[] {
+  return allSiteNavDefs.filter((d) => flags.forum || !(d.kind === "link" && d.href === "/forum"));
+}
+
+const allSiteNavDefs: readonly SiteNavDef[] = [
   // Alışveriş
   { kind: "link", group: "alisveris", labelKey: "siteNav.products", href: "/urunler" },
   { kind: "link", group: "alisveris", labelKey: "siteNav.inStock", href: "/koleksiyon/turkiyede-satista" },
@@ -73,6 +79,7 @@ export const siteNavDefs: readonly SiteNavDef[] = [
   { kind: "link", group: "rehber", labelKey: "siteNav.business", href: "/pv-nedir#is-firsati", soon: () => businessPlan === null },
   { kind: "link", group: "rehber", labelKey: "siteNav.blog", href: "/blog" },
   { kind: "link", group: "rehber", labelKey: "siteNav.news", href: "/haberler" },
+  { kind: "link", group: "rehber", labelKey: "siteNav.forum", href: "/forum" },
   // Greenleaf
   { kind: "link", group: "greenleaf", labelKey: "siteNav.aboutGreenleaf", href: "/hakkimizda/greenleaf" },
   { kind: "link", group: "greenleaf", labelKey: "siteNav.aboutUs", href: "/hakkimizda/biz-kimiz" },
@@ -89,3 +96,5 @@ export const siteNavDefs: readonly SiteNavDef[] = [
   { kind: "link", group: "yardim", labelKey: "siteNav.terms", href: "/yasal/kullanim-kosullari", soon: true },
   { kind: "link", group: "yardim", labelKey: "siteNav.emailConsent", href: "/yasal/e-posta-acik-riza", soon: true },
 ];
+
+export const siteNavDefs: readonly SiteNavDef[] = buildSiteNavDefs({ forum: FORUM_ENABLED });

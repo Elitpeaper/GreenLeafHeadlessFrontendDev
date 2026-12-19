@@ -732,8 +732,9 @@ export function startMotionRuntime(opts: { bootHref?: string } = {}): Cleanup {
   // hydration mismatches. Html-level attributes are safe (<html suppressHydrationWarning>) and are set at once.
   root.setAttribute("data-motion-runtime", "");
   let started = false;
+  let disposed = false; // an idle callback that fires after cleanup must not start observers nobody disconnects
   const begin = () => {
-    if (started) return;
+    if (started || disposed) return;
     started = true;
     mo.observe(doc.body, { childList: true, subtree: true });
     scan(doc);
@@ -751,6 +752,7 @@ export function startMotionRuntime(opts: { bootHref?: string } = {}): Cleanup {
     window.removeEventListener("load", idle);
   });
   return () => {
+    disposed = true;
     root.removeAttribute("data-motion-runtime");
     root.removeAttribute("data-motion-ready");
     cleanups.forEach((c) => c());

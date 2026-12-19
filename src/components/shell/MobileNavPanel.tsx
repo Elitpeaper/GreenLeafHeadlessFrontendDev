@@ -11,7 +11,9 @@ import { Logo } from "@/components/brand/Logo";
 import { ProductCardMini } from "@/components/product/ProductCardParts";
 import { CategoryIllustration } from "@/components/illustrations/category-icons";
 import { ChevronDown, ChevronLeft, ChevronRight, Search, X } from "@/components/ui/lucide";
+import { ACCOUNT_ENABLED } from "@/config/features";
 import { isPagePassive } from "@/config/page-status";
+import { useSessionHint } from "@/lib/account/session-hint";
 import type { SiteNavGroup } from "@/lib/site-nav";
 import { useT } from "@/lib/ui-text/client";
 import type { MenuRoot } from "./menu-model";
@@ -23,6 +25,7 @@ import { Thumb } from "./Thumb";
 
 export default function MobileNavPanel({ roots, siteNav, close }: { roots: MenuRoot[]; siteNav: SiteNavGroup[]; close: () => void }) {
   const { t } = useT();
+  const hint = useSessionHint();
   const rootEl = useRef<HTMLDivElement>(null);
   const [level, setLevel] = useState<string | null>(null);
   /** Level 1 re-enters from the left after "Geri" (hareket-tasarimcisi note, motion-v2 §3). */
@@ -115,15 +118,32 @@ export default function MobileNavPanel({ roots, siteNav, close }: { roots: MenuR
             <LanguageLinks className="mt-6" />
 
             <div className="mt-6 border-t border-line pt-6">
-              {isPagePassive("/uye-ol") ? (
-                <span className="flex min-h-control-lg w-full items-center justify-center gap-3 rounded-pill bg-surface-muted text-lg font-medium text-ink-muted ring-1 ring-inset ring-line">
-                  {t("header.cta.membership")}
-                  <SoonPill />
-                </span>
+              {ACCOUNT_ENABLED && hint ? (
+                <>
+                  <p className="mb-3 truncate text-center text-sm text-ink-muted">{t("header.account.hello", { ad: hint.displayName })}</p>
+                  <Link href="/hesap" onClick={close} className="flex min-h-control-lg w-full items-center justify-center rounded-pill bg-green-700 text-lg font-medium text-white shadow-button transition-[color,background-color,border-color,box-shadow,text-decoration-color] duration-250 hover:bg-green-800">
+                    {t("header.account.page")}
+                  </Link>
+                </>
               ) : (
-              <Link href="/uye-ol" onClick={close} className="flex min-h-control-lg w-full items-center justify-center rounded-pill bg-green-700 text-lg font-medium text-white shadow-button transition-[color,background-color,border-color,box-shadow,text-decoration-color] duration-250 hover:bg-green-800">
-                {t("header.cta.membership")}
-              </Link>
+                <>
+                  {ACCOUNT_ENABLED && (
+                    <Link href="/giris" onClick={close} className="mb-3 flex min-h-control-lg w-full items-center justify-center rounded-pill text-lg font-medium text-green-800 ring-1 ring-line-strong transition-colors duration-250 hover:bg-green-50">
+                      {t("header.account.signIn")}
+                    </Link>
+                  )}
+                    {isPagePassive("/uye-ol") ? (
+                      <span className="flex min-h-control-lg w-full items-center justify-center gap-3 rounded-pill bg-surface-muted text-lg font-medium text-ink-muted ring-1 ring-inset ring-line">
+                        {t("header.cta.membership")}
+                        <SoonPill />
+                      </span>
+                    ) : (
+                    <Link href="/uye-ol" onClick={close} className="flex min-h-control-lg w-full items-center justify-center rounded-pill bg-green-700 text-lg font-medium text-white shadow-button transition-[color,background-color,border-color,box-shadow,text-decoration-color] duration-250 hover:bg-green-800">
+                      {t("header.cta.membership")}
+                    </Link>
+                    )}
+
+                </>
               )}
               <p className="mt-3 text-center text-sm text-ink-muted">{t("header.account.note")}</p>
             </div>

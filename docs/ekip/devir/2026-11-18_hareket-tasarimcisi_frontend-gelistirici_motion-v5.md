@@ -8,7 +8,7 @@ ilgili: K-264, K-265, K-271, K-272, K-280…K-285 · docs/tasarim/hareket.md §2
 
 ## Ne yaptım
 - Site artık OS ayarından bağımsız tam hareketle açılır; footer'a "Hareketi azalt" anahtarı (`MotionToggle`) eklendi (Footer.tsx, Orkestratör izniyle).
-- Kapılar = Ravena pin sahnesi (`HomeDoors.tsx` + `PinStage` + `SwiperStrip`), ürün kartı tilt/parıltı + yuvarlak → hap düğme (ProductCard.tsx, AddToCartButton.tsx), footer bağlantılarına `data-link-draw`.
+- Kapılar = pin sahnesi (`HomeDoors.tsx` + `PinStage` + `SwiperStrip`), ürün kartı tilt/parıltı + yuvarlak → hap düğme (ProductCard.tsx, AddToCartButton.tsx), footer bağlantılarına `data-link-draw`.
 - Site geneli GSAP sahneleri `src/lib/motion/fx.ts` (runtime başlatır; sayfalarda kod gerekmez).
 
 ## Senden istediğim

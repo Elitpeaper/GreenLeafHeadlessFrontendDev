@@ -22,7 +22,7 @@
  *
  *   <ProductCardSkeleton />                        same footprint, CLS 0 (motion hook data-motion="skeleton")
  *
- * K-174 anatomy (docs/tasarim/kart-ilham.md): frameless card; the 4:5 image tile carries the tint, shadow and all
+ * K-174 anatomy: frameless card; the 4:5 image tile carries the tint, shadow and all
  * overlays (badge top-left, heart top-right, detail panel + quick add bottom). The cart action is ALWAYS visible
  * (round bag button, bottom-right of the image) and turns + opens into a "Sepete ekle" pill on hover/focus (K-296).
  * Body: brand eyebrow · name (2 lines reserved) · meta (1 line reserved) · prices pinned to the bottom (mt-auto),

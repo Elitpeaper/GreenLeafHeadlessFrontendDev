@@ -53,7 +53,9 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const locale = await initLocale();
   return (
-    <html lang={locale} className={`${fontVariables} antialiased`} suppressHydrationWarning>
+    // data-scroll-behavior: Next turns the CSS smooth scroll (globals.css) off during route changes only with this flag;
+    // without it every client navigation glided back to the top (K-335: Lenis off, so the rule now applies on desktop too)
+    <html lang={locale} className={`${fontVariables} antialiased`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* Applies ?font= before first paint (K-042 preview comparison). */}
         <InlineScript html={fontBootScript} />

@@ -1,0 +1,105 @@
+{
+  "_meta": {
+    "owner": "frontend-gelistirici",
+    "note": "Example campaigns (K-378/K-379): same ids, dates and targets in every language. Replaced by panel/backend data; see src/lib/campaigns/json-source.ts."
+  },
+  "campaigns": [
+    {
+      "id": "uyelere-ozel-vucut",
+      "status": "active",
+      "audience": "members",
+      "placements": [
+        "home"
+      ],
+      "startsAt": "2026-12-01T00:00:00+03:00",
+      "endsAt": null,
+      "priority": 30,
+      "eyebrow": "Üyelere özel",
+      "title": "Üyelere özel %10 ek avantaj",
+      "teaser": "Üye olduğunda vücut bakımı ürünlerinde ek avantaj seni bekliyor.",
+      "body": "Vücut bakımı ürünlerinde üyelere özel ek avantaj. Detaylar üye hesabında görünür.",
+      "media": {
+        "src": "lifestyle.bathroom",
+        "alt": "Banyoda doğal vücut bakımı ürünleri",
+        "focal": [
+          0.5,
+          0.5
+        ]
+      },
+      "theme": "brand",
+      "cta": {
+        "label": "Vücut bakımını keşfet",
+        "href": "/kategori/vucut-bakimi"
+      },
+      "target": {
+        "kind": "category",
+        "key": "vucut-bakimi"
+      },
+      "showCountdown": false
+    },
+    {
+      "id": "yeni-yil-firsati",
+      "status": "active",
+      "audience": "all",
+      "placements": [
+        "home"
+      ],
+      "startsAt": "2026-12-10T00:00:00+03:00",
+      "endsAt": "2026-12-31T23:59:00+03:00",
+      "priority": 20,
+      "eyebrow": "Yılın son günleri",
+      "title": "Yeni yıla özel %15 fırsat",
+      "body": "Yıl bitmeden ağız ve diş bakımı rutinini tazele.",
+      "media": {
+        "src": "nature.sunlit-branch",
+        "alt": "Güneş ışığında yeşil bir dal",
+        "focal": [
+          0.5,
+          0.5
+        ]
+      },
+      "theme": "lime",
+      "cta": {
+        "label": "Fırsatları gör",
+        "href": "/kategori/agiz-ve-dis-bakimi"
+      },
+      "target": {
+        "kind": "category",
+        "key": "agiz-ve-dis-bakimi"
+      },
+      "showCountdown": true
+    },
+    {
+      "id": "acilis-kampanyasi",
+      "status": "active",
+      "audience": "all",
+      "placements": [
+        "home"
+      ],
+      "startsAt": "2026-11-16T00:00:00+03:00",
+      "endsAt": null,
+      "priority": 10,
+      "eyebrow": "Açılış kampanyası",
+      "title": "Türkiye açılışına özel seçki",
+      "body": "Türkiye'de satışta olan Greenleaf ürünlerini keşfet.",
+      "media": {
+        "src": "nature.bright-sky",
+        "alt": "Parlak mavi gökyüzü",
+        "focal": [
+          0.5,
+          0.5
+        ]
+      },
+      "theme": "blue",
+      "cta": {
+        "label": "Tüm ürünleri gör",
+        "href": "/urunler"
+      },
+      "target": {
+        "kind": "collection",
+        "key": "turkiyede-satista"
+      },
+      "showCountdown": false
+    }
+  ]
+}

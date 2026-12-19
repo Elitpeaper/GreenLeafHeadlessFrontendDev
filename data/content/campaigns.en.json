@@ -1,0 +1,105 @@
+{
+  "_meta": {
+    "owner": "frontend-gelistirici",
+    "note": "Example campaigns (K-378/K-379): same ids, dates and targets in every language. Replaced by panel/backend data; see src/lib/campaigns/json-source.ts."
+  },
+  "campaigns": [
+    {
+      "id": "uyelere-ozel-vucut",
+      "status": "active",
+      "audience": "members",
+      "placements": [
+        "home"
+      ],
+      "startsAt": "2026-12-01T00:00:00+03:00",
+      "endsAt": null,
+      "priority": 30,
+      "eyebrow": "Members only",
+      "title": "10% extra benefit for members",
+      "teaser": "Sign up to get an extra benefit on body care products.",
+      "body": "An extra member benefit on body care products. Details appear in your member account.",
+      "media": {
+        "src": "lifestyle.bathroom",
+        "alt": "Natural body care products in a bathroom",
+        "focal": [
+          0.5,
+          0.5
+        ]
+      },
+      "theme": "brand",
+      "cta": {
+        "label": "Explore body care",
+        "href": "/kategori/vucut-bakimi"
+      },
+      "target": {
+        "kind": "category",
+        "key": "vucut-bakimi"
+      },
+      "showCountdown": false
+    },
+    {
+      "id": "yeni-yil-firsati",
+      "status": "active",
+      "audience": "all",
+      "placements": [
+        "home"
+      ],
+      "startsAt": "2026-12-10T00:00:00+03:00",
+      "endsAt": "2026-12-31T23:59:00+03:00",
+      "priority": 20,
+      "eyebrow": "Last days of the year",
+      "title": "15% New Year offer",
+      "body": "Refresh your oral care routine before the year ends.",
+      "media": {
+        "src": "nature.sunlit-branch",
+        "alt": "A green branch in sunlight",
+        "focal": [
+          0.5,
+          0.5
+        ]
+      },
+      "theme": "lime",
+      "cta": {
+        "label": "See the offers",
+        "href": "/kategori/agiz-ve-dis-bakimi"
+      },
+      "target": {
+        "kind": "category",
+        "key": "agiz-ve-dis-bakimi"
+      },
+      "showCountdown": true
+    },
+    {
+      "id": "acilis-kampanyasi",
+      "status": "active",
+      "audience": "all",
+      "placements": [
+        "home"
+      ],
+      "startsAt": "2026-11-16T00:00:00+03:00",
+      "endsAt": null,
+      "priority": 10,
+      "eyebrow": "Opening campaign",
+      "title": "A selection for the Turkey opening",
+      "body": "Discover the Greenleaf products on sale in Turkey.",
+      "media": {
+        "src": "nature.bright-sky",
+        "alt": "Bright blue sky",
+        "focal": [
+          0.5,
+          0.5
+        ]
+      },
+      "theme": "blue",
+      "cta": {
+        "label": "See all products",
+        "href": "/urunler"
+      },
+      "target": {
+        "kind": "collection",
+        "key": "turkiyede-satista"
+      },
+      "showCountdown": false
+    }
+  ]
+}

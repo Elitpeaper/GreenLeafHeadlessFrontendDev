@@ -1,0 +1,47 @@
+{
+  "_meta": "K-378: opening trailer content, English. Same shape as opening.tr.json.",
+  "contentVersion": 1,
+  "openingDate": "2026-11-16",
+  "dateLabel": "16 NOVEMBER 2026",
+  "headline": "Greenleaf is now open in Türkiye",
+  "brandWord": "GREENLEAF",
+  "tagline": "The power of nature, now in Türkiye.",
+  "journey": {
+    "origin": "FROM SUZHOU",
+    "destination": "TO TÜRKİYE",
+    "sentence": "From Suzhou to Türkiye."
+  },
+  "photos": {
+    "origin": ["opening.origin", "home.hero.3"],
+    "destination": ["opening.istanbul", "texture.water-blue"],
+    "flash": ["category.cilt-bakimi", "category.vucut-bakimi", "category.ev-ve-temizlik"]
+  },
+  "stats": {
+    "products": "PRODUCTS",
+    "categories": "CATEGORIES",
+    "brands": "BRANDS",
+    "sentence": "{products} products, {categories} categories, {brands} brands."
+  },
+  "owner": {
+    "title": "Greenleaf Türkiye Franchise Owner",
+    "quote": "Having used Greenleaf for years, bringing this brand to Türkiye was a dream of mine. Now our door is open to everyone.",
+    "photo": null
+  },
+  "finale": {
+    "kicker": "NOW OPEN IN",
+    "word": "TÜRKİYE",
+    "lead": "Our doors are open. Greenleaf products are now in Türkiye, one click away."
+  },
+  "cta": {
+    "primary": { "label": "Explore the store", "href": "#vitrin1" },
+    "secondary": { "label": "Our story", "href": "/hakkimizda/biz-kimiz" }
+  },
+  "labels": {
+    "region": "Greenleaf Türkiye opening trailer",
+    "skipIntro": "Skip the opening trailer",
+    "skipTrailer": "Skip trailer",
+    "close": "Close",
+    "timecode": "GREENLEAF TÜRKİYE",
+    "scroll": "Scroll"
+  }
+}

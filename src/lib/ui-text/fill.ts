@@ -49,3 +49,8 @@ export const CLIENT_TEXT_PREFIXES = [
   "product.pv.",
   "product.qty.",
 ] as const;
+
+/** G-030 screens (sign-in, account area, forum) provide their own subset on top of the shell's (K-263). */
+export const AUTH_TEXT_PREFIXES = ["auth."] as const;
+export const MEMBER_TEXT_PREFIXES = ["auth.", "member."] as const;
+export const FORUM_TEXT_PREFIXES = ["auth.", "forum."] as const;
