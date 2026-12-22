@@ -8,7 +8,7 @@ import { ProductTeaser } from "@/components/sections/ProductTeaser";
 import { WhyGreenleaf } from "@/components/sections/WhyGreenleaf";
 import { getTeaserProducts } from "@/lib/products";
 
-/** K-046 interim landing ("yakında + üye ol"). Kept reachable at /yakinda after the full store took over "/" (K-063). */
+/** Interim landing ("yakında + üye ol"). Kept reachable at /yakinda after the full store took over "/". */
 const title = "Greenleaf Türkiye — Çok yakında";
 const description =
   "Doğadan ilham alan Greenleaf bakım ve ev ürünleri Türkiye'ye geliyor. Şimdi üye olun, ürünleri üyelere özel fiyatla alın.";

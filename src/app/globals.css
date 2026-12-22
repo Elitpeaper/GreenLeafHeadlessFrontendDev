@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
 
-/* ---------- Fonts (K-042): html[data-font] picks the variant, default = Jost ---------- */
+/* ---------- Fonts: html[data-font] picks the variant, default = Jost ---------- */
 @theme inline {
   --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-display: var(--font-heading), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -25,7 +25,7 @@
   --heading-tracking: -0.02em;
 }
 
-/* ---------- Premium display font (K-082 preview option; frontend-mimar) ----------
+/* ---------- Premium display font (preview option, frontend-mimar) ----------
    Use class "font-premium" + "premium-display" on premium headings only. Default = Jost light tracked (option A);
    ?premiumFont=cormorant switches to Cormorant Garamond (option B, >= 32px only). */
 @theme inline {
@@ -163,7 +163,7 @@
     transform: scaleX(0);
   }
 }
-/* One swing that starts and ends at rest (K-158: ambient motion plays once, <= 5 s). */
+/* One swing that starts and ends at rest (ambient motion plays once, <= 5 s). */
 @keyframes sway {
   30% {
     transform: rotate(-2.5deg);
@@ -173,13 +173,13 @@
   }
 }
 
-/* Native smooth scroll only where Lenis is not driving the page (touch / coarse pointer in the full tier, K-258). */
+/* Native smooth scroll only where Lenis is not driving the page (touch / coarse pointer in the full tier). */
 html[data-motion="on"]:not(.lenis) {
   scroll-behavior: smooth;
 }
 
 /*
- * K-264: entrance / ambient classes follow the site motion tier (html[data-motion], boot script), never the OS
+ * Entrance / ambient classes follow the site motion tier (html[data-motion], boot script), never the OS
  * prefers-reduced-motion query. "reduced" (visitor chose "Hareketi azalt") and absent (?motion=off, no JS) render
  * the final pose with no animation, so content is always visible.
  */
@@ -201,7 +201,7 @@ html[data-motion="on"] {
   }
 
   /*
-   * K-158 / WCAG 2.2.2: one 4.2 s swing, then rest. LeafCluster still passes the old negative phase offsets
+   * WCAG 2.2.2: one 4.2 s swing, then rest. LeafCluster still passes the old negative phase offsets
    * (--d: 0 ... -12s); they map to a small positive stagger (0 ... 0.6 s), so every leaf plays once and the
    * whole cluster is still by 4.8 s. The infinite .anim-float / .anim-ping loops were removed (no users).
    */
@@ -240,7 +240,7 @@ html[data-motion="on"] {
   }
 }
 
-/* ---------- Header sub-navigation link (header.md §3): underline in --accent-decor on hover / aria-current ---------- */
+/* ---------- Header sub-navigation link: underline in --accent-decor on hover / aria-current ---------- */
 @utility subnav-link {
   position: relative;
   display: inline-flex;

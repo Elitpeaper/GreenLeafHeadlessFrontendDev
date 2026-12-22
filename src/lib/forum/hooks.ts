@@ -1,6 +1,6 @@
 "use client";
 
-/** Forum data hooks: a tiny load/reload helper instead of a data library (K-256: nothing to add for four screens). */
+/** Forum data hooks: a tiny load/reload helper instead of a data library (nothing to add for four screens). */
 import { useCallback, useEffect, useState } from "react";
 import { forum, type ForumCategory, type ForumPage, type ForumReply, type ForumTopic, type ForumTopicQuery, type ForumTopicSummary } from "./index";
 

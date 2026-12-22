@@ -1,4 +1,4 @@
-/* K-307 brand slider: linear continuous glide; native strip before Swiper / in the reduced tier */
+/* Brand slider: linear continuous glide; native strip before Swiper / in the reduced tier */
 [data-brand-slider] .swiper-wrapper {
   transition-timing-function: linear !important;
 }

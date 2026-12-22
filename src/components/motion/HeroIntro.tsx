@@ -2,7 +2,7 @@ import type { CSSProperties, ElementType, HTMLAttributes, ReactNode } from "reac
 import { motion } from "@/lib/motion/ids";
 
 /**
- * K-233 home hero entrance (M-24, hareket.md §23). Server components, pure CSS (motion.css "K-233"), no client JS.
+ * Home hero entrance (M-24). Server components, pure CSS (motion.css "home hero intro"), no client JS.
  *
  *   <HeroIntro as="section" className="h-svh ...">
  *     <IntroLogo><Image src="/brand/greenleaf-mark.svg" ... /></IntroLogo>   // rolls in from the left (1.5 turns)

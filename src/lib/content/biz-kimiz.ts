@@ -1,5 +1,5 @@
 /**
- * K-315: typed, server-side access to data/content/biz-kimiz.tr.json (the only module that reads it).
+ * Typed, server-side access to data/content/biz-kimiz.tr.json (the only module that reads it).
  * Empty fields are valid: the page hides or marks the matching block. Client components import types only.
  */
 import raw from "@data/content/biz-kimiz.tr.json";

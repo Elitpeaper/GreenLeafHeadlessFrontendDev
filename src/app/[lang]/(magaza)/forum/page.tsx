@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("forum.title"), description: t("forum.meta"), robots: forumRobots(), alternates: localeAlternates("/forum") };
 }
 
-/** /forum (K-349, K-372): categories + latest topics. Data is read in the browser (local adapter), so the shell is static. */
+/** /forum: categories + latest topics. Data is read in the browser (local adapter), so the shell is static. */
 export default async function ForumPage() {
   await initLocale();
   if (!FORUM_ENABLED) notFound();

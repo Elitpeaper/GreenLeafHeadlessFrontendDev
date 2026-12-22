@@ -6,8 +6,8 @@ import { getSkinType, SKIN_TYPES } from "@/lib/catalog/skin";
 import { t } from "@/components/sections/copy";
 
 /**
- * Dev-only check off: this page reads `params` and waits on purpose. No skeleton (K-192: it shifted the layout), slow
- * navigations show the forest curtain (K-308), and unknown addresses keep a real 404 status.
+ * Dev-only check off: this page reads `params` and waits on purpose. No skeleton (it shifted the layout), slow
+ * navigations show the forest curtain, and unknown addresses keep a real 404 status.
  */
 export const instant = false;
 
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/cilt-tipin
   return s ? { title: t(`finder.typePage.${s.slug}.title`), alternates: localeAlternates(`/cilt-tipine-gore/${s.slug}`) } : {};
 }
 
-/** Pre-selected finder page (K-087, 5 indexed pages) with the 80–150 word type text. */
+/** Pre-selected finder page (5 indexed pages) with the 80–150 word type text. */
 export default async function SkinTypePage({ params, searchParams }: PageProps<"/[lang]/cilt-tipine-gore/[tip]">) {
   await initLocale();
   const s = getSkinType((await params).tip);

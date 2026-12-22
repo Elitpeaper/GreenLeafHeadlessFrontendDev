@@ -39,7 +39,7 @@ test("parse: invalid values are ignored, tip=hassas forces hassas, max 3 concern
   assert.equal(parseFinderParams({}, "kuru").tip, "kuru");
 });
 
-test("URL round-trip is stable (refresh / share gives the same result — §6)", () => {
+test("URL round-trip is stable (refresh / share gives the same result)", () => {
   const s = sel({ hassas: true, ihtiyac: ["parlama-gozenek", "nem"], rutin: "dengeli" });
   const qs = toFinderSearch(s);
   assert.equal(qs, "?tip=karma&hassas=1&ihtiyac=parlama-gozenek,nem&rutin=dengeli");
@@ -47,7 +47,7 @@ test("URL round-trip is stable (refresh / share gives the same result — §6)",
   assert.equal(toFinderSearch(sel({ tip: "normal", unknown: true })), "?tip=normal&bilinmiyor=1");
 });
 
-test("score table §4 Adım 3", () => {
+test("score table, step 3", () => {
   assert.equal(scoreCandidate(c({ id: "a", skinType: ["karma"] }), sel()), 13); // exact 3 + tr 10
   assert.equal(scoreCandidate(c({ id: "b", availability: "yakinda", price: null }), sel()), 1); // tum-ciltler only
   assert.equal(scoreCandidate(c({ id: "d", skinType: ["kuru"] }), sel()), null); // filtered
@@ -61,7 +61,7 @@ test("score table §4 Adım 3", () => {
   assert.equal(scoreCandidate(c({ id: "h", notForSensitive: true }), sel({ hassas: true })), null);
 });
 
-test("CILT-TESTI §4 example: karma + [parlama-gozenek, nem], sade", () => {
+test("worked example: karma + [parlama-gozenek, nem], sade", () => {
   const cands = [
     c({ id: "sbj064", skinType: ["karma"], concerns: ["parlama-gozenek"], routineStep: "temizleme", price: 300 }),
     c({ id: "other-clean", skinType: ["tum-ciltler"], routineStep: "temizleme", price: 50 }),
@@ -103,7 +103,7 @@ test("deterministic tie-break: quizPriority desc, price asc (null last), code as
   assert.equal(new Set(ids).size, ids.length);
 });
 
-test("no result (§4 Adım 6) and set suggestion (Adım 5)", () => {
+test("no result and set suggestion", () => {
   assert.equal(matchFinder([c({ id: "x", skinType: ["kuru"] })], sel()).empty, true);
   assert.equal(matchFinder([], sel()).empty, true);
   const set = c({ id: "set", isSet: true, routineStep: null, quizRoutine: "sade" });

@@ -1,6 +1,6 @@
 /**
- * K-180 blog/news data facade (server-only by convention: body_html is large; never import from "use client").
- * The ONLY module that reads data/content/blog.json (TEKNIK-TASARIM §8: @data/* only under src/lib).
+ * Blog/news data facade (server-only by convention: body_html is large; never import from "use client").
+ * The ONLY module that reads data/content/blog.json (@data/* only under src/lib).
  * Moved from src/components/blog/source.ts (Developer C); that path re-exports this module until imports switch.
  * Backend/CMS migration: keep these signatures, swap the import below for a fetch + "use cache".
  */
@@ -66,7 +66,7 @@ function sanitize(html: string): string {
 }
 
 /**
- * K-024 (no Russian text anywhere): these source covers have Russian text baked into the image, so they fall back to
+ * (no Russian text anywhere): these source covers have Russian text baked into the image, so they fall back to
  * the branded artwork until the data owner supplies a clean crop. Remove a slug once its cover.webp is replaced.
  */
 const COVERS_WITH_RU_TEXT = new Set(["klorsuz-ve-nazik-ev-temizligi", "sicak-ev-kuru-hava-cilt-bakimi"]);
@@ -75,7 +75,7 @@ type RawPost = Omit<Post, "categorySlug" | "cover" | "sourceUrl"> & { cover: Pos
 
 const posts = new Map<Locale, Post[]>();
 
-/** Posts in the current language; an untranslated post is left out (K-321). Category slugs stay Turkish (stable URLs). */
+/** Posts in the current language; an untranslated post is left out. Category slugs stay Turkish (stable URLs). */
 function loadPosts(): Post[] {
   const locale = getLocale();
   let list = posts.get(locale);

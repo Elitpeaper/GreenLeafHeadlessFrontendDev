@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Header icon group (header.md §2.4): account panel (K-017), favourites (count), cart (count, opens drawer).
+ * Header icon group: account panel, favourites (count), cart (count, opens drawer).
  * 48px targets; text labels under icons ≥ 1280px; counts are part of the accessible name and announced politely.
  */
 import Link from "@/lib/i18n/Link";

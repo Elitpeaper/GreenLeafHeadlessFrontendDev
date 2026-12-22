@@ -1,14 +1,14 @@
 /**
- * GSAP loaders (K-256). Client only, lazy chunks: never needed for first paint.
+ * GSAP loaders. Client only, lazy chunks: never needed for first paint.
  *   const { gsap } = await loadGsapCore();                              // Lenis ticker, magnets
  *   const { gsap, SplitText } = await loadGsapSplit();                  // heading reveals (fx.ts)
  *   const st = await acquireScrollTrigger(); … st.release();            // pin / scrub scenes ONLY
  *
- * K-297: ScrollTrigger is leased, never kept. While enabled it runs an endless empty requestAnimationFrame loop
+ * ScrollTrigger is leased, never kept. While enabled it runs an endless empty requestAnimationFrame loop
  * (`_rafBugFix`) plus a 250 ms sync interval: 13–27 % main-thread at 4x CPU with the mouse standing still. So it is
  * loaded only by a scene that really scrubs or pins, when that scene comes near the viewport, and the last release
  * kills every trigger and DISABLES the plugin (killAll alone keeps the rAF loop alive). The next acquire enables it.
- * Plugins are registered exactly once here. SplitText and DrawSVG ship free in gsap >= 3.13 (K-265).
+ * Plugins are registered exactly once here. SplitText and DrawSVG ship free in gsap >= 3.13.
  */
 import type { gsap as GsapCore } from "gsap";
 import type { ScrollTrigger as ScrollTriggerType } from "gsap/ScrollTrigger";

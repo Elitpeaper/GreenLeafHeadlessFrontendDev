@@ -1,9 +1,9 @@
 /* AUTO-GENERATED from docs/tasarim/tokens.json by scripts/tokens/build-tokens.mjs — do not edit. */
 
-/* Variant for the full motion layer (K-190): html[data-motion="on"] is set by the motion runtime, incl. the
-   ?motion=full preview switch. Use motion-on:hover:-translate-y-1 for movement; colour transitions need no variant (K-231). */
+/* Variant for the full motion layer: html[data-motion="on"] is set by the motion runtime, incl. the
+   ?motion=full preview switch. Use motion-on:hover:-translate-y-1 for movement; colour transitions need no variant. */
 @custom-variant motion-on (&:where(html[data-motion="on"] *));
-/* K-264: the site's own motion tier is the single source, not the OS media query. motion-safe / motion-reduce follow
+/* The site's own motion tier is the single source, not the OS media query. motion-safe / motion-reduce follow
    html[data-motion] (set by the boot script from the visitor's "Hareketi azalt" choice), so an OS "reduce" setting no
    longer switches hover movement off on its own. */
 @custom-variant motion-safe (&:where(html[data-motion="on"] *));
@@ -295,7 +295,7 @@
   }
 }
 
-/* v1.2 gradient + surface-mode utilities (K-186/K-188); v1.3 text-stroke-* / color-block-* (K-234/K-236). */
+/* v1.2 gradient + surface-mode utilities; v1.3 text-stroke-* / color-block-*. */
 @utility bg-gradient-gold-foil {
   background-image: var(--gradient-gold-foil);
 }

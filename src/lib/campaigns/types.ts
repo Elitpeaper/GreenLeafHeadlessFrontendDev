@@ -1,14 +1,14 @@
 /**
- * Campaign contract (K-348, K-349, K-359, K-373). Field names follow the ui-tasarimci brief
- * (docs/tasarim/briefler/ana-sayfa-v3.md §6); `audience: "greenleaf"` and `placements` are additions for S-074(a) and
+ * Campaign contract. Field names follow the ui-tasarimci brief; `audience: "greenleaf"` and `placements` are additions
+ * for the Greenleaf membership level and
  * non-home slots. Source today: `data/content/campaigns.{tr,en,ru}.json` (same ids/dates in every language, enforced by
- * test), read on the server via `src/lib/campaigns/index.ts` (G-030). Later: Medusa Promotions (+ customer groups) or
+ * test), read on the server via `src/lib/campaigns/index.ts`. Later: Medusa Promotions (+ customer groups) or
  * Shopify discounts (+ customer segments) — only the adapter changes. Display only: nothing is applied in the cart while
- * checkout is closed. Spec: docs/teknik/UYELIK-TEKNIK-TASARIM.md §7.
+ * checkout is closed.
  */
 import type { IsoDateTime, MembershipLevel } from "@/lib/account/types";
 
-/** all = everyone · members = signed-in site members · greenleaf = franchise-approved Greenleaf members (S-074a). */
+/** all = everyone · members = signed-in site members · greenleaf = franchise-approved Greenleaf members. */
 export type CampaignAudience = "all" | "members" | "greenleaf";
 
 export type CampaignPlacement = "home" | "mega" | "announcement" | "account" | "listing";
@@ -19,7 +19,7 @@ export type CampaignTarget =
   | { kind: "collection"; key: string };
 
 export interface CampaignMedia {
-  /** Official or licensed image (K-102): stock-images.json slot key or /public path. */
+  /** Official or licensed image: stock-images.json slot key or /public path. */
   src: string;
   alt: string;
   focal?: [number, number];
@@ -46,7 +46,7 @@ export interface CampaignDef {
   teaser?: string;
   media: CampaignMedia | null;
   theme?: "brand" | "lime" | "blue" | "gold";
-  /** Internal path; empty or "#" is a validation error (K-182). */
+  /** Internal path; empty or "#" is a validation error. */
   cta: { label: string; href: string };
   target?: CampaignTarget;
   /** Only when endsAt is real and ≤ 14 days remain. */

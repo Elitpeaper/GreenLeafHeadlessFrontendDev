@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("favorites.title"), robots: { index: false, follow: true }, alternates: localeAlternates("/favoriler") };
 }
 
-/** /favoriler (K-033): device-local favourites; products are fetched fresh from /api/urunler. */
+/** /favoriler: device-local favourites; products are fetched fresh from /api/urunler. */
 export default async function FavoritesPage() {
   await initLocale();
   return (

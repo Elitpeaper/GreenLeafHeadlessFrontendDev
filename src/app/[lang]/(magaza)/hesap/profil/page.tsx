@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("member.nav.profil"), robots: { index: false, follow: false }, alternates: localeAlternates("/hesap/profil") };
 }
 
-/** /hesap/profil (K-370 §5.1): signed-in members only; the client section redirects guests to /giris. */
+/** /hesap/profil: signed-in members only; the client section redirects guests to /giris. */
 export default async function Page() {
   await initLocale();
   if (!ACCOUNT_ENABLED) notFound();

@@ -2,7 +2,7 @@
 
 /**
  * Frame of the signed-in area (/hesap/*): guest -> /giris?donus=…, unknown -> skeleton of the same height (no CLS),
- * member -> section nav (sticky list on desktop, chip row on phones) + the page body. K-370 §5.2.
+ * member -> section nav (sticky list on desktop, chip row on phones) + the page body.
  */
 import { useRouter } from "next/navigation";
 import Link from "@/lib/i18n/Link";

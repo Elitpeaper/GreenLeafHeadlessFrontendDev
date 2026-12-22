@@ -3,11 +3,11 @@ import type { ReactNode } from "react";
 import { cssVars } from "@/lib/css";
 
 /**
- * Shared section primitives (Developer B). Every themable piece reads ONLY accent/stripe vars (K-072) so a
+ * Shared section primitives (Developer B). Every themable piece reads ONLY accent/stripe vars so a
  * RecolorZone or a data-theme scope can repaint it; text stays ink.
  */
 
-/** tasarim-kurallari §9.1 "inline" stripe: 56 px, 4/3/3, green → lime → blue (accent stripe vars). */
+/** tasarim-kurallari "inline" stripe: 56 px, 4/3/3, green → lime → blue (accent stripe vars). */
 export function InlineStripe({ className = "", center = false }: { className?: string; center?: boolean }) {
   return (
     <span aria-hidden="true" data-motion="M-5" className={`flex w-14 flex-col gap-[3px] ${center ? "mx-auto" : ""} ${className}`}>
@@ -18,7 +18,7 @@ export function InlineStripe({ className = "", center = false }: { className?: s
   );
 }
 
-/** §9.1 "signature" stripe (10/6/8, 4 px gap), full width. Max one per viewport. */
+/** "signature" stripe (10/6/8, 4 px gap), full width. Max one per viewport. */
 export function SignatureStripe({ className = "", motion = "M-5" }: { className?: string; motion?: string }) {
   return (
     <div aria-hidden="true" data-motion={motion} className={`grid gap-1 ${className}`}>

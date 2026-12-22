@@ -7,7 +7,7 @@ import { ForestPanel, creamCtaClass, creamCtaStyle, ghostOnForestClass } from ".
 import { ComingSoonIllustration, type IllustrationKind } from "./ComingSoonIllustration";
 
 /**
- * K-181 full-page "Çok yakında" state for anything that is not ready (legal texts, unbuilt sections, empty blog…).
+ * Full-page "Çok yakında" state for anything that is not ready (legal texts, unbuilt sections, empty blog…).
  * Server component; renders INSIDE the page's chrome (StoreChrome comes from the route layout).
  *
  *   <ComingSoonPage title="KVKK aydınlatma metni" illustration="document" />
@@ -15,7 +15,7 @@ import { ComingSoonIllustration, type IllustrationKind } from "./ComingSoonIllus
  *
  * Defaults: body = comingSoon.body, primary CTA = "Alışverişe devam et" → /koleksiyon/turkiyede-satista,
  * secondary = "Ana sayfa" → /. `as="h2"` when the page already has an h1. `children` render under the CTAs.
- * Never put internal notes (draft, expert review, preview…) in title/body — K-181.
+ * Never put internal notes (draft, expert review, preview…) in title/body.
  */
 export type ComingSoonPageProps = {
   title: string;

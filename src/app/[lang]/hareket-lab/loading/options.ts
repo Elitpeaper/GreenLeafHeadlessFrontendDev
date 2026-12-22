@@ -1,4 +1,4 @@
-/** K-287 loading options: one source for the lab pages (the plan doc mirrors these numbers). */
+/** Loading options: one source for the lab pages (the plan doc mirrors these numbers). */
 export const OPTION_IDS = ["a", "b", "c", "d"] as const;
 export type OptionId = (typeof OPTION_IDS)[number];
 
@@ -11,7 +11,7 @@ export interface LoadingOption {
   minMs: number;
   capMs: number;
   exitMs: number;
-  /** Transition indicator appears only if navigation is slower than this (K-192). */
+  /** Transition indicator appears only if navigation is slower than this. */
   transitionDelayMs: number;
   gsap: string;
 }

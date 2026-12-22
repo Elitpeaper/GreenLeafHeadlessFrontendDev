@@ -18,9 +18,9 @@ import { Gallery } from "./Gallery";
 const COSMETIC_ROOTS = new Set(["cilt-bakimi", "makyaj", "sac-bakimi", "vucut-bakimi", "setler"]);
 
 /**
- * Product detail (wireframe/urun-detay.md; premium variant premium-theme.md §5.2, K-092).
+ * Product detail (premium variant).
  * Theme only dresses the top block surfaces; buy-box order, price badge, PV and CTA are invariant.
- * Hover-recolor: none on this page (K-093).
+ * Hover-recolor: none on this page.
  */
 export function ProductView({ product: p, related, inPremiumCollection }: { product: ProductDetail; related: ProductSummary[]; inPremiumCollection: string | null }) {
   const premium = p.theme === "premium-gold";
@@ -170,7 +170,7 @@ export function ProductView({ product: p, related, inPremiumCollection }: { prod
           </div>
         </div>
 
-        {/* 3 Certificates — only documents with a PDF (K-058) */}
+        {/* 3 Certificates — only documents with a PDF */}
         {p.certificates.some((c) => c.pdf) && (
           <section aria-labelledby="pdp-certs" className="mx-auto max-w-page px-gutter pt-section-tight">
             <h2 id="pdp-certs" className="text-2xl">

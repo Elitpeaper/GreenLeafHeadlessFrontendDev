@@ -8,8 +8,8 @@ import { isPagePassive } from "@/config/page-status";
 import { site } from "@/config/site";
 
 /**
- * K-313 contact block (moved from /hakkimizda to /hakkimizda/biz-kimiz, K-315): cards go live once site.ts holds real
- * details, else "Çok yakında" (K-182), next to a forest help card. No contact form (K-018).
+ * Contact block (moved from /hakkimizda to /hakkimizda/biz-kimiz): cards go live once site.ts holds real
+ * details, else "Çok yakında", next to a forest help card. No contact form.
  */
 export function ContactSection() {
   const contact = [

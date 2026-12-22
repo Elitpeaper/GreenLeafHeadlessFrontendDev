@@ -5,7 +5,7 @@ import { getProduct, type ProductSummary } from "@/lib/products";
 
 /**
  * GET /api/urunler?lang=tr|en|ru&slug=a,b,c -> ProductSummary[] (in request order, unknown slugs skipped). Max 60 per request.
- * Used by /favoriler (device-local favourites store slugs only, K-033).
+ * Used by /favoriler (device-local favourites store slugs only).
  */
 export async function GET(request: NextRequest) {
   const slugs = (request.nextUrl.searchParams.get("slug") ?? "")

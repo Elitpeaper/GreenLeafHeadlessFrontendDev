@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from "react";
 import { motionTier, onMotionTier, setMotionChoice } from "@/lib/motion/preference";
 
 /**
- * "Hareketi azalt" switch (K-264). The site opens with full motion whatever the OS setting; this visible control lets a
+ * "Hareketi azalt" switch. The site opens with full motion whatever the OS setting; this visible control lets a
  * visitor choose the gentle tier, saved in localStorage (gl-motion) and applied live (CSS, runtime, Lenis, GSAP all
  * follow html[data-motion]). Labels come from the server component that renders it (Footer).
  *   <MotionToggle label={t("motion.toggle.label")} hint={t("motion.toggle.hint")} />

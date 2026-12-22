@@ -9,7 +9,7 @@ import type { OpeningData, OpeningImage } from "@/lib/opening";
 import type { ProductSummary } from "@/lib/products";
 
 /**
- * Opening trailer markup (K-377, docs/tasarim/briefler/acilis-fragmani.md). Server component: every scene S0–S7 is in
+ * Opening trailer markup. Server component: every scene S0–S7 is in
  * the first HTML, in reading order. Two CSS layouts (opening.css):
  *  - film   (html[data-motion="on"]): one sticky/fixed stage, scenes stacked; S2 is the resting first frame,
  *           S3–S7 wait at opacity 0 for the GSAP timeline (timeline.ts). Never hidden from assistive tech.
@@ -22,7 +22,7 @@ export type OpeningCounts = { products: number; categories: number; brands: numb
 
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
 
-/* Paper leaf: same cut as the K-308 curtain (viewBox -50 -170 100 180, stem at the origin). */
+/* Paper leaf: same cut as the curtain (viewBox -50 -170 100 180, stem at the origin). */
 const PAPER = "M0 0 C 40 -30 46 -110 0 -160 C -46 -110 -40 -30 0 0 Z";
 const FILL = ["var(--color-brand-green)", "var(--color-brand-lime)", "var(--color-brand-blue)"] as const;
 /** Resting frame of the 14 leaves (% of the stage), around the edges so the centre stays free for the logo. */
@@ -43,11 +43,24 @@ const LEAVES: Array<[x: number, y: number, r: number, w: number, c: 0 | 1 | 2]> 
   [79, 27, 50, 5, 1],
 ];
 
-/** Packshot arc (S6): positions on an upper half-ellipse around the closing title. */
-function arc(i: number, n: number, rx: number, ry: number, cy: number) {
-  const a = Math.PI * (1.08 + (0.84 * (n === 1 ? 0.5 : i / (n - 1))));
-  return { x: 50 + rx * Math.cos(a), y: cy + ry * Math.sin(a) };
-}
+/**
+ * Rainforest spots (S6): where each packshot lives around the closing title.
+ *  hang  = swings on a vine from the top edge (y = product centre)
+ *  water = drops into the warm pool and sits half under the surface, steam rising
+ *  perch = lands on a rock or ledge
+ * x / y are percentages of the stage; mx / my the phone spot (only the first four play there).
+ */
+type Spot = { place: "hang" | "water" | "perch"; x: number; y: number; mx: number; my: number; r: number };
+const SPOTS: Spot[] = [
+  { place: "hang", x: 66, y: 30, mx: 74, my: 27, r: 6 },
+  { place: "water", x: 14, y: 81, mx: 24, my: 82, r: -5 },
+  { place: "perch", x: 22, y: 58, mx: 78, my: 76, r: -8 },
+  { place: "hang", x: 86, y: 22, mx: 24, my: 24, r: -5 },
+  { place: "water", x: 34, y: 87, mx: 0, my: 0, r: 7 },
+  { place: "hang", x: 77, y: 44, mx: 0, my: 0, r: 4 },
+  { place: "perch", x: 91, y: 80, mx: 0, my: 0, r: 9 },
+  { place: "water", x: 53, y: 90, mx: 0, my: 0, r: -4 },
+];
 
 const optimised = (src: string) => `/_next/image?url=${encodeURIComponent(src)}&w=1920&q=75`;
 
@@ -67,7 +80,7 @@ export function OpeningScenes({
   const fmt = new Intl.NumberFormat(INTL_TAGS[getLocale()]);
   const Title = mode === "pin" ? "h1" : "h2";
   const Sub = mode === "pin" ? "h2" : "h3";
-  const packs = products.filter((p) => p.image).slice(0, 8);
+  const packs = products.filter((p) => p.image).slice(0, SPOTS.length);
   const stats = (
     [
       ["products", counts.products, data.stats.products],
@@ -172,7 +185,7 @@ export function OpeningScenes({
         <JourneyWord id={`${headingId}-d`} part="destination" word={data.journey.destination} photo={data.journey.destinationPhoto} />
       </div>
 
-      {/* S4 scale: three numbers from the data (same source as the counter band, K-358) */}
+      {/* S4 scale: three numbers from the data (same source as the counter band) */}
       <div data-op-scene="s4">
         <p className="sr-only">{statSentence}</p>
         {stats.map(([key, value, label]) => (
@@ -217,20 +230,46 @@ export function OpeningScenes({
         </div>
       </div>
 
-      {/* S6 products fall like leaves into an arc + "TÜRKİYE'DE / AÇILDI." */}
+      {/* S6 the products arrive in a rainforest: some swing on vines, some drop into the warm pool, some land on rocks */}
       <div data-op-scene="s6">
+        {data.jungle && (
+          <div data-op="jungle" aria-hidden="true">
+            {/* src is attached when the film is built: the photo never competes with the first paint */}
+            {/* eslint-disable-next-line @next/next/no-img-element -- deferred on purpose; the src already goes through the image optimiser */}
+            <img data-src={optimised(data.jungle.src)} alt="" decoding="async" draggable={false} />
+            <span className="op-jungle-shade" />
+          </div>
+        )}
         <ul data-op-packs="" aria-hidden="true">
           {packs.map((p, i) => {
-            const d = arc(i, packs.length, 40, 34, 58);
-            const m = arc(i, Math.min(4, packs.length), 38, 24, 46);
+            const s = SPOTS[i]!;
             return (
               <li
                 key={p.id}
                 data-op-pack=""
+                data-op-place={s.place}
                 data-op-mobile={i < 4 ? "" : undefined}
-                style={vars({ "--x": `${d.x.toFixed(1)}%`, "--y": `${d.y.toFixed(1)}%`, "--mx": `${m.x.toFixed(1)}%`, "--my": `${m.y.toFixed(1)}%`, "--r": `${(i % 2 ? 1 : -1) * (4 + (i % 3) * 3)}deg` })}
+                style={vars({ "--x": `${s.x}%`, "--y": `${s.y}%`, "--yy": s.y, "--mx": `${s.mx}%`, "--my": `${s.my}%`, "--myy": s.my, "--r": `${s.r}deg`, "--i": i })}
               >
-                <Image src={p.image!.src} alt="" fill sizes="(min-width: 1024px) 150px, 96px" fetchPriority="low" draggable={false} />
+                <span data-op-swing="">
+                  {s.place === "hang" && <span data-op-vine="" />}
+                  <span data-op-body="">
+                    <Image src={p.image!.src} alt="" fill sizes="(min-width: 1024px) 150px, 96px" fetchPriority="low" draggable={false} />
+                  </span>
+                  {s.place === "water" && (
+                    <>
+                      <svg data-op-ripple="" viewBox="0 0 200 60" aria-hidden="true" focusable="false">
+                        <ellipse cx="100" cy="30" rx="60" ry="9" />
+                        <ellipse cx="100" cy="30" rx="88" ry="15" />
+                      </svg>
+                      <svg data-op-steam="" viewBox="0 0 120 160" aria-hidden="true" focusable="false">
+                        <path d="M30 150c-14-22 14-34 0-58s14-38 4-62" />
+                        <path d="M62 152c-14-24 16-38 2-64s12-40 4-70" />
+                        <path d="M92 150c-12-20 12-32 0-54s12-34 4-58" />
+                      </svg>
+                    </>
+                  )}
+                </span>
               </li>
             );
           })}

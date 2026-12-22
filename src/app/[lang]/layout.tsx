@@ -19,7 +19,7 @@ import "../globals.css";
 // Site-wide defaults; pages override. Final copy + canonical strategy: seo-uzmani (src/lib/seo/).
 const title = "Greenleaf Türkiye";
 
-/** One prerendered tree per language (K-321). Turkish is served without its prefix through a next.config rewrite. */
+/** One prerendered tree per language. Turkish is served without its prefix through a next.config rewrite. */
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
 }
@@ -54,10 +54,10 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const locale = await initLocale();
   return (
     // data-scroll-behavior: Next turns the CSS smooth scroll (globals.css) off during route changes only with this flag;
-    // without it every client navigation glided back to the top (K-335: Lenis off, so the rule now applies on desktop too)
+    // without it every client navigation glided back to the top (Lenis off, so the rule now applies on desktop too)
     <html lang={locale} className={`${fontVariables} antialiased`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        {/* Applies ?font= before first paint (K-042 preview comparison). */}
+        {/* Applies ?font= before first paint (preview comparison). */}
         <InlineScript html={fontBootScript} />
       </head>
       <body className="min-h-dvh bg-surface font-sans text-ink">

@@ -8,7 +8,7 @@ export interface FaqEntry {
 }
 
 /**
- * FAQ accordion (native details/summary: keyboard + no JS). 56 px headers (pv-explainer.md §2.6).
+ * FAQ accordion (native details/summary: keyboard + no JS). 56 px headers.
  * Shared by /uye-ol and /pv-nedir. Structured data: seo-uzmani.
  */
 export function Faq({ id, title, items }: { id: string; title: string; items: FaqEntry[] }) {

@@ -1,8 +1,8 @@
 /*
- * K-305 price ticket (card + PDP). The member price is the hero: a green-700 "ticket" with notched sides and a
+ * Price ticket (card + PDP). The member price is the hero: a green-700 "ticket" with notched sides and a
  * perforated divider, white type (green-700/white 5.35, darker end of the gradient higher). The list price sits on a
- * quiet line above it with the PV chip. Rules kept: two labelled prices, no strike-through, no percentage or savings
- * (K-036), member badge green + white (K-072 invariant), prices only on light surfaces.
+ * quiet line above it with the PV chip. Rules kept: two labelled prices, no strike-through, no percentage or savings,
+ * member badge green + white (invariant), prices only on light surfaces.
  */
 .gl-ticket {
   --notch: 7px;

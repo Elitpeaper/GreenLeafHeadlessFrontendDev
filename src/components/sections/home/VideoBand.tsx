@@ -14,7 +14,7 @@ interface VideoSlot {
 const slot = (videos as unknown as { slots: Record<string, VideoSlot> }).slots[home.video.manifestKey];
 
 /**
- * "Video bandı" (K-348, K-357; ana-sayfa-v3 §4) under Vitrin 1: full-width muted loop with a forest-950 scrim behind the
+ * "Video bandı" (ana-sayfa-v3) under Vitrin 1: full-width muted loop with a forest-950 scrim behind the
  * text (worst-case contrast 5.85:1), one eyebrow + 2-line heading + one cream CTA. No price, no product card, no controls.
  * The video is decorative (aria-hidden); the heading carries the meaning. Manifest: data/content/stock-videos.json.
  */

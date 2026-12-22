@@ -1,6 +1,6 @@
 "use client";
 
-/** Keşfet panel body (K-266, header-arama-kategori.md §4): 4 nav groups from getSiteNav() + photo tile. Lazy-loaded. */
+/** Keşfet panel body: 4 nav groups from getSiteNav() + photo tile. Lazy-loaded. */
 import Image from "next/image";
 import Link from "@/lib/i18n/Link";
 import { ArrowRight } from "@/components/ui/lucide";

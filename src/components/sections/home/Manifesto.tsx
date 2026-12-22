@@ -5,7 +5,7 @@ import { REASONS } from "../WhyGreenleaf";
 import { InlineStripe } from "../parts";
 
 /**
- * Brand message + "Neden Greenleaf" (brief §6, wireframe §8). Comfortaa quote (≤ one accent cluster per section),
+ * Brand message + "Neden Greenleaf". Comfortaa quote (≤ one accent cluster per section),
  * faint giant leaf silhouette behind (6 %). Reasons reuse the approved /yakinda copy (no medical/income claims).
  * Motion: M-15 words (once), M-16 icon draw.
  */

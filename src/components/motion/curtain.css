@@ -1,5 +1,5 @@
 /*
- * K-308 forest curtain loader (ForestCurtain.tsx). States on <html>:
+ * Forest curtain loader (ForestCurtain.tsx). States on <html>:
  *   [data-splash]       first full load of the session (boot script): covers from the first paint, lifts at 1150 ms
  *                       (pure CSS, no JS gate: it always leaves). Runtime removes the attribute afterwards.
  *   [data-nav-pending]  client navigation slower than the threshold: the curtain rises from below.

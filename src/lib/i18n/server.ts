@@ -1,4 +1,4 @@
-/** Server-only entry points of the locale layer (K-321). See runtime.server.ts for how the locale travels. */
+/** Server-only entry points of the locale layer. See runtime.server.ts for how the locale travels. */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { lang } from "next/root-params";

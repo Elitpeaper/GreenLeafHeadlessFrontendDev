@@ -1,7 +1,7 @@
 /**
  * Motion vocabulary. Developers mark elements with data-motion="<id>" (point id from the design docs or a
  * primitive name) and data-motion-part="<part>"; MotionRuntime + motion.css do the rest.
- * Spec per id: docs/tasarim/hareket.md §5–§8. No imports (node:test loads this file directly).
+ * Spec per id: No imports (node:test loads this file directly).
  */
 
 /** Reusable behaviours. Each one is implemented in motion.css (and, where noted, in the runtime). */
@@ -23,7 +23,7 @@ export const MOTION_PRIMITIVES = [
   "ticker",
   // on load / on display (pure CSS)
   "hero",
-  // K-233 home hero 100vh: logo rolls in, title fades in
+  // Home hero 100vh: logo rolls in, title fades in
   "hero-intro",
   "band-first",
   "band-show",
@@ -39,7 +39,7 @@ export const MOTION_PRIMITIVES = [
   "skeleton",
   // scroll-linked (pure CSS, scroll-driven animations)
   "parallax",
-  // K-234 maximalist layers: depth drift while the section crosses the viewport
+  // Maximalist layers: depth drift while the section crosses the viewport
   "drift",
   // hover / focus / state (pure CSS)
   "lift",
@@ -77,7 +77,7 @@ export type MotionPrimitive = (typeof MOTION_PRIMITIVES)[number];
  * "helper" = developer calls a function from @/lib/motion (railScroll / motionExit).
  */
 export const MOTION_POINTS = {
-  // Home (briefler/ana-sayfa.md)
+  // Home
   "M-1": "band-first",
   "M-2": "hero",
   "M-3": "float",
@@ -101,9 +101,9 @@ export const MOTION_POINTS = {
   "M-21": "lift",
   "M-22": "parallax",
   "M-23": "marquee",
-  // K-233 home hero entrance (replaces M-2 on the 100vh hero)
+  // Home hero entrance (replaces M-2 on the 100vh hero)
   "M-24": "hero-intro",
-  // Header (bilesenler/header.md §8)
+  // Header
   H1: "band-first",
   H2: "morph",
   H3: "focus-ring",
@@ -114,7 +114,7 @@ export const MOTION_POINTS = {
   H8: "leaf-glint",
   H9: "recolor",
   H10: "helper",
-  // Footer (bilesenler/footer.md §7)
+  // Footer
   F1: "band",
   F2: "sway",
   F3: "underline",
@@ -142,7 +142,7 @@ export const MOTION_PARTS = [
   "logo",
   // hero intro collage layers (H-4)
   "layer",
-  // collage (K-234)
+  // collage
   "piece",
   // flow / ticker (M-18, M-19)
   "chip",

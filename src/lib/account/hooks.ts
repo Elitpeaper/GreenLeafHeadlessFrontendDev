@@ -1,6 +1,6 @@
 "use client";
 
-/** Screen hooks of the account facade (K-370 §3.1, §5.2). Import from "@/lib/account/hooks" in client components. */
+/** Screen hooks of the account facade. Import from "@/lib/account/hooks" in client components. */
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useLocale } from "@/lib/i18n/client";

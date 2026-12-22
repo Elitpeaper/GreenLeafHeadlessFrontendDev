@@ -4,7 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 
 /**
- * K-295: render `children` only while the media query matches (after hydration). Decor that CSS hides on most viewports
+ * Render `children` only while the media query matches (after hydration). Decor that CSS hides on most viewports
  * (`hidden xl:block`) or a layout variant that only exists on some devices then costs no DOM elsewhere. The first HTML
  * carries nothing for it; do not use it for anything LCP, in-flow (shifts layout) or needed without JS.
  * `sync`: mount inside the query's change event with flushSync, so the content exists before sibling change listeners
@@ -34,7 +34,7 @@ export function MountWhen({ query, sync = false, children }: { query: string; sy
 }
 
 /**
- * K-295: render `children` after the page has loaded and the browser is idle (never inside the LCP window). For the lower
+ * Render `children` after the page has loaded and the browser is idle (never inside the LCP window). For the lower
  * half of a card grid / rail: the first cards are in the first HTML, the rest follow. Not for the top of the page.
  */
 export function IdleMount({ children }: { children: ReactNode }) {

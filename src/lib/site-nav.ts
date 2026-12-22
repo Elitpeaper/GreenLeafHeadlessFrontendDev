@@ -1,5 +1,5 @@
 /**
- * K-266 resolver for src/config/site-nav.ts. Server-only (reads the catalog for collections and ui-text for labels).
+ * Resolver for src/config/site-nav.ts. Server-only (reads the catalog for collections and ui-text for labels).
  * The result is plain JSON — pass it as a prop to client components (mobile drawer, Keşfet panel); never import
  * this file from a "use client" module.
  *
@@ -18,9 +18,9 @@ export interface SiteNavItem {
   /** Stable React key. */
   id: string;
   label: string;
-  /** null = external link not supplied yet, or a switched-off page (K-314): render passive + "Çok yakında". */
+  /** null = external link not supplied yet, or a switched-off page: render passive + "Çok yakında". */
   href: string | null;
-  /** Show the "Çok yakında" badge (K-181). Internal links still navigate (the page shows its coming-soon state). */
+  /** Show the "Çok yakında" badge. Internal links still navigate (the page shows its coming-soon state). */
   soon: boolean;
   /** Open in a new tab with rel="noopener" and the ↗ icon. */
   external: boolean;
@@ -47,7 +47,7 @@ export async function getSiteNav(): Promise<SiteNavGroup[]> {
       items.push({ id: d.labelKey, label: t(d.labelKey), href: d.href, soon: d.href === null, external: true });
     } else {
       let soon = typeof d.soon === "function" ? d.soon() : (d.soon ?? false);
-      // K-099: the business section is live when plan data OR visible business-news items exist (kept here: config/ must stay node:test loadable).
+      // The business section is live when plan data OR visible business-news items exist (kept here: config/ must stay node:test loadable).
       if (d.labelKey === "siteNav.business" && getBusinessNews() !== null) soon = false;
       const passive = isPagePassive(d.href);
       if (passive) soon = true;

@@ -1,4 +1,4 @@
-/** Breadcrumb (kategori.md §1). Desktop: full trail; mobile: only "‹ parent". JSON-LD belongs to seo-uzmani. */
+/** Breadcrumb. Desktop: full trail; mobile: only "‹ parent". JSON-LD belongs to seo-uzmani. */
 import Link from "@/lib/i18n/Link";
 import { ChevronLeft, ChevronRight } from "@/components/ui/lucide";
 import { t } from "@/lib/ui-text";

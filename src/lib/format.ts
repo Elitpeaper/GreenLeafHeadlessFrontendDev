@@ -1,7 +1,7 @@
 /**
  * Display formatters (server + client, language-aware; render-time only unless `locale` is passed).
- * K-059: "₺1.299,90"; whole amounts without kuruş: "₺1.300". No rounding of the source value (K-013).
- * Prices are TRY in every language; only the notation changes: EN "₺1,299.90", RU "1 299,90 ₺" (K-321).
+ * "₺1.299,90"; whole amounts without kuruş: "₺1.300". No rounding of the source value.
+ * Prices are TRY in every language; only the notation changes: EN "₺1,299.90", RU "1 299,90 ₺".
  */
 import { getLocale } from "#i18n-runtime";
 import { INTL_TAGS, type Locale } from "./i18n/config.ts";
@@ -34,5 +34,5 @@ export function formatPrice(value: number, locale: Locale = getLocale()): string
 /** "0,5" (EN "0.5") */
 export const formatPv = (value: number, locale: Locale = getLocale()) => formatter(locale, "pv").format(value);
 
-/** "PV 0,5" (K-098). Callers must not render anything when pv is null. */
+/** "PV 0,5". Callers must not render anything when pv is null. */
 export const formatPvLabel = (value: number, locale: Locale = getLocale()) => `PV ${formatPv(value, locale)}`;

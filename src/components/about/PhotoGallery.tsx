@@ -29,8 +29,8 @@ const navBtn =
   "grid size-12 place-items-center rounded-full bg-cream-50 text-forest-900 shadow-cta-cream transition-[opacity,background-color] duration-250 hover:bg-white";
 
 /**
- * K-315 photo gallery: category chips (only with ≥ 2 categories), bento grid, full-screen viewer on the shared modal
- * layer (focus trap, Esc, focus return) with Swiper for swipe / arrows / keyboard (K-256, lazy chunk).
+ * Photo gallery: category chips (only with ≥ 2 categories), bento grid, full-screen viewer on the shared modal
+ * layer (focus trap, Esc, focus return) with Swiper for swipe / arrows / keyboard (lazy chunk).
  * Before Swiper arrives the viewer is a native scroll-snap strip, so every photo stays reachable.
  */
 export function PhotoGallery({ items, labels }: { items: GalleryItem[]; labels: GalleryLabels }) {

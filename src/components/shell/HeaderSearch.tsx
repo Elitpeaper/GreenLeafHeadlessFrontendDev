@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Desktop search capsule (K-268, K-290): [scope | input | Ara]. There is no "Kategoriler" cap any more:
+ * Desktop search capsule: [scope | input | Ara]. There is no "Kategoriler" cap any more:
  * focusing / clicking the input opens the mega menu directly (roots + sub-categories + featured, as a category shortcut).
  * Typing 2+ characters swaps it for the instant results panel; Esc / outside click / leaving by Tab closes it.
  * Owns the shared scope state: default = "Tüm ürünler", on /kategori/{kok}[/…] it is that root (resets when leaving).

@@ -1,4 +1,4 @@
-// Step 4e: quiz tags (K-056). Derives skinType[] / concerns[] / routineStep with deterministic keyword rules (skin-tag-rules.mjs),
+// Step 4e: quiz tags. Derives skinType[] / concerns[] / routineStep with deterministic keyword rules (skin-tag-rules.mjs),
 // writes the editorial layer data/content/skin-tags.json (EL-style, key = product id), then merges it onto final.json (input of step 5).
 // Entries with "locked": true in skin-tags.json are never regenerated (manual/editor corrections win). Idempotent, no network.
 import path from 'node:path';

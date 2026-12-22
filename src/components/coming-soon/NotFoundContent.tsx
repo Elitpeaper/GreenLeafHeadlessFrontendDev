@@ -8,7 +8,7 @@ import { getCategoryTree } from "@/lib/products";
 import { t } from "@/lib/ui-text";
 
 /**
- * 404 body (SAYFA-HARITASI §2.5): short message, search box, 4 root categories, "Ana sayfaya dön". Chrome-free: the
+ * 404 body: short message, search box, 4 root categories, "Ana sayfaya dön". Chrome-free: the
  * root src/app/not-found.tsx wraps it in StoreChrome, src/app/(magaza)/not-found.tsx renders it inside the store layout.
  */
 export async function NotFoundContent() {

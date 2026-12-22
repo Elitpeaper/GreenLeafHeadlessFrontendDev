@@ -1,14 +1,14 @@
 "use client";
 
 /**
- * The single "Sepete ekle" CTA (K-030). Render ONLY for product.sellable === true.
+ * The single "Sepete ekle" CTA. Render ONLY for product.sellable === true.
  *   <AddToCartButton code={p.code} name={p.name} />                 // full width, 48px
  *   <AddToCartButton code name size="lg" qty={n} />                  // PDP: 56px
- *   <AddToCartButton code name variant="quick" />                    // ProductCard (K-174, K-296): round bag button
+ *   <AddToCartButton code name variant="quick" />                    // ProductCard: round bag button
  *                                                                       on the image, always visible; turns and opens into
  *                                                                       a "Sepete ekle" pill on card hover / keyboard focus
  * Adds, opens the drawer (useAddToCart) and flips to "Eklendi ✓" for 1.2s (motion hook data-state="added").
- * Primary button colour is invariant green-700 (K-072) — never themed.
+ * Primary button colour is invariant green-700 — never themed.
  * `cardResponsive` is kept for API compatibility (label follows the @container/card width).
  */
 import { useEffect, useRef, useState } from "react";
@@ -53,11 +53,11 @@ export function AddToCartButton({
   const aria = name ? t("product.card.addToCartAria", { ad: name }) : undefined;
 
   if (variant === "quick") {
-    // K-272 / K-296: the round bag button turns and opens into a labelled "Sepete ekle" pill on card hover / keyboard
+    // The round bag button turns and opens into a labelled "Sepete ekle" pill on card hover / keyboard
     // focus / after adding. The pill is a SIBLING behind the button: a clip window ([data-qa-pill]) whose inner pill
-    // slides out from under the button — transform + opacity only (motion.css "K-272 / K-296 quick add").
+    // slides out from under the button — transform + opacity only (motion.css " / quick add").
     // The button comes FIRST so the focus state reaches the pill with a sibling selector (no :has()).
-    // K-296 fix: the caller's `absolute` used to be missed (the regex had `s` instead of `\s`), so `relative` won and the
+    // Fix: the caller's `absolute` used to be missed (the regex had `s` instead of `\s`), so `relative` won and the
     // button fell out of its corner into the top-left of the card.
     return (
       <span data-qa="" data-state={added ? "added" : "idle"} className={`${POSITIONED.test(className) ? "" : "relative"} z-10 inline-flex ${className}`}>

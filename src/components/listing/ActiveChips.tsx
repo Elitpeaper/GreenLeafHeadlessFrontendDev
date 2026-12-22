@@ -1,4 +1,4 @@
-/** Selected filter chips + "Filtreleri temizle" (kategori.md §5e). Each chip is a link that removes that filter. */
+/** Selected filter chips + "Filtreleri temizle". Each chip is a link that removes that filter. */
 import Link from "@/lib/i18n/Link";
 import { X } from "@/components/ui/lucide";
 import { formatPrice } from "@/lib/format";

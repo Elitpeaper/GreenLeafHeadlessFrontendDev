@@ -17,7 +17,7 @@ export interface LegalText {
 }
 
 /**
- * K-311 legal page template (SAYFA-HARITASI §2.4): sticky side nav with every legal page (current marked, pages without a
+ * Legal page template: sticky side nav with every legal page (current marked, pages without a
  * text carry "Çok yakında"), then either the document (title, last updated, table of contents, numbered sections) or the
  * page's coming-soon panel passed as children. A help card links to /sss. Server component.
  */

@@ -1,12 +1,12 @@
 import { getBrands, getCategories, getProducts } from "@/lib/products";
 
-/** Real catalog numbers for the home page (K-358): counter band and the opening trailer share this one function. */
+/** Real catalog numbers for the home page: counter band and the opening trailer share this one function. */
 export interface HomeCounts {
   /** Sellable in Turkey. */
   trProducts: number;
   /** Every listed product. */
   products: number;
-  /** Sub-categories that have at least one product (empty nodes are hidden, BILGI-MIMARISI §1.3). */
+  /** Sub-categories that have at least one product (empty nodes are hidden). */
   categories: number;
   /** Brands that have at least one product. */
   brands: number;

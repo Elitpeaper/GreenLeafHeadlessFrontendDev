@@ -1,5 +1,5 @@
 /*
- * Greenleaf motion system (hareket-tasarimcisi) — spec: docs/tasarim/hareket.md
+ * Greenleaf motion system (hareket-tasarimcisi) — spec:
  * Loaded once by <MotionRoot /> (MotionRuntime imports it).
  *
  * Rules enforced here (and by src/lib/motion/motion-css.test.ts):
@@ -26,7 +26,7 @@
   --motion-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --motion-stagger: 60ms;
   --motion-rise: 24px;
-  /* K-231 baseline transition (TRANSITION in tokens.ts): paint linear, movement eased */
+  /* Baseline transition (TRANSITION in tokens.ts): paint linear, movement eased */
   --motion-hover: 250ms;
   --motion-ease-hover: linear;
   --motion-t-paint:
@@ -38,7 +38,7 @@
   --motion-t-move:
     translate var(--motion-hover) var(--motion-ease-out), scale var(--motion-hover) var(--motion-ease-out),
     rotate var(--motion-hover) var(--motion-ease-out), transform var(--motion-hover) var(--motion-ease-out);
-  /* Tailwind v4 `transition*` utilities without an explicit duration-* now run 250 ms instead of 150 ms (K-231) */
+  /* Tailwind v4 `transition*` utilities without an explicit duration-* now run 250 ms instead of 150 ms */
   --default-transition-duration: 250ms;
 }
 
@@ -269,7 +269,7 @@ html[data-motion="on"] :is(:is([data-motion~="band"], [data-motion~="footer-stri
 html[data-motion="on"][data-motion-runtime] [data-motion~="reveal"]:not([data-motion-in]) {
   animation: gl-rise 1s backwards paused;
 }
-/* P-03 / KK-0-19a: reveal-scale (M-20) sits on hero / first-screen visuals that can be the LCP element: transform
+/* Reveal-scale (M-20) sits on hero / first-screen visuals that can be the LCP element: transform
    only, never an opacity-0 start and never hidden before the runtime (no gl-fs) */
 html[data-motion="on"][data-motion-runtime] :is([data-motion~="reveal-scale"], [data-motion~="M-20"]):not([data-motion-in]) {
   animation: gl-scale-up 1s backwards paused;
@@ -362,7 +362,7 @@ html[data-motion="on"] [data-motion~="glint"][data-motion-in]::after {
 }
 
 /* ======================================================================== hero entrance (M-2) — on load, pure CSS, ≤ 1.2 s */
-/* H1 ("title") and the panel get transform only: never hidden, LCP is never delayed (KK-0-19a). */
+/* H1 ("title") and the panel get transform only: never hidden, LCP is never delayed. */
 html[data-motion="on"] :is([data-motion~="hero"], [data-motion~="M-2"]) [data-motion-part="media"] {
   animation: gl-settle 1100ms var(--motion-ease-out-expo) backwards;
 }
@@ -810,7 +810,7 @@ html[data-motion="on"] [data-motion~="magnetic"] {
   opacity: 0;
   pointer-events: none;
 }
-/* compact shadow: on the whole sticky block (K-147 layout) or, with a hiding sub row, on the main row only */
+/* compact shadow: on the whole sticky block (layout) or, with a hiding sub row, on the main row only */
 :is([data-motion~="compact"], [data-motion~="H6"]) > [data-motion-part="main"]::after {
   content: "";
   position: absolute;
@@ -1027,7 +1027,7 @@ html[data-motion="on"] dialog:is([data-motion~="sheet"], [data-motion~="filter-s
   }
 }
 
-/* ######################################################################## v2 (K-171, K-170, K-179, K-183) ######## */
+/* ######################################################################## v2 ######## */
 /* Tiers: html[data-motion="on"] = full motion · html[data-motion="reduced"] = gentle tier (OS asks for reduced motion):
    nothing travels/scales/loops, hover feedback stays visible through opacity + colour only · no attribute = static. */
 
@@ -1079,7 +1079,7 @@ html[data-motion="on"] [data-product-card] [data-motion~="card-media"] {
   html[data-motion="on"] [data-product-card]:hover {
     translate: 0 -6px;
   }
-  /* K-288: states that were Tailwind group-hover/card utilities (band, detail reveal, title colour, 2nd image swap) */
+  /* States that were Tailwind group-hover/card utilities (band, detail reveal, title colour, 2nd image swap) */
   [data-product-card]:hover [data-motion~="card-band"] {
     opacity: 1;
   }
@@ -1104,12 +1104,12 @@ html[data-motion="on"] [data-product-card] [data-motion~="card-media"] {
   }
 }
 
-/* K-303: vanilla-tilt writes `transform` on the image tile on every mousemove and sets its own transition for the
-   enter/leave glide; the K-231 base 250 ms transform transition would lag every write, so the tile gets none. */
+/* Vanilla-tilt writes `transform` on the image tile on every mousemove and sets its own transition for the
+   enter/leave glide; the base 250 ms transform transition would lag every write, so the tile gets none. */
 [data-product-card] [data-card-tile] {
   transition: opacity 0.3s ease;
 }
-/* K-272 glare + depth (cursor glare position = vanilla-tilt tiltChange in card-tilt.ts, K-298) */
+/* Glare + depth (cursor glare position = vanilla-tilt tiltChange in card-tilt.ts) */
 [data-card-glare] {
   inset: -50%;
   opacity: 0;
@@ -1117,7 +1117,7 @@ html[data-motion="on"] [data-product-card] [data-motion~="card-media"] {
   translate: 0 -25%;
   transition: opacity 0.3s ease;
 }
-/* K-288: the shadow layer is the card root's ::before (no wrapper/span), sized like the 4:5 tile (--card-pad = plate inset) */
+/* The shadow layer is the card root's ::before (no wrapper/span), sized like the 4:5 tile (--card-pad = plate inset) */
 [data-card-shadow]::before {
   content: "";
   position: absolute;
@@ -1159,7 +1159,7 @@ html[data-motion="on"] [data-product-card] [data-motion~="card-media"] {
     opacity: 1;
   }
 }
-/* K-288: detail reveal rests slightly low and faded (hover rules above lift it) */
+/* Detail reveal rests slightly low and faded (hover rules above lift it) */
 [data-motion~="card-reveal"] {
   opacity: 0;
   translate: 0 0.5rem;
@@ -1172,7 +1172,7 @@ html:not([data-motion="on"]) [data-motion~="card-reveal"] {
 }
 
 /* ---------------------------------------------------------------- buttons: press + lift + shine */
-/* press feedback on every pill button/link. Unlayered = beats Tailwind utilities, so the K-231 paint list is
+/* press feedback on every pill button/link. Unlayered = beats Tailwind utilities, so the paint list is
    always prepended (otherwise a component transition-colors would be dropped and its hover colour would snap) */
 html[data-motion="on"] :where(button, a)[class*="rounded-pill"]:not(:disabled, [aria-disabled="true"]),
 html[data-motion="on"] :where(:is([data-motion~="press"], [data-motion~="add-to-cart"]), :is([data-motion~="shine"], [data-motion~="cta-member"])) {
@@ -1293,7 +1293,7 @@ html[data-motion="on"] footer :where(nav, [data-footer-links]) a {
   }
 }
 
-/* ---------------------------------------------------------------- K-297 cheap hover tint (lib/motion/tint-zone.ts) */
+/* ---------------------------------------------------------------- cheap hover tint (lib/motion/tint-zone.ts) */
 /* Showcases and the mega menu panel (mirrored on #header-accent). Replaces the @property accent recolor (removed). */
 /* One contained backdrop per zone, two colour layers; the colour is set on the hidden layer (one paint), then only
    opacity cross-fades (compositor). Nothing inherits or animates a custom property; text, cards, CTA never change. */
@@ -1322,7 +1322,7 @@ html[data-motion="on"] footer :where(nav, [data-footer-links]) a {
   }
 }
 
-/* ---------------------------------------------------------------- brand loader (K-170); loading indicators may loop */
+/* ---------------------------------------------------------------- brand loader; loading indicators may loop */
 [data-brand-loader] [data-loader-part="leaf"] {
   transform-box: fill-box;
   transform-origin: 50% 100%;
@@ -1405,7 +1405,7 @@ html:not([data-motion="on"]) [data-brand-loader] [data-loader-part="leaf"] {
   }
 }
 
-/* ---------------------------------------------------------------- interactive SVG (K-179); contract: lib/motion/svg-interact.ts */
+/* ---------------------------------------------------------------- interactive SVG; contract: lib/motion/svg-interact.ts */
 /* Parts come from src/components/illustrations (ui-tasarimci): each group carries --i and its own pivot inline
    (transform-box: fill-box; transform-origin). Defaults below only apply where no inline pivot is given.
    Hot state = data-svg-hot on the root, set by the runtime while the host is hovered (mouse/pen) or keyboard-focused.
@@ -1558,7 +1558,7 @@ html[data-motion="on"] [data-svg-interact~="parallax"][data-svg-hot] [data-svg-p
   rotate: 25deg;
 }
 
-/* ---------------------------------------------------------------- navigation loader (K-170): html[data-nav-pending] */
+/* ---------------------------------------------------------------- navigation loader: html[data-nav-pending] */
 [data-nav-loader] {
   position: fixed;
   inset: 0 0 auto 0;
@@ -1610,13 +1610,13 @@ html[data-motion="on"] [data-nav-loader-part="pill"] {
 html[data-motion="on"]:not([data-nav-pending]) [data-nav-loader-part="pill"] {
   translate: -50% -12px;
 }
-/* The pill's BrandLoader loops only while a navigation is pending (K-184 O-6: no hidden infinite loops). */
+/* The pill's BrandLoader loops only while a navigation is pending (O-6: no hidden infinite loops). */
 html:not([data-nav-pending]) [data-nav-loader] [data-brand-loader] [data-loader-part],
 html:not([data-nav-pending]) [data-nav-loader] [data-brand-loader] [data-loader-part] > * {
   animation: none;
 }
 
-/* ---------------------------------------------------------------- reference language (ui-tasarimci 2026-11-17, K-185…K-188) */
+/* ---------------------------------------------------------------- reference language (ui-tasarimci 2026-11-17) */
 /* Light comes from the top left: lifts go up (never down/left), shadows only grow toward the bottom right. */
 /* SceneHeroLeaves (parallax): depth order slab < leaves-back < leaves-mid < leaf-front */
 [data-svg-interact~="parallax"] [data-svg-part="slab"] {
@@ -1657,15 +1657,15 @@ html[data-motion="on"] [class~="shadow-tile"]:is(:focus-visible, :has(:focus-vis
   translate: 0 -4px;
 }
 
-/* ######################################################################## v3 (K-231, K-233, K-234) ############## */
+/* ######################################################################## v3 ############## */
 
-/* ======================================================================== K-231 baseline: nothing snaps on or off */
+/* ======================================================================== baseline: nothing snaps on or off */
 /* Every element that can change on hover / focus / state gets a 250 ms transition, entering AND leaving, in every tier
    (also without JS). Layer "base" + :where() = zero weight: a component's own transition-* utility always wins, and
    Tailwind's default duration is lifted to 250 ms in :root above. Movement properties are listed too so a component's
    own hover:translate never jumps; the gentle tier never sets movement from this file (see below).
    Exception: the focus outline itself is not transitioned (keyboard users need the indicator at once, WCAG 2.4.7).
-   P-07 (PERFORMANS-DENETIMI-1): shape/shadow utilities are matched as whole class tokens ([class~=]), not substrings:
+   Shape/shadow utilities are matched as whole class tokens ([class~=]), not substrings:
    cheaper matching on every style recalc; variant forms (hover:shadow-card, ...) are still caught by the variant
    substrings. Parts written every frame (progress bars, GSAP targets) must opt out with transition-none. */
 @layer base {
@@ -1683,10 +1683,10 @@ html[data-motion="on"] [class~="shadow-tile"]:is(:focus-visible, :has(:focus-vis
   }
 }
 
-/* ======================================================================== K-231 gentle (reduced) + off tiers */
+/* ======================================================================== gentle (reduced) + off tiers */
 /* Everything below hangs off html:not([data-motion="on"]): the OS asks for reduced motion, ?motion=off, or no JS.
    State parts keep their final geometry (no travel, no scale, no turn) and change through opacity/colour only,
-   always with the 250 ms transition. This replaces every "instant" switch of v2 (K-190 / K-159). */
+   always with the 250 ms transition. This replaces every "instant" switch of v2. */
 html:not([data-motion="on"]) [data-motion~="card"] [data-motion-part="band"],
 html:not([data-motion="on"]) :is(a, button):is([data-motion~="underline"], [data-motion~="H7"], [data-motion~="F3"])::after,
 html:not([data-motion="on"]) :is([data-motion~="underline"], [data-motion~="H7"], [data-motion~="F3"]) a::after {
@@ -1761,15 +1761,15 @@ html[data-motion="reduced"][data-motion-live] :is([data-motion~="pop-live"], [da
   animation: gl-fade var(--motion-hover) var(--motion-ease-hover) backwards;
 }
 
-/* ======================================================================== K-233 home hero intro (M-24), 100vh hero */
+/* ======================================================================== home hero intro (M-24), 100vh hero */
 /* Pure CSS on mount (no JS before LCP), only on a full page load: html[data-intro] is set by the boot script and
-   removed by the runtime on the first client-side navigation (S-067 b: no replay when coming back to /).
+   removed by the runtime on the first client-side navigation (no replay when coming back to /).
    H-1 logo: the wrapper ROLLS in from the left. Rolling without slipping: distance = turns x pi x diameter, so the
    translate is written in % of the logo's own width (= its diameter): -turns x 314.159 %, rotate -turns x 1turn.
    Consistent at 136 px (desktop, 1.5 turns = 641 px) and 88 px (mobile, 415 px); both start off-canvas.
    The artwork is never touched (no filter, recolour, clip or scale): only the wrapper's translate/rotate/opacity.
    Full horizontal lockup instead of the round mark: <IntroLogo variant="lockup"> = tilted slide (no propeller).
-   H-2 title: opacity 0 -> 1 (K-233 overrides the "H1 never fades" rule for this hero only).
+   H-2 title: opacity 0 -> 1 (overrides the "H1 never fades" rule for this hero only).
    H-3 eyebrow / lead / cta: staggered. H-4 collage layers: [data-motion-part="layer"] + --i (back to front).
    Media (hero photo / scene) is never hidden: settle only, so an image LCP is not delayed. */
 :where(:is([data-motion~="hero-intro"], [data-motion~="M-24"]) [data-motion-part="logo"]) {
@@ -1807,7 +1807,7 @@ html[data-motion="on"][data-intro] :is([data-motion~="hero-intro"], [data-motion
 html[data-motion="on"][data-intro] :is([data-motion~="hero-intro"], [data-motion~="M-24"]) [data-motion-part="layer"] {
   animation: gl-collage 800ms var(--motion-ease-out-expo) calc(300ms + min(var(--i, 0), 4) * 90ms) backwards;
 }
-/* gentle tier: no roll, no rise; logo, text and layers fade in place (K-231) */
+/* gentle tier: no roll, no rise; logo, text and layers fade in place */
 html[data-motion="reduced"][data-intro] :is([data-motion~="hero-intro"], [data-motion~="M-24"]) :is([data-motion-part="logo"], [data-motion-part="eyebrow"], [data-motion-part="title"], [data-motion-part="lead"], [data-motion-part="cta"], [data-motion-part="layer"]) {
   animation: gl-fade 320ms linear calc(40ms * var(--intro-step, 0)) backwards;
 }
@@ -1824,7 +1824,7 @@ html[data-motion="reduced"][data-intro] :is([data-motion~="hero-intro"], [data-m
   --intro-step: 6;
 }
 
-/* ======================================================================== K-234 maximalist: collage + drift */
+/* ======================================================================== maximalist: collage + drift */
 /* collage: pieces arrive from scattered offsets with a turn, once, on view. Pieces = [data-motion-part="piece"]
    inside the host, or its direct children when none is marked. Per piece: --from-x / --from-y / --from-r (start
    offset and turn), --i (order, capped at 10). The piece's own `rotate` (final tilt) is where it lands; give layout
@@ -1867,7 +1867,7 @@ html[data-motion="on"] [data-motion~="collage"][data-motion-in] [data-motion-par
     animation-range: cover 0% cover 100%;
   }
 }
-/* ======================================================================== K-256 Lenis (only the rules we need from lenis.css;
+/* ======================================================================== Lenis (only the rules we need from lenis.css;
    no "overflow: clip" when stopped: that would drop the scrollbar and shift the page while the mega menu is open) */
 html.lenis,
 html.lenis body {
@@ -1877,14 +1877,14 @@ html.lenis body {
   pointer-events: none;
 }
 
-/* ######################################################################## v5 (K-264, K-265, K-271, K-272) ######## */
-/* K-264: html[data-motion="on"] is now the DEFAULT tier (OS setting ignored); "reduced" = visitor's footer choice.
-   GSAP scenes live in lib/motion/fx.ts (SplitText, ring, band parallax, scroll SVG, magnets); card tilt = vanilla-tilt (card-tilt.ts, K-298)
+/* ######################################################################## v5 ######## */
+/* Html[data-motion="on"] is now the DEFAULT tier (OS setting ignored); "reduced" = visitor's footer choice.
+   GSAP scenes live in lib/motion/fx.ts (SplitText, ring, band parallax, scroll SVG, magnets); card tilt = vanilla-tilt (card-tilt.ts)
    and components/motion/PinStage.tsx (pin scene). Hover base timing: .3s ease. */
 
-/* K-297: the GSAP card tilt + glare + sweep are removed (tilt is vanilla-tilt now, K-298); the quick-add pill stays (K-296). */
+/* The GSAP card tilt + glare + sweep are removed (tilt is vanilla-tilt now); the quick-add pill stays. */
 
-/* ---------------------------------------------------------------- K-272 / K-296 quick add / "Ürünü incele": the round button spins and opens into a pill */
+/* ---------------------------------------------------------------- quick add / "Ürünü incele": the round button spins and opens into a pill */
 /* [data-qa-pill] is a clip window behind the round button; its inner pill waits under the button (translated right by
    its own width minus the button) and slides out to the left. Transform + opacity only. */
 [data-qa-pill] {
@@ -1954,7 +1954,7 @@ html[data-motion="on"] [data-qa-round] {
   }
 }
 
-/* K-296: the bag icon turns once while the pill opens (transform only) */
+/* The bag icon turns once while the pill opens (transform only) */
 html[data-motion="on"] [data-qa] > button > svg {
   transition: rotate 520ms var(--motion-ease-out-expo);
 }
@@ -1968,7 +1968,7 @@ html[data-motion="on"] [data-qa] > button > svg {
     rotate: -360deg;
   }
 }
-/* ---------------------------------------------------------------- K-272 links, tiles, menus, footer (.3s ease) */
+/* ---------------------------------------------------------------- links, tiles, menus, footer (.3s ease) */
 [data-link-draw] {
   position: relative;
 }
@@ -2064,7 +2064,7 @@ html[data-motion="on"] [data-split-wait] {
 }
 
 /* ---------------------------------------------------------------- scroll-top ring (MotionRoot) */
-/* K-297: progress is a CSS scroll-driven animation (no ScrollTrigger, no JS). r = 25 -> circumference 157.08.
+/* Progress is a CSS scroll-driven animation (no ScrollTrigger, no JS). r = 25 -> circumference 157.08.
    Browsers without animation-timeline keep the full ring (as in the gentle tier). */
 [data-scroll-ring] {
   display: none;
@@ -2100,15 +2100,24 @@ html[data-motion="on"] [data-split-wait] {
   }
 }
 
-/* ---------------------------------------------------------------- K-265 pin stage (<PinStage>) */
+/* ---------------------------------------------------------------- pin stage (<PinStage>) */
 /* The stage exists only once the pin is live ([data-stage-ready]: full tier, > 900 px, fine pointer); otherwise the
    Swiper strip [data-stage-list] is the content. */
 [data-pin-stage] {
   display: none;
 }
+[data-pin-host][data-stage-ready]::after {
+  /* track the sticky stage scrolls through: 0.85 viewport per step. A child box, not padding: a sticky element
+     never moves into its containing block's padding */
+  content: "";
+  display: block;
+  height: calc(100svh * 0.85 * var(--pin-steps, 0));
+}
 [data-pin-host][data-stage-ready] [data-pin-stage] {
   display: block;
-  height: calc(100svh - var(--pin-top, 0px)); /* K-292: sticky header stays visible above the pinned stage */
+  position: sticky;
+  top: var(--pin-top, 0px);
+  height: calc(100svh - var(--pin-top, 0px)); /* Sticky header stays visible above the stage */
   min-height: 36rem;
 }
 [data-pin-host][data-stage-ready] [data-stage-list] {
@@ -2163,7 +2172,7 @@ html[data-motion="on"] [data-split-wait] {
   cursor: default;
 }
 
-/* ---------------------------------------------------------------- photo tiles (shelves etc., K-272 / brief §1.1):
+/* ---------------------------------------------------------------- photo tiles (shelves etc.):
    mark the <img> data-shelf-photo and the scrim layer data-shelf-scrim (opacity .70 at rest -> 1 on hover = .78 alpha
    when the scrim colour carries 78 % alpha) */
 html[data-motion="on"] [data-shelf-photo] {
@@ -2182,7 +2191,7 @@ html[data-motion="on"] [data-shelf-photo] {
   }
 }
 
-/* P-12: the pin stage's giant outline title repaints in its own layer only (its dash offset is snapped in PinStage) */
+/* The pin stage's giant outline title repaints in its own layer only (its dash offset is snapped in PinStage) */
 html[data-motion="on"] [data-stage-ready] [data-stage-side] {
   will-change: transform;
 }

@@ -1,5 +1,5 @@
 /**
- * Motion layer public API (hareket-tasarimcisi). Spec: docs/tasarim/hareket.md.
+ * Motion layer public API (hareket-tasarimcisi).
  * Server-safe exports only; the runtime is started by <MotionRoot /> (src/components/motion).
  */
 export { DURATION, EASE, STAGGER, DISTANCE, LIMITS, BUDGET, TRANSITION, HERO_INTRO } from "./tokens";

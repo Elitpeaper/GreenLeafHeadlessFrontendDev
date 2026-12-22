@@ -5,7 +5,7 @@ import path from "node:path";
 import { localizeHref, stripLocale } from "./config.ts";
 import { localizeVolume } from "./volume.ts";
 
-/** K-321: a missing translation must fail here, not show up as a raw key or a Turkish sentence on an /en or /ru page. */
+/** A missing translation must fail here, not show up as a raw key or a Turkish sentence on an /en or /ru page. */
 const root = path.resolve(import.meta.dirname, "../../..");
 const json = <T>(p: string): T => JSON.parse(fs.readFileSync(path.join(root, p), "utf8")) as T;
 type Dict = Record<string, unknown>;
@@ -68,7 +68,7 @@ test("posts and questions are translated, with the same markup and links", () =>
   const links = (s = "") => [...s.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]).join();
   type Faq = { categories: { key: string; items: { id: string; a: string; aPassive?: string }[] }[] };
   const items = (f: Faq) => f.categories.flatMap((c) => c.items);
-  /** K-322: not true for Russian product texts, so the question is left out on purpose. */
+  /** Not true for Russian product texts, so the question is left out on purpose. */
   const OMITTED: Record<string, string[]> = { en: [], ru: ["urunler-kozmetik-dil"] };
   const posts = json<{ slug: string; body_html: string; cover: unknown }[]>("data/content/blog.json");
   const faq = items(json<Faq>("data/content/sss.tr.json"));

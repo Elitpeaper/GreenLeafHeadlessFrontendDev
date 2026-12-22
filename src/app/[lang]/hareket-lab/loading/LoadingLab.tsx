@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * K-287 loading lab (hareket-tasarimcisi prototype, preview only). Replays one loader option over a mock page:
+ * Loading lab (hareket-tasarimcisi prototype, preview only). Replays one loader option over a mock page:
  * splash (first load) or page transition, with a simulated "page ready" time, full-screen toggle and a
  * reduced-motion simulation. NOT production UI; nothing here is mounted by the site.
  */

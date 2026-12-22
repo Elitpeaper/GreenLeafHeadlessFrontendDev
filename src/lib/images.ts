@@ -1,7 +1,7 @@
 /**
- * Licensed atmosphere photography (K-102, K-160): typed accessor for ui-tasarimci's manifest
- * data/content/stock-images.json — the ONLY module that reads it. Every file is logged with source + license in
- * docs/tasarim/gorsel-kaynaklari.md; an unregistered image never enters the site.
+ * Licensed atmosphere photography: typed accessor for ui-tasarimci's manifest
+ * data/content/stock-images.json — the ONLY module that reads it. Every file is logged with source + license;
+ * an unregistered image never enters the site.
  *
  * Synchronous on purpose (static content, not catalog data). Prefer calling it from server components: blur
  * placeholders are inlined base64, so importing this into a client bundle ships the whole manifest.

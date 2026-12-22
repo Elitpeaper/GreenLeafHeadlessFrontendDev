@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight } from "@/components/ui/lucide";
 import { t } from "@/lib/ui-text";
 
 /**
- * Numbered pagination (links, works without JS). Disabled prev/next are plain spans (never href="#", K-182).
+ * Numbered pagination (links, works without JS). Disabled prev/next are plain spans (never href="#").
  * Window: 1 … p-1 p p+1 … last.
  */
 export function Pagination({ page, pageCount, hrefFor }: { page: number; pageCount: number; hrefFor: (page: number) => string }) {

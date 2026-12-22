@@ -1,5 +1,5 @@
 /**
- * Forum facade (K-120 pattern, K-372). Screens import ONLY from "@/lib/forum" and "@/lib/forum/hooks".
+ * Forum facade (pattern). Screens import ONLY from "@/lib/forum" and "@/lib/forum/hooks".
  * To move to a forum service: change the first line to the new adapter.
  */
 export { localForumAdapter as forum } from "./local-adapter";

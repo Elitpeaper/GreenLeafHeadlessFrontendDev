@@ -16,7 +16,7 @@ import { FinderApp } from "./FinderApp";
 /**
  * Shared page body for /cilt-tipine-gore and /cilt-tipine-gore/{tip}. Static shell (title, intro, type text for
  * SEO) + the interactive finder inside <Suspense> (it reads the URL — cacheComponents).
- * The hero carries the blue "texture fan" band that used to sit on the home page (K-178): photo, botanical scene,
+ * The hero carries the blue "texture fan" band that used to sit on the home page: photo, botanical scene,
  * five skin-type tiles fanning out (M-13), "how it works" bullets (M-14).
  */
 export async function FinderPage({ tip, searchParams }: { tip?: SkinTypeSlug; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -65,7 +65,7 @@ export async function FinderPage({ tip, searchParams }: { tip?: SkinTypeSlug; se
   );
 }
 
-/** Request-time hole: reads the URL so a shared/refreshed link renders the same result on first paint (§6). */
+/** Request-time hole: reads the URL so a shared/refreshed link renders the same result on first paint. */
 async function FinderWithParams({
   candidates,
   tip,

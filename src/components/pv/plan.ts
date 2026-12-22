@@ -1,10 +1,10 @@
 /**
- * Structured copy (FAQ arrays, business plan) + business-plan gate (K-085/K-099), read through `tRaw()`
+ * Structured copy (FAQ arrays, business plan) + business-plan gate, read through `tRaw()`
  * (frontend-mimar review 1 #1: no @data import outside src/lib).
  *
  * Two switches must agree before the business section renders:
  *  - src/config/storefront.ts `businessPlan` (null today)
- *  - ui.tr.json `pv.business.plan.enabled` (false today: S-046)
+ *  - ui.tr.json `pv.business.plan.enabled` (false today)
  */
 import { tRaw } from "@/lib/ui-text";
 import { businessPlan } from "@/config/storefront";

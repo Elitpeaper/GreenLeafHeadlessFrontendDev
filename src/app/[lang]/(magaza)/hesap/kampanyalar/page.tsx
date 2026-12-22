@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("member.nav.kampanyalar"), robots: { index: false, follow: false }, alternates: localeAlternates("/hesap/kampanyalar") };
 }
 
-/** /hesap/kampanyalar (K-370 §5.1): signed-in members only; the client section redirects guests to /giris. */
+/** /hesap/kampanyalar: signed-in members only; the client section redirects guests to /giris. */
 export default async function Page() {
   await initLocale();
   if (!ACCOUNT_ENABLED || !CAMPAIGNS_ENABLED) notFound();

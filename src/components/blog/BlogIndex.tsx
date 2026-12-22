@@ -19,8 +19,8 @@ const COPY = {
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
 /**
- * /haberler and /blog index (K-180). Static shell (heading + category chips) + request-time list in <Suspense>
- * (reads ?kategori= and ?sayfa=). No posts at all → K-181 ComingSoonPage.
+ * /haberler and /blog index. Static shell (heading + category chips) + request-time list in <Suspense>
+ * (reads ?kategori= and ?sayfa=). No posts at all → ComingSoonPage.
  */
 export async function BlogIndex({ type, searchParams }: { type: PostType; searchParams: Promise<RawParams> }) {
   const copy = COPY[type];

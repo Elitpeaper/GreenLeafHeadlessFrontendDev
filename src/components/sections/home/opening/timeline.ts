@@ -1,7 +1,7 @@
 /**
- * The ONE opening-trailer timeline (K-377, acilis-fragmani.md §0–§1). Two players drive it:
+ * The ONE opening-trailer timeline. Two players drive it:
  *  - pin:   ScrollTrigger scrub over the sticky stage (OpeningPin). S0–S2 already played as the CSS entrance on load
- *           (K-233 logo roll, K-244 full load only), so the scroll timeline starts from the resting S2 frame.
+ *           (logo roll, full load only), so the scroll timeline starts from the resting S2 frame.
  *  - modal: played in time (≈ 21 s, OpeningModal), S0–S2 included.
  * transform / opacity / clip-path only. Every tween targets an element the CSS entrance does not animate (scene
  * groups, outer leaf wrappers, the logo's outer span), so CSS animations and GSAP never fight over one property.
@@ -61,10 +61,16 @@ export function buildFilm(gsap: Gsap, root: HTMLElement, opts: FilmOptions): Fil
   const bars = q("[data-op-bar]");
   const shade = one('[data-op="shade"]');
 
-  // photos inside the journey letters: attached now, not with the first HTML
+  const jungle = one('[data-op="jungle"]');
+  const jungleImg = jungle?.querySelector<HTMLImageElement>("img") ?? null;
+  const placed = (p: string) => packs.filter((el) => el.dataset.opPlace === p);
+  const swingOf = (el: HTMLElement) => el.querySelector<HTMLElement>("[data-op-swing]");
+
+  // photos inside the journey letters and the rainforest backdrop: attached now, not with the first HTML
   root.querySelectorAll<SVGImageElement>("image[data-href]").forEach((im) => {
     if (!im.getAttribute("href")) im.setAttribute("href", im.dataset.href!);
   });
+  if (jungleImg && !jungleImg.getAttribute("src") && jungleImg.dataset.src) jungleImg.src = jungleImg.dataset.src;
 
   const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
   const H = () => stage.clientHeight || window.innerHeight;
@@ -105,7 +111,7 @@ export function buildFilm(gsap: Gsap, root: HTMLElement, opts: FilmOptions): Fil
     // light burst at the centre of the vortex
     tl.fromTo(glow, { opacity: 0, scale: 0.3 }, { opacity: 0.9, scale: 1.1, duration: 0.45, ease: "power2.out" }, 2.3);
     tl.to(glow, { opacity: 0, scale: 1.6, duration: 0.9, ease: "power1.in" }, 2.75);
-    // S2 the logo is born: K-233 roll (1.5 turns over 1.5 x pi x its width, no slipping)
+    // S2 the logo is born: roll (1.5 turns over 1.5 x pi x its width, no slipping)
     const lw = logo?.getBoundingClientRect().width || 120;
     tl.fromTo(logo, { opacity: 0, x: -1.5 * Math.PI * lw, rotation: -540 }, { opacity: 1, x: 0, rotation: 0, duration: 1.1, ease: "power3.out" }, 2.4);
     tl.to(chars, { opacity: 1, yPercent: 0, duration: 0.6, stagger: 0.05 }, 3.1);
@@ -184,15 +190,38 @@ export function buildFilm(gsap: Gsap, root: HTMLElement, opts: FilmOptions): Fil
   tl.fromTo(ownerMeta, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.15 }, S5 + 1.0);
   tl.to(s5, { opacity: 0, y: () => -H() * 0.05, duration: 0.6, ease: "power2.in" }, S5 + 3.0);
 
-  // ---------------------------------------------------------------- S6 products fall into the arc
+  // ---------------------------------------------------------------- S6 the products arrive in the rainforest
   const S6 = S5 + 3.4;
   tl.set(s6, { opacity: 1 }, S6);
-  tl.fromTo(
-    packs,
-    { y: () => -H() * 1.1, rotation: (i: number) => (i % 2 ? 1 : -1) * (140 + i * 23), opacity: 0 },
-    { y: 0, rotation: 0, opacity: 1, duration: 1.1, ease: "back.out(1.3)", stagger: 0.09 },
-    S6,
-  );
+  if (jungle) {
+    tl.fromTo(jungle, { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power1.inOut" }, S6);
+    if (jungleImg) tl.fromTo(jungleImg, { scale: 1.14 }, { scale: 1, duration: 3.2, ease: "power2.out" }, S6);
+  }
+  // vines: the item lowers on its vine, then swings out and settles (the idle sway takes over once alive)
+  placed("hang").forEach((el, k) => {
+    const at = S6 + 0.3 + k * 0.18;
+    tl.fromTo(el, { y: () => -H() * 0.75, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "power2.out" }, at);
+    const sw = swingOf(el);
+    if (sw) tl.fromTo(sw, { rotation: k % 2 ? -26 : 26 }, { rotation: 0, duration: 2, ease: "elastic.out(1, 0.32)" }, at + 0.5);
+  });
+  // pool: the item drops in, the rings spread and the steam rises
+  placed("water").forEach((el, k) => {
+    const at = S6 + 0.6 + k * 0.22;
+    tl.fromTo(el, { y: () => -H() * 0.9, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power2.in" }, at);
+    const ring = el.querySelector("[data-op-ripple]");
+    const steam = el.querySelector("[data-op-steam]");
+    if (ring) tl.fromTo(ring, { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.9, ease: "power2.out" }, at + 0.65);
+    if (steam) tl.fromTo(steam, { opacity: 0, y: 20 }, { opacity: 0.4, y: 0, duration: 1.2, ease: "power1.out" }, at + 0.9);
+  });
+  // rocks: the item tumbles in and lands
+  placed("perch").forEach((el, k) => {
+    tl.fromTo(
+      el,
+      { y: () => -H() * 1.05, rotation: k % 2 ? 70 : -70, opacity: 0 },
+      { y: 0, rotation: 0, opacity: 1, duration: 1, ease: "back.out(1.6)" },
+      S6 + 0.45 + k * 0.2,
+    );
+  });
   tl.fromTo(kicker, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5 }, S6 + 0.8);
   tl.fromTo(word, { opacity: 0, scale: 1.15, yPercent: 20 }, { opacity: 1, scale: 1, yPercent: 0, duration: 0.9, ease: "expo.out" }, S6 + 1.0);
 
@@ -212,6 +241,8 @@ export function buildFilm(gsap: Gsap, root: HTMLElement, opts: FilmOptions): Fil
     const t = tl.time();
     const sec = Math.floor(t + offset);
     const atEnd = t >= S7 + 0.4;
+    // idle loops (sway, bob, steam) only once everything has landed, and only while the scene is up
+    s6?.toggleAttribute("data-op-alive", t >= S6 + 2.6);
     if (sec !== lastSecond || atEnd !== lastEnd) {
       lastSecond = sec;
       lastEnd = atEnd;

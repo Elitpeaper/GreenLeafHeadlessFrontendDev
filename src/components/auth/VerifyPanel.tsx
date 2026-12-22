@@ -10,7 +10,7 @@ import { localizeHref } from "@/lib/i18n/config";
 import { useT } from "@/lib/ui-text/client";
 
 /**
- * /uye-ol/dogrula?eposta= (K-370 §3.3, §5.3). While no e-mail can be sent (capabilities.outboundEmail = false) one button
+ * /uye-ol/dogrula?eposta=. While no e-mail can be sent (capabilities.outboundEmail = false) one button
  * activates the account on this device; with a real mail backend the same screen takes the 6-digit code.
  */
 export function VerifyPanel() {

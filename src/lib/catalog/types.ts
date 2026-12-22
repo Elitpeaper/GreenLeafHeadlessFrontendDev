@@ -1,6 +1,6 @@
 /**
  * UI-facing catalog contract. Components import THESE types (via "@/lib/products"), never data/schema.ts.
- * Russian source text never crosses this boundary (K-024). Backend migration keeps these types stable.
+ * Russian source text never crosses this boundary. Backend migration keeps these types stable.
  */
 import type { AccentVars } from "@/lib/theme/palette";
 import type { ThemeKey } from "@/lib/theme/themes";
@@ -44,7 +44,7 @@ export interface ProductSummary {
   category: CategoryRef;
   availability: Availability;
   /**
-   * Can be added to cart: TR, publishReady, priced, has code, not price-flagged (K-031, K-052, K-109, S-025, M-1).
+   * Can be added to cart: TR, publishReady, priced, has code, not price-flagged (M-1).
    * Never true for a publishReady=false or price-implausible product, preview builds included.
    */
   sellable: boolean;
@@ -54,22 +54,22 @@ export interface ProductSummary {
   memberPrice: number | null;
   /** true = display only the member price, never `price` (HIDE_LIST_PRICE_FOR_SETS). */
   listPriceHidden: boolean;
-  /** null -> do not render the PV element (K-098). */
+  /** null -> do not render the PV element. */
   pv: number | null;
   image: CatalogImage | null;
   /**
-   * Second image for the card hover cross-fade (S-063); null unless the product has 2+ images.
+   * Second image for the card hover cross-fade; null unless the product has 2+ images.
    * Always set by the data layer. Optional in the type only so hand-built summaries keep compiling —
    * build summaries with toProductSummary() instead.
    */
   hoverImage?: CatalogImage | null;
   volume: string | null;
   isSet: boolean;
-  /** Full theme for this product's surfaces (K-065/K-092), null = brand theme. */
+  /** Full theme for this product's surfaces, null = brand theme. */
   theme: ThemeKey | null;
-  /** Contrast-checked accent vars from the product palette (K-066), null = no recolor. */
+  /** Contrast-checked accent vars from the product palette, null = no recolor. */
   accent: AccentVars | null;
-  /** K-095 regulated sub-category: never feature in showcases/mega menu, show the fixed note on PDP. */
+  /** Regulated sub-category: never feature in showcases/mega menu, show the fixed note on PDP. */
   regulated: boolean;
   shortDescription: string | null;
 }
@@ -125,7 +125,7 @@ export interface ProductQuery {
   availability?: Availability | "all";
   q?: string;
   /**
-   * K-268 search scope: a ROOT category slug from ?kok= (header search capsule). Unknown roots are ignored; ignored
+   * Search scope: a ROOT category slug from ?kok= (header search capsule). Unknown roots are ignored; ignored
    * too when `category` is set (category pages already scope themselves).
    */
   scope?: string;
@@ -165,7 +165,7 @@ export interface Collection {
   products: ProductSummary[];
 }
 
-/** Slim, client-safe record for the cart (K-031: names/prices are re-read from data on every open). */
+/** Slim, client-safe record for the cart (names/prices are re-read from data on every open). */
 export interface CartProduct {
   code: string;
   slug: string;

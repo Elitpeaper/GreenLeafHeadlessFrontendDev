@@ -10,12 +10,12 @@ import { useT } from "@/lib/ui-text/client";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /**
- * "Rutinimi e-postama gönder" (K-100 ONAYLI: optional, result already visible; K-081 layout; K-090 rules).
+ * "Rutinimi e-postama gönder" (ONAYLI: optional, result already visible, layout, rules).
  * Two separate, UNCHECKED boxes (explicit consent required + optional commercial e-mail). Submit is never
  * disabled; errors under the field, focus moves to the first error.
  * enabled=false (emailCapture config, service not configured): validation runs but NOTHING is sent anywhere —
  * the card switches to the "çok yakında" state and offers the copy-link alternative. No fetch exists in this
- * component yet; the service adapter is frontend-mimar's (CILT-TESTI §9).
+ * component yet; the service adapter is frontend-mimar's.
  */
 export function EmailCard({ enabled }: { enabled: boolean }) {
   const { t } = useT();
@@ -51,7 +51,7 @@ export function EmailCard({ enabled }: { enabled: boolean }) {
   }
 
   if (!enabled) {
-    // K-181/K-182: the e-mail service is not configured -> no form, just the feature with a "Çok yakında" pill.
+    // The e-mail service is not configured -> no form, just the feature with a "Çok yakında" pill.
     return (
       <section className="rounded-xl bg-surface p-6 shadow-card ring-1 ring-line" aria-labelledby={`${id}-t`}>
         <h2 id={`${id}-t`} className="flex flex-wrap items-center gap-2 text-xl text-ink">

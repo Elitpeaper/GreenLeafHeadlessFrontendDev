@@ -12,7 +12,7 @@ import { forumRobots } from "@/lib/forum/robots";
 import { topicIdOf } from "@/lib/forum/slug";
 import { t } from "@/lib/ui-text";
 
-/** Address-dependent page: waits on purpose (K-326). Topics are read in the browser, so the title is generic. */
+/** Address-dependent page: waits on purpose. Topics are read in the browser, so the title is generic. */
 export const instant = false;
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/forum/[kategori]/[konu]">): Promise<Metadata> {

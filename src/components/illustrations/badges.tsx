@@ -2,7 +2,7 @@ import { useId } from "react";
 import { C, Part, Svg, type IllustrationProps } from "./base";
 
 /**
- * Circular icon badges (v1.2, K-188) — the reference's round, softly shadowed medallions that crown each tile.
+ * Circular icon badges (v1.2) — the reference's round, softly shadowed medallions that crown each tile.
  * 96-unit grid, glyph = thin line icon (stroke 3 ≈ 1.75 px at 56 px). The badge is decorative (aria-hidden);
  * the tile title carries the meaning. Glyph vs badge ground >= 3:1 (non-text, 1.4.11) for every tone.
  *

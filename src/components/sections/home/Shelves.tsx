@@ -12,8 +12,8 @@ import { Eyebrow } from "../parts";
 import { MountWhen } from "./MountWhen";
 
 /**
- * "Raflar" shelf wall (brief §4, replaces the v1 disc strip). 12 category roots as a bento of rounded tiles with the
- * custom category icons (K-209; no photos, K-161). 6 columns on desktop (Cilt Bakımı 2x2, Makyaj / Saç Bakımı / Setler
+ * "Raflar" shelf wall (replaces the v1 disc strip). 12 category roots as a bento of rounded tiles with the
+ * custom category icons (no photos). 6 columns on desktop (Cilt Bakımı 2x2, Makyaj / Saç Bakımı / Setler
  * 2x1, the rest 1x1 = 18 cells), 3 columns on phones. Empty roots never reach this list (data layer hides them), the
  * dense grid reflows around them. Hover/focus: tile lifts and turns --accent-soft, icon blooms (data-svg-interact).
  * Text on tiles is ink / ink-muted (sand tile: ink only: ink-muted would be 3.79).
@@ -39,7 +39,7 @@ const SPAN: Record<Size, string> = {
   wide: "col-span-2 md:col-span-2",
   one: "",
 };
-/** R-2: last two 1x1 tiles widen so the 4-column (md) and 3-column (phone) bentos end on full rows; lg stays 6 x 3. */
+/** Last two 1x1 tiles widen so the 4-column (md) and 3-column (phone) bentos end on full rows; lg stays 6 x 3. */
 const FILL: Record<string, string> = {
   "giyim-ve-aksesuar": "col-span-2 md:col-span-2 lg:col-span-1",
   "mutfak-ve-gida": "md:col-span-2 lg:col-span-1",
@@ -103,7 +103,7 @@ export function Shelves({ roots }: { roots: CategoryNode[] }) {
                         sizes={def.size === "xl" ? "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" : "(min-width: 1024px) 17vw, (min-width: 768px) 25vw, 34vw"}
                         className="-z-10 object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
                       />
-                      {/* K-270 scrim: forest-950 >= 70% behind the name (bottom), lighter on top */}
+                      {/* Scrim: forest-950 >= 70% behind the name (bottom), lighter on top */}
                       <span aria-hidden="true" data-shelf-scrim="" className="absolute inset-0 -z-10 bg-linear-to-t from-forest-950/85 via-forest-950/70 via-45% to-forest-950/15 transition-opacity duration-250 group-hover:opacity-95" />
                     </>
                   )}

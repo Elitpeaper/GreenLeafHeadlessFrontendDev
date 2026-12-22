@@ -1,8 +1,8 @@
 /**
- * Custom inline illustrations for "Çok yakında" / empty states (K-175, K-181). Drawn by frontend-gelistirici (C) as a
+ * Custom inline illustrations for "Çok yakında" / empty states. Drawn by frontend-gelistirici as a
  * stop-gap now delegates to ui-tasarimci's src/components/illustrations library; only "sprout" is still drawn here.
  *
- * Rules honoured (tasarim-kurallari §2, §9.2): token colours only (Tailwind fill-/stroke- classes, no hex), brand
+ * Rules honoured (tasarim-kurallari): token colours only (Tailwind fill-/stroke- classes, no hex), brand
  * tones only as decoration, leaf language = translucent leaves with multiply (NOT a pinwheel, NOT the logo mark).
  * Motion (hareket-tasarimcisi primitives, no ad-hoc animation): stems/lines are `pathLength="1"` and draw once in
  * view (`draw`), leaves react to hover/focus of the host (`leaf-glint`, part "leaf") and sway once (`sway`).
@@ -91,7 +91,7 @@ function OwnScene({ kind, className }: { kind: OwnKind; className: string }) {
   );
 }
 
-/** Library-backed kinds (ui-tasarimci, src/components/illustrations — K-195/K-196 interaction contract). */
+/** Library-backed kinds (ui-tasarimci, src/components/illustrations — / interaction contract). */
 const LIBRARY = {
   document: EmptyDocument,
   shield: EmptyShield,

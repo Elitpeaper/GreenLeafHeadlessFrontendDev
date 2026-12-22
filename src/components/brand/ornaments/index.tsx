@@ -1,5 +1,5 @@
 /**
- * Premium-gold ornament library (premium-theme.md §4, K-082). FIRST DRAFT for ui-tasarimci review.
+ * Premium-gold ornament library. FIRST DRAFT for ui-tasarimci review.
  * Rules: stroke ≤ 1.5px · max 4 ornaments per screen · never behind text · never around the logo/pinwheel ·
  * always aria-hidden. Colours come from gold tokens via CSS vars (no raw hex).
  * Motion hooks (hareket-tasarimcisi): data-ornament="<name>" + pathLength=1 on strokes for dash-offset drawing.

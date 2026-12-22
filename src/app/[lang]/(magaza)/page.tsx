@@ -14,28 +14,42 @@ import { isPagePassive } from "@/config/page-status";
 import { home, type OpeningMode } from "@/config/storefront";
 import { getHomeCounts } from "@/lib/home-counts";
 import { getOpening } from "@/lib/opening";
+import { isCutout } from "@/lib/cutouts";
 import { getBrands, getCategoryTree, getCollection, getProducts, getProductsByCodes, type ProductSummary } from "@/lib/products";
 import { t } from "@/components/sections/copy";
 import { DividerLeafVine } from "@/components/illustrations/dividers";
+import { HomeFlow, type FlowLine } from "@/components/sections/home/HomeFlow";
+
+/** Hairline flow lines over the edges of two section runs (drawn and drifting with the scroll). */
+const FLOW_TOP: FlowLine[] = [
+  { kind: "swash", place: "-right-[6vw] top-[-2rem] w-[30vw] max-w-[34rem]", drift: -1 },
+  { kind: "tendril", place: "-left-[8vw] top-[38%] w-[26vw] max-w-[30rem]", drift: 1 },
+  { kind: "vine", place: "-right-[4vw] bottom-[-1rem] w-[24vw] max-w-[28rem]", drift: -1, mirror: true },
+];
+const FLOW_MID: FlowLine[] = [
+  { kind: "vine", place: "-left-[4vw] top-[-1.5rem] w-[28vw] max-w-[32rem]", drift: 1 },
+  { kind: "swash", place: "-right-[8vw] top-[46%] w-[30vw] max-w-[34rem]", drift: -1, mirror: true },
+  { kind: "tendril", place: "-left-[6vw] bottom-[2rem] w-[24vw] max-w-[28rem]", drift: 1 },
+];
 import { ScrollSvg } from "@/components/motion";
 import { HomeSmoothScroll } from "@/components/motion/HomeSmoothScroll";
 
-const featurable = (p: ProductSummary) => !p.regulated; // K-095: regulated items are never featured
+const featurable = (p: ProductSummary) => !p.regulated; // Regulated items are never featured
 
 /**
- * /haberler (K-180, built by another stream). If the route is ever unavailable set true: the door renders without a link and
- * with the "Çok yakında" pill (K-182).
+ * /haberler (built by another stream). If the route is ever unavailable set true: the door renders without a link and
+ * with the "Çok yakında" pill.
  */
 const NEWS_SOON = false;
 
 /**
- * Home v3 "Türkiye'de açıldı" (K-347, K-352, K-353; brief ana-sayfa-v3.md §1). `home.opening` picks the top:
- *  - "pin"   (default): the franchise trailer scene (OpeningStage); HomeHero is NOT rendered (code stays), the doors are a strip;
- *  - "modal": hero slider + closable full-screen opening box; doors keep the pin scene;
+ * Home v3 "Türkiye'de açıldı". `home.opening` picks the top:
+ *  - "pin"   (default): the franchise trailer scene (OpeningStage); HomeHero is NOT rendered (code stays);
+ *  - "modal": hero slider + closable full-screen opening box;
  *  - "none":  hero slider only.
- * Then counters → Vitrin 1 → video → campaigns → Vitrin 2 (tabs) → Kapılar → brands. The shelf wall is gone (K-351).
- * Preview: ?opening=pin|modal|none re-renders the top (and doors) for that request via a dynamic hole; the default
- * stays in the static shell and is only hidden by CSS, so normal visitors pay nothing. No product repeats (K-008).
+ * Then counters → Vitrin 1 → video → campaigns → Vitrin 2 (tabs) → Kapılar (pinned scene in every mode) → brands.
+ * Preview: ?opening=pin|modal|none re-renders the top for that request via a dynamic hole; the default
+ * stays in the static shell and is only hidden by CSS, so normal visitors pay nothing. No product repeats.
  */
 export async function generateMetadata(): Promise<Metadata> {
   await initLocale();
@@ -49,11 +63,10 @@ const isOpeningMode = (v: unknown): v is OpeningMode => v === "pin" || v === "mo
 const HIDE_DEFAULT = "[data-opening-default]{display:none!important}";
 
 /** Preview only (?opening=): a dynamic hole, so the page itself stays static. Renders nothing for no/unknown/default values. */
-async function OpeningOverride({ searchParams, part, variants }: { searchParams: HomeSearch; part: "top" | "doors"; variants: Record<OpeningMode, ReactNode> }) {
+async function OpeningOverride({ searchParams, variants }: { searchParams: HomeSearch; variants: Record<OpeningMode, ReactNode> }) {
   const raw = (await searchParams).opening;
   const mode = Array.isArray(raw) ? raw[0] : raw;
   if (!isOpeningMode(mode) || mode === home.opening) return null;
-  if (part === "doors" && (mode === "pin") === (home.opening === "pin")) return null; // modal and none share the pinned doors
   return (
     <>
       <style>{HIDE_DEFAULT}</style>
@@ -106,8 +119,13 @@ export default async function HomePage({ searchParams }: { searchParams: HomeSea
 
   const trBrands = [...brands].sort((a, b) => b.count - a.count);
   const vitrinCodes = vitrin1.map((p) => p.code);
-  /** Trailer packshots: hero codes first, then more Türkiye products that are not in Vitrin 1 (price-less, hero exception K-062). */
-  const stageProducts = [...hero, ...withImage.slice(8)].filter((p, i, a) => a.findIndex((x) => x.id === p.id) === i).slice(0, 8);
+  /**
+   * Trailer packshots (price-less, hero exception): only transparent-background shots, because the closing scene sets
+   * them straight on a photo. Hero codes first, then products outside Vitrin 1, then any other cutout.
+   */
+  const stageProducts = [...hero, ...withImage.slice(8), ...withImage.slice(0, 8)]
+    .filter((p, i, a) => a.findIndex((x) => x.id === p.id) === i && isCutout(p.image?.src))
+    .slice(0, 8);
 
   const top = (mode: OpeningMode) => {
     const stage = <OpeningStage mode={mode === "pin" ? "pin" : "modal"} data={opening} products={stageProducts} counts={counts} />;
@@ -116,10 +134,8 @@ export default async function HomePage({ searchParams }: { searchParams: HomeSea
     if (mode === "modal") return (<>{slider}{stage}</>);
     return slider;
   };
-  const doorsFor = (mode: OpeningMode) => <HomeDoors items={doors} premiumProduct={premiumLead} pvProducts={slidePv} strip={mode === "pin"} />;
 
   const topVariants: Record<OpeningMode, ReactNode> = { pin: top("pin"), modal: top("modal"), none: top("none") };
-  const doorVariants: Record<OpeningMode, ReactNode> = { pin: doorsFor("pin"), modal: doorsFor("modal"), none: doorsFor("none") };
 
   return (
     <>
@@ -128,36 +144,35 @@ export default async function HomePage({ searchParams }: { searchParams: HomeSea
         {topVariants[home.opening]}
       </div>
       <Suspense fallback={null}>
-        <OpeningOverride searchParams={searchParams} part="top" variants={topVariants} />
+        <OpeningOverride searchParams={searchParams} variants={topVariants} />
       </Suspense>
-      <CounterBand counts={counts} />
-      {primary && (
-        <div id="vitrin1" className="scroll-mt-24">
-          <Showcase
-            id="vitrin1-title"
-            eyebrow={t("home.v2.showcase1.eyebrow")}
-            title={t("home.v2.showcase1.title")}
-            lead={t("home.showcase1.body")}
-            href={primary.href}
-            total={primary.total}
-            products={vitrin1}
-          />
-        </div>
-      )}
+      <HomeFlow lines={FLOW_TOP}>
+        <CounterBand counts={counts} />
+        {primary && (
+          <div id="vitrin1" className="scroll-mt-24">
+            <Showcase
+              id="vitrin1-title"
+              eyebrow={t("home.v2.showcase1.eyebrow")}
+              title={t("home.v2.showcase1.title")}
+              lead={t("home.showcase1.body")}
+              href={primary.href}
+              total={primary.total}
+              products={vitrin1}
+            />
+          </div>
+        )}
+      </HomeFlow>
       <VideoBand />
-      <CampaignSection exclude={vitrinCodes} />
-      <TabbedShowcase tabs={tabs} />
+      <HomeFlow lines={FLOW_MID}>
+        <CampaignSection exclude={vitrinCodes} />
+        <TabbedShowcase tabs={tabs} />
+      </HomeFlow>
       <div className="bg-cream-50 px-gutter">
         <ScrollSvg mode="draw" className="pointer-events-none mx-auto hidden max-w-page lg:block">
           <DividerLeafVine className="h-auto w-full" />
         </ScrollSvg>
       </div>
-      <div data-opening-default="" className="contents">
-        {doorVariants[home.opening]}
-      </div>
-      <Suspense fallback={null}>
-        <OpeningOverride searchParams={searchParams} part="doors" variants={doorVariants} />
-      </Suspense>
+      <HomeDoors items={doors} premiumProduct={premiumLead} pvProducts={slidePv} />
       <Brands brands={trBrands} />
     </>
   );

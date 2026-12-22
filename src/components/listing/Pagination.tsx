@@ -1,7 +1,7 @@
 /**
- * Numbered pagination (K-173): ‹ 1 … 4 5 6 … N ›. Server component, plain links (works without JS, crawlable).
+ * Numbered pagination: ‹ 1 … 4 5 6 … N ›. Server component, plain links (works without JS, crawlable).
  * - Current page: aria-current="page", not a link.
- * - Prev/next at the ends render as aria-disabled spans (no empty/"#" links, K-182).
+ * - Prev/next at the ends render as aria-disabled spans (no empty/"#" links).
  * - < 640px a narrower window is used (‹ 1 … 5 … N ›) so it fits 360px.
  */
 import Link from "@/lib/i18n/Link";

@@ -1,5 +1,5 @@
 /**
- * Search primitives (K-028): Turkish character folding (Cyrillic kept as is, K-321), tokenising, light typo tolerance.
+ * Search primitives: Turkish character folding (Cyrillic kept as is), tokenising, light typo tolerance.
  * Pure and dependency-free — safe for server and client. The catalog index lives in src/lib/catalog.
  */
 

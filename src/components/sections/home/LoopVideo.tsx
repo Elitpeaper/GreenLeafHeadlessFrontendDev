@@ -12,9 +12,9 @@ export interface LoopSource {
 type NetworkInformation = { saveData?: boolean; effectiveType?: string };
 
 /**
- * Silent decorative loop (K-348, K-357; ana-sayfa-v3 §4). Nothing is requested until the band is within one screen
+ * Silent decorative loop (ana-sayfa-v3). Nothing is requested until the band is within one screen
  * (preload="none", src set late); it plays only while visible and pauses off-screen, in a hidden tab and while a modal
- * or drawer holds the scroll lock (performance, not a control: there is NO pause button, K-350). With Save-Data, a 2g/3g
+ * or drawer holds the scroll lock (performance, not a control: there is NO pause button). With Save-Data, a 2g/3g
  * connection or ?motion=off the poster stays and the video file is never fetched. The poster is rendered by the parent
  * (next/image) under this layer; the video fades in once it is really playing.
  */

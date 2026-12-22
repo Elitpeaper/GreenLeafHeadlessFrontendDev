@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("sss.title"), description: t("sss.intro"), alternates: localeAlternates("/sss") };
 }
 
-/** K-314: an answer linking to a switched-off page falls back to `aPassive`, or the question is left out. */
+/** An answer linking to a switched-off page falls back to `aPassive`, or the question is left out. */
 function resolvePassive({ aPassive, ...item }: FaqItem): FaqItem[] {
   const linksPassive = [...item.a.matchAll(/\]\(([^)\s]+)\)/g)].some((m) => isPagePassive(m[1]!));
   if (!linksPassive) return [item];
@@ -39,7 +39,7 @@ function loadFaq(): FaqCategory[] {
 
 const plain = (s: string) => s.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\n{2,}/g, " ");
 
-/** /sss (K-269): FAQ with category anchors, client-side search, accordions and FAQPage JSON-LD. */
+/** /sss: FAQ with category anchors, client-side search, accordions and FAQPage JSON-LD. */
 export default async function FaqPage() {
   await initLocale();
   const categories = loadFaq();

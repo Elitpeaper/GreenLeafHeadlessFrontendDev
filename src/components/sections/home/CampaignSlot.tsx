@@ -40,7 +40,7 @@ const subscribe = (cb: () => void) => {
 /** Stable within a minute (required by useSyncExternalStore); null on the server and during hydration. */
 const nowMinute = () => Math.floor(Date.now() / 60_000) * 60_000;
 
-/** Plate colours per theme. Text on brand-lime / brand-blue blocks is forest-950 only (K-236). */
+/** Plate colours per theme. Text on brand-lime / brand-blue blocks is forest-950 only. */
 const PLATE: Record<CampaignCard["theme"], { box: string; eyebrow: string; cta: string; dark: boolean }> = {
   brand: { box: "bg-forest-900 text-cream-100", eyebrow: "text-lime-200", cta: "cream", dark: true },
   gold: { box: "bg-forest-950 text-cream-100 ring-1 ring-inset ring-gold-300/60", eyebrow: "text-gold-300", cta: "cream", dark: true },
@@ -51,12 +51,12 @@ const CTA_CREAM = "bg-[linear-gradient(180deg,var(--color-cream-50),var(--color-
 const CTA_FOREST = "bg-forest-900 text-cream-50 shadow-tile";
 
 /**
- * "Kampanya alanı" (K-348, K-349, K-359, K-379; ana-sayfa-v3 §6). The server hands over candidate cards; this client
+ * "Kampanya alanı" (ana-sayfa-v3). The server hands over candidate cards; this client
  * slot applies the exact time filter (a prerender's clock goes stale) and the members-only view. Before hydration the
  * server's first card is drawn (CLS 0). 1 campaign = split banner (+ product cards), 2-3 = one big banner + side tiles.
  * No price, no discount arithmetic and no strike-through on a banner; prices live only on the white product cards the
- * server passes in `slots` (K-036). Members-only cards show the "Üyelere özel" badge and a sign-up CTA (passive
- * "Çok yakında" while /uye-ol is switched off, K-208). No campaign active -> the fallback banner, or nothing.
+ * server passes in `slots`. Members-only cards show the "Üyelere özel" badge and a sign-up CTA (passive
+ * "Çok yakında" while /uye-ol is switched off). No campaign active -> the fallback banner, or nothing.
  */
 export function CampaignSlot({
   cards,

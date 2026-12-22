@@ -71,7 +71,7 @@ function AddressForm({ initial, onDone, onCancel }: { initial?: Address; onDone:
   );
 }
 
-/** /hesap/adresler: list + inline add / edit / delete (K-370 §5.1). Addresses never leave this device (K-349). */
+/** /hesap/adresler: list + inline add / edit / delete. Addresses never leave this device. */
 export function AddressesPanel() {
   const { t } = useT();
   const [list, setList] = useState<Address[] | null>(null);

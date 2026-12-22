@@ -1,9 +1,9 @@
 /**
- * Opening trailer content (K-347, K-377, K-378). Server-only: the only module that reads data/content/opening.<lang>.json.
- * The file holds realistic sample content until the franchise panel delivers the real one (K-378); only this module
+ * Opening trailer content. Server-only: the only module that reads data/content/opening.<lang>.json.
+ * The file holds realistic sample content until the franchise panel delivers the real one; only this module
  * changes then. Never shows "sample/placeholder" wording in the UI.
  *
- * Empty-slot rules (K-355, ana-sayfa-v3 §2.3):
+ * Empty-slot rules (ana-sayfa-v3):
  *  - owner name = src/config/site.ts (single source); owner photo: opening file -> Biz Kimiz owner photo -> null
  *    (null = typographic initials portrait, never a fake photo);
  *  - owner quote: opening file -> Biz Kimiz first message, but never while biz-kimiz.placeholder (lorem ipsum) is true;
@@ -33,7 +33,7 @@ export interface OpeningLink {
 }
 
 export interface OpeningData {
-  /** Modal replay rule: localStorage gl-opening keeps the last closed version (ana-sayfa-v3 §3). */
+  /** Modal replay rule: localStorage gl-opening keeps the last closed version (ana-sayfa-v3). */
   contentVersion: number;
   /** ISO date of the opening. */
   openingDate: string;
@@ -47,6 +47,8 @@ export interface OpeningData {
   journey: { origin: string; destination: string; sentence: string; originPhoto: OpeningImage | null; destinationPhoto: OpeningImage | null };
   /** Photos that flash behind the three numbers (S4), in order. */
   flash: OpeningImage[];
+  /** Backdrop of the closing product scene (rainforest with water). */
+  jungle: OpeningImage | null;
   stats: { products: string; categories: string; brands: string; sentence: string };
   owner: { name: string; initials: string; title: string; quote: string | null; photo: OpeningImage | null };
   finale: { kicker: string; word: string; lead: string };
@@ -64,7 +66,7 @@ interface OpeningFile {
   brandWord: string;
   tagline: string;
   journey: { origin: string; destination: string; sentence: string };
-  photos: { origin: PhotoField; destination: PhotoField; flash: PhotoField[] };
+  photos: { origin: PhotoField; destination: PhotoField; flash: PhotoField[]; jungle?: PhotoField };
   stats: OpeningData["stats"];
   owner: { title: string; quote: string | null; photo: PhotoField };
   finale: OpeningData["finale"];
@@ -114,6 +116,7 @@ export async function getOpening(): Promise<OpeningData> {
     tagline: f.tagline,
     journey: { ...f.journey, originPhoto: photo(f.photos.origin), destinationPhoto: photo(f.photos.destination) },
     flash: f.photos.flash.map(photo).filter((p): p is OpeningImage => p !== null),
+    jungle: photo(f.photos.jungle),
     stats: f.stats,
     owner: {
       name: site.sellerName,

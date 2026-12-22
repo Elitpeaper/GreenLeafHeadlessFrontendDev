@@ -1,5 +1,5 @@
 /**
- * Atmosphere image slots (K-102: licensed photos only). Source of truth = ui-tasarimci's manifest
+ * Atmosphere image slots (licensed photos only). Source of truth = ui-tasarimci's manifest
  * data/content/stock-images.json, read ONLY through the typed accessor `@/lib/images` (frontend-mimar review 1 #1).
  * A missing slot returns null and the section falls back to the brand composition.
  */

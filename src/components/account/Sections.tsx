@@ -2,7 +2,7 @@
 
 /**
  * One client wrapper per /hesap/* section: MemberShell needs a render prop, which a server page cannot pass, so each
- * page renders one of these. Every section is guarded (guest -> /giris?donus=…, K-370 §5.2).
+ * page renders one of these. Every section is guarded (guest -> /giris?donus=…).
  */
 import { AddressesPanel } from "@/components/account/AddressesPanel";
 import { CampaignsPanel } from "@/components/account/CampaignsPanel";

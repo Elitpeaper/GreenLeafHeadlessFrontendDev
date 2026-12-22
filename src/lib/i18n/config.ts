@@ -1,5 +1,5 @@
 /**
- * Locales (K-321). Pure and dependency-free: safe in server, client, next.config-like scripts and node:test.
+ * Locales. Pure and dependency-free: safe in server, client, next.config-like scripts and node:test.
  * Turkish is the default and has no URL prefix; English lives under /en, Russian under /ru. Path segments stay the same
  * in every language (/en/urunler), so switching the language only changes the prefix.
  */

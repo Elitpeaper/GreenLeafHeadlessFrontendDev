@@ -1,12 +1,12 @@
 "use client";
 
 /**
- * Mobile/tablet navigation drawer (< 1024px) — mega-menu.md §2, wireframe B1–B3.
- * <dialog> opened through the modal layer (src/lib/a11y/modal-layer.ts, K-288/P-02): top layer, focus trap, Esc,
+ * Mobile/tablet navigation drawer (< 1024px), wireframe B1–B3.
+ * <dialog> opened through the modal layer (src/lib/a11y/modal-layer.ts): top layer, focus trap, Esc,
  * deferred inert background, scroll lock — without showModal()'s full-document style pass.
  * The panel body (MobileNavPanel) loads lazily: on pointer/focus intent, on first open, or at browser idle; its images,
- * featured products and promos come from /api/menu on the same intent (menu-media.ts, P-08).
- * No hover recolor on touch (K-066). Motion hooks: data-motion="mobile-nav".
+ * featured products and promos come from /api/menu on the same intent (menu-media.ts).
+ * No hover recolor on touch. Motion hooks: data-motion="mobile-nav".
  */
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";

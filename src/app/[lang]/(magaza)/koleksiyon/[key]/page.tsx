@@ -18,12 +18,12 @@ import { ThemeScope } from "@/lib/theme/ThemeScope";
 import { t } from "@/lib/ui-text";
 
 /**
- * Dev-only check off: this page reads `params` and waits on purpose. No skeleton (K-192: it shifted the layout), slow
- * navigations show the forest curtain (K-308), and unknown addresses keep a real 404 status.
+ * Dev-only check off: this page reads `params` and waits on purpose. No skeleton (it shifted the layout), slow
+ * navigations show the forest curtain, and unknown addresses keep a real 404 status.
  */
 export const instant = false;
 
-/** Non-empty collections only (empty = 404 + hidden, SAYFA-HARITASI #4). */
+/** Non-empty collections only (empty = 404 + hidden). */
 export async function generateStaticParams() {
   return (await runWithLocale("tr", () => getCollectionKeys())).map((key) => ({ key }));
 }
@@ -35,8 +35,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/koleksiyon
 }
 
 /**
- * Collection = listing variant (kategori.md "Varyant: Koleksiyon"). Themed collections (K-065, K-092, K-101,
- * premium-theme.md §5.1) get the deep forest hero with gold foil ornaments; prices stay on light cards.
+ * Collection = listing variant ("Varyant: Koleksiyon"). Themed collections get the deep forest hero with gold foil
+ * ornaments; prices stay on light cards.
  */
 export default async function CollectionPage({ params, searchParams }: PageProps<"/[lang]/koleksiyon/[key]">) {
   await initLocale();

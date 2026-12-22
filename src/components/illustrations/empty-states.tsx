@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { C, Leaf, Part, Svg, ink, sparkD, type IllustrationProps, type SvgInteract } from "./base";
 
 /**
- * 10 "Çok yakında" / empty-state illustrations (K-181, K-182). Shared 240×200 stage:
+ * 10 "Çok yakında" / empty-state illustrations. Shared 240×200 stage:
  *   backdrop (soft blob + ground line) · object (the subject, ink line art + tint) · leaves (two sprigs) · sparkles.
  * Pair every illustration with a heading + one clear action in text — the drawing never carries the message alone.
  * Render 160–240 px wide.

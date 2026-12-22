@@ -1,13 +1,13 @@
 import { useId, type CSSProperties, type ReactNode, type SVGProps } from "react";
 
 /**
- * Greenleaf SVG illustration library — shared primitives (owner: ui-tasarimci, K-175 / K-179).
+ * Greenleaf SVG illustration library — shared primitives (owner: ui-tasarimci).
  *
  * Contract for every illustration:
  * - Root <svg> carries `data-svg-interact` (bloom | sway | draw | spin | parallax). hareket-tasarimcisi binds the
  *   hover behaviour to it; without JS/CSS the drawing is static and complete.
  * - Moving groups carry `data-svg-part="<name>"`, a stagger index `--i`, and a pivot (transform-box: fill-box).
- * - Colours come from runtime accent tokens, so hover-recolor zones (K-066) and the premium theme repaint them.
+ * - Colours come from runtime accent tokens, so hover-recolor zones and the premium theme repaint them.
  *   Line work uses `currentColor` (defaults to ink via the parent's text colour).
  * - Decorative by default (`aria-hidden`). Pass `title` when the drawing carries meaning -> role="img".
  * - The Greenleaf mark / pinwheel is never drawn. Leaves only *echo* its translucent, overlapping language.
@@ -37,7 +37,7 @@ export const C = {
   gold500: "var(--color-gold-500, #C9A24B)",
   gold700: "var(--color-gold-700, #8A6A1F)",
   forest: "var(--color-forest-900, #0F3B22)",
-  // v1.2 reference palette (K-186). Fallbacks because unused theme vars may be tree-shaken.
+  // v1.2 reference palette. Fallbacks because unused theme vars may be tree-shaken.
   forest5: "var(--color-forest-500, #2E8A55)",
   forest6: "var(--color-forest-600, #226E45)",
   forest7: "var(--color-forest-700, #1A5A3A)",

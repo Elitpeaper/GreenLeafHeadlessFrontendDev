@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Shared open state of the "Keşfet" all-pages panel (K-266). Three entry points open the same panel: sub-nav trigger,
+ * Shared open state of the "Keşfet" all-pages panel. Three entry points open the same panel: sub-nav trigger,
  * compact-header compass button, mega menu footer link. `trigger` remembers the element to return focus to on Esc.
  */
 import { create } from "zustand";

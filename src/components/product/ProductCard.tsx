@@ -1,5 +1,5 @@
 /**
- * ProductCard — the site's ONE product card (product-card.md, K-030, K-036, K-062, K-174 redesign). Isomorphic.
+ * ProductCard — the site's ONE product card (redesign). Isomorphic.
  *
  * STABLE API (Developer B imports these — do not break):
  *
@@ -14,7 +14,7 @@
  *   Variants are automatic from data:
  *     availability "yakinda" → "Türkiye'ye yakında" badge, no prices, PV chip, no cart button
  *     theme "premium-gold"    → gold foil tile, gold glow + double rule, "Premium" eyebrow (prices/CTA unchanged)
- *     accent (palette)        → tile tint in product colours; data-tint = trigger of the cheap showcase tint (K-297)
+ *     accent (palette)        → tile tint in product colours; data-tint = trigger of the cheap showcase tint
  *     hoverImage (optional)   → if the data layer provides `hoverImage`, it cross-fades in on hover
  *
  *   <ProductCardMini product={p} />                horizontal link card (mega menu, search panel, empty cart)
@@ -22,9 +22,9 @@
  *
  *   <ProductCardSkeleton />                        same footprint, CLS 0 (motion hook data-motion="skeleton")
  *
- * K-174 anatomy: frameless card; the 4:5 image tile carries the tint, shadow and all
+ * Anatomy: frameless card; the 4:5 image tile carries the tint, shadow and all
  * overlays (badge top-left, heart top-right, detail panel + quick add bottom). The cart action is ALWAYS visible
- * (round bag button, bottom-right of the image) and turns + opens into a "Sepete ekle" pill on hover/focus (K-296).
+ * (round bag button, bottom-right of the image) and turns + opens into a "Sepete ekle" pill on hover/focus.
  * Body: brand eyebrow · name (2 lines reserved) · meta (1 line reserved) · prices pinned to the bottom (mt-auto),
  * so every card in a row lines up.
  *
@@ -32,7 +32,7 @@
  * Motion hooks (hareket-tasarimcisi): data-product-card (lift + vanilla-tilt), data-card-shadow (article::before), data-card-tile
  * (+::after accent glow), data-card-glare (+::after sweep), data-motion="card-media" (the <img>) | "card-band" | "card-reveal".
  *
- * K-288 DOM diet (was 56 elements per card, now ~25): decoration lives in pseudo-elements, dt/dd are flat, the body has
+ * DOM diet (was 56 elements per card, now ~25): decoration lives in pseudo-elements, dt/dd are flat, the body has
  * no wrapper, the second hover image is the only optional extra. Hover state is a single [data-product-card]:hover in
  * motion.css (no :has(), no group-hover utilities), and the card root carries `contain: layout style`.
  */
@@ -50,7 +50,7 @@ import { PriceBlock } from "./Price";
 
 export const CARD_GRID_SIZES = "(min-width: 1280px) 290px, (min-width: 1024px) 24vw, (min-width: 640px) 32vw, 46vw";
 
-/** K-288: the tile light (white halo behind the packshot + podium shadow) is the tile's ::before — no extra elements. */
+/** The tile light (white halo behind the packshot + podium shadow) is the tile's ::before — no extra elements. */
 const TILE_LIGHT =
   "before:pointer-events-none before:absolute before:inset-0 before:content-[''] before:[background:radial-gradient(closest-side_at_50%_44%,var(--color-surface)_0%,color-mix(in_oklab,var(--color-surface)_55%,transparent)_55%,transparent_100%),radial-gradient(closest-side,color-mix(in_oklab,var(--accent-line)_70%,transparent),transparent)_50%_88.4%/56%_5%_no-repeat]";
 const TILE_LIGHT_GOLD =
@@ -62,10 +62,10 @@ export interface ProductCardProps {
   sizes?: string;
   headingLevel?: 2 | 3 | 4;
   /**
-   * Surface the card sits on (K-186: the card itself is always white).
-   *   "default" — white page, frameless card (K-200).
+   * Surface the card sits on (the card itself is always white).
+   *   "default" — white page, frameless card.
    *   "plate"   — cream / tinted light surface (e.g. home Vitrin 2 on cream-50): white plate behind the whole card.
-   *   "forest"  — dark forest surface (K-189): white plate + forest-toned shadow.
+   *   "forest"  — dark forest surface: white plate + forest-toned shadow.
    */
   surface?: "default" | "plate" | "forest";
   className?: string;
@@ -74,7 +74,7 @@ export interface ProductCardProps {
 export function ProductCard({ product: p, priority = false, sizes = CARD_GRID_SIZES, headingLevel = 3, surface = "default", className = "" }: ProductCardProps) {
   const H = `h${headingLevel}` as "h2" | "h3" | "h4";
   const titleId = `pc-${p.id}`;
-  // A-3: a TR product that is not sellable (price-implausible, no price, publishReady=false in preview) never shows price or cart.
+  // A TR product that is not sellable (price-implausible, no price, publishReady=false in preview) never shows price or cart.
   const notSellable = p.availability === "tr" && !p.sellable;
   const comingSoon = p.availability === "yakinda" || notSellable;
   const premium = p.theme === "premium-gold";
@@ -98,7 +98,7 @@ export function ProductCard({ product: p, priority = false, sizes = CARD_GRID_SI
     >
       {/* ------------------------------------------------------------ image tile */}
       {/* The hover depth is a pre-painted shadow layer (article::before, only its opacity moves). Tilt + cursor glare =
-          vanilla-tilt (card-tilt.ts, K-298). */}
+          vanilla-tilt (card-tilt.ts). */}
       <div
         data-card-tile=""
         className={`relative aspect-[4/5] overflow-hidden rounded-tile shadow-xs ${premium ? TILE_LIGHT_GOLD : TILE_LIGHT} ${
@@ -109,7 +109,7 @@ export function ProductCard({ product: p, priority = false, sizes = CARD_GRID_SI
               : "bg-cream-100"
         }`}
       >
-        {/* K-272 hover light: a pre-painted glare layer that card-tilt.ts slides under the cursor (vanilla-tilt tiltChange);
+        {/* Hover light: a pre-painted glare layer that card-tilt.ts slides under the cursor (vanilla-tilt tiltChange);
             its ::after is the one-shot sweep */}
         <span aria-hidden="true" data-card-glare="" className="pointer-events-none absolute inset-0 z-[3]" />
 
@@ -157,12 +157,12 @@ export function ProductCard({ product: p, priority = false, sizes = CARD_GRID_SI
             {detail}
           </p>
         )}
-        {/* K-296: always-visible round quick add (image bottom-right) that turns and opens into a labelled pill on hover/focus. */}
+        {/* Always-visible round quick add (image bottom-right) that turns and opens into a labelled pill on hover/focus. */}
         {p.sellable && !comingSoon && (
           <AddToCartButton code={p.code} name={p.name} variant="quick" className="absolute bottom-2 right-2 z-[4] @min-[220px]/card:bottom-3 @min-[220px]/card:right-3" />
         )}
         {comingSoon && (
-          // K-272 / K-296: same round button -> pill opening as the cart button, but "Ürünü incele" (no add to cart, K-038).
+          // Same round button -> pill opening as the cart button, but "Ürünü incele" (no add to cart).
           // Decorative: the whole card is already the link (title ::after), so clicks pass through. The round disc is the
           // arrow svg itself (padding + ring), not a wrapper.
           <span

@@ -1,6 +1,6 @@
 /*
- * K-287 loading OPTIONS (hareket-tasarimcisi prototype, not wired to the site yet).
- * Plan + numbers: docs/tasarim/loading-secenekleri.md. Demo: /hareket-lab/loading/{a,b,c,d}.
+ * Loading OPTIONS (hareket-tasarimcisi prototype, not wired to the site yet).
+ * Demo: /hareket-lab/loading/{a,b,c,d}.
  *
  * Contract (same for all four):
  *   .gl-ld[data-ld=a|b|c|d][data-mode=splash|transition][data-phase=in|out][data-scope=stage|fixed]

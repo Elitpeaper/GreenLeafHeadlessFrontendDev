@@ -2,9 +2,9 @@
  * MotionRuntime core (client only). One instance per page, mounted by <MotionRoot />.
  * Wires every [data-motion] element globally with event delegation and shared observers,
  * so page components need no motion code. Animation itself lives in motion.css (CSS) or WAAPI here;
- * only transform/opacity (individual translate/scale/rotate) are animated (K-297: no custom-property animation).
+ * only transform/opacity (individual translate/scale/rotate) are animated (no custom-property animation).
  *
- * Spec: docs/tasarim/hareket.md. Budget: ~5 kB gz (K-097).
+ * Budget: ~5 kB gz.
  */
 import { primitivesOf, type MotionPrimitive } from "./ids";
 import { motionScrollTo } from "./helpers";
@@ -70,9 +70,9 @@ export function startMotionRuntime(opts: { bootHref?: string } = {}): Cleanup {
     cancelAnimationFrame(raf);
     steps.clear();
   });
-  cleanups.push(startSmoothScroll()); // K-256: Lenis (lazy chunk), desktop fine pointer + full tier only
-  cleanups.push(startTintZones()); // K-297: cheap showcase tint (opacity cross-fade of one backdrop, no rAF)
-  cleanups.push(startCardTilt()); // K-298: vanilla-tilt on hovered cards only (lazy, fine pointer + full tier)
+  cleanups.push(startSmoothScroll()); // Lenis (lazy chunk), desktop fine pointer + full tier only
+  cleanups.push(startTintZones()); // Cheap showcase tint (opacity cross-fade of one backdrop, no rAF)
+  cleanups.push(startCardTilt()); // Vanilla-tilt on hovered cards only (lazy, fine pointer + full tier)
   // counters/pops of elements mounted after this moment may animate (hydration never pops)
   const liveTimer = window.setTimeout(() => root.setAttribute("data-motion-live", ""), 1200);
   cleanups.push(() => window.clearTimeout(liveTimer));
@@ -115,7 +115,7 @@ export function startMotionRuntime(opts: { bootHref?: string } = {}): Cleanup {
     fx = null;
   });
 
-  // K-264: the OS reduced-motion setting no longer changes the tier (html[data-motion] is the single source,
+  // The OS reduced-motion setting no longer changes the tier (html[data-motion] is the single source,
   // switched live by the footer "Hareketi azalt" control through preference.ts).
 
   listen(doc, "pointerdown", () => (lastInput = performance.now()), { capture: true, passive: true });
@@ -423,12 +423,12 @@ export function startMotionRuntime(opts: { bootHref?: string } = {}): Cleanup {
       const col = r.width > 0 && host.parentElement ? Math.round((r.left - host.parentElement.getBoundingClientRect().left) / r.width) : 0;
       mark(host, Math.min(Math.max(col, 0), 5) * STAGGER.step);
     });
-    // section headings (h2) are revealed by the GSAP SplitText scene (fx.ts, K-265), not here
+    // section headings (h2) are revealed by the GSAP SplitText scene (fx.ts), not here
   }
 
-  // ------------------------------------------------------------ interactive SVG (K-179)
+  // ------------------------------------------------------------ interactive SVG
   const svgHosts = new Map<Element, Set<SVGSVGElement>>();
-  const hostOfSvg = new WeakMap<SVGSVGElement, Element>(); // P-09: resolved once in initSvg, never per frame
+  const hostOfSvg = new WeakMap<SVGSVGElement, Element>(); // Resolved once in initSvg, never per frame
   const hot = new Set<SVGSVGElement>();
   const svgIo = new IntersectionObserver(
     (entries) => {
@@ -506,7 +506,7 @@ export function startMotionRuntime(opts: { bootHref?: string } = {}): Cleanup {
     pxQueued = true;
     loop.add(() => {
       pxQueued = false;
-      // P-09: cached host, rect read once per scroll/resize generation, all reads before all writes
+      // Cached host, rect read once per scroll/resize generation, all reads before all writes
       const out: [SVGSVGElement, string, string][] = [];
       for (const s of hot) {
         if (!(s.getAttribute("data-svg-interact") ?? "").includes("parallax")) continue;
@@ -528,7 +528,7 @@ export function startMotionRuntime(opts: { bootHref?: string } = {}): Cleanup {
   let scrollPos = 0;
   function onScroll() {
     // read in the scroll event (style is clean there and ScrollTrigger reads it too); the rAF step must not read
-    // scrollY after GSAP has written styles in the same frame (forced style recalc, PERFORMANS-DENETIMI-1 round 2)
+    // scrollY after GSAP has written styles in the same frame (forced style recalc, round 2)
     scrollPos = scrollY;
     if (ticking) return;
     ticking = true;
@@ -592,10 +592,10 @@ export function startMotionRuntime(opts: { bootHref?: string } = {}): Cleanup {
     }
   });
 
-  // ------------------------------------------------------------ navigation loader (K-170)
+  // ------------------------------------------------------------ navigation loader
   // A same-origin link click that has not changed the URL after 150 ms shows the branded overlay (html attribute
   // only, CSS in motion.css). Cleared when the URL changes, on popstate, or after 10 s. Fast (prefetched) moves never show it.
-  // K-308: the forest curtain rises while pending; once the new page is there it lifts (data-nav-leaving). It stays at
+  // The forest curtain rises while pending; once the new page is there it lifts (data-nav-leaving). It stays at
   // least NAV_COVER_MS so a just-started rise is never cut into a flicker.
   const NAV_COVER_MS = 450;
   const NAV_LEAVE_MS = 760;
@@ -617,7 +617,7 @@ export function startMotionRuntime(opts: { bootHref?: string } = {}): Cleanup {
     if (wait > 0) navWatch = window.setTimeout(lift, wait);
     else lift();
   };
-  // K-308: the splash curtain is pure CSS; drop its attribute once it has lifted
+  // The splash curtain is pure CSS; drop its attribute once it has lifted
   if (root.hasAttribute("data-splash")) window.setTimeout(() => root.removeAttribute("data-splash"), 2400);
   listen(doc, "click", (e) => {
     if (e.defaultPrevented && !(e.target as Element)?.closest?.("a[href]")) return;
@@ -645,7 +645,7 @@ export function startMotionRuntime(opts: { bootHref?: string } = {}): Cleanup {
   listen(window, "popstate" as keyof DocumentEventMap, navDone);
   cleanups.push(navDone);
 
-  // ------------------------------------------------------------ K-233 / S-067 b: hero intro only on a full page load
+  // ------------------------------------------------------------ hero intro only on a full page load
   // The boot script sets html[data-intro]; any client-side URL change (link, back/forward, router.push) removes it,
   // so the home hero does not replay its entrance when the visitor comes back to / in the same session.
   const bootHref = opts.bootHref ?? location.href.split("#")[0];
@@ -653,7 +653,7 @@ export function startMotionRuntime(opts: { bootHref?: string } = {}): Cleanup {
     if (root.hasAttribute("data-intro") && location.href.split("#")[0] !== bootHref) root.removeAttribute("data-intro");
   };
   listen(window, "popstate" as keyof DocumentEventMap, introCheck);
-  // P-11: no idle polling. Client navigations are seen through the History API (Next's router calls pushState /
+  // No idle polling. Client navigations are seen through the History API (Next's router calls pushState /
   // replaceState), wrapped only while html[data-intro] is still present, then restored.
   if (root.hasAttribute("data-intro")) {
     const h = history;
@@ -698,10 +698,10 @@ export function startMotionRuntime(opts: { bootHref?: string } = {}): Cleanup {
     if (el && !el.contains(e.relatedTarget as Node | null)) el.style.translate = "";
   });
 
-  // hover recolor (K-066): moved to tint-zone.ts (K-297, opacity cross-fade, no custom-property animation)
+  // hover recolor: moved to tint-zone.ts (opacity cross-fade, no custom-property animation)
 
   // ------------------------------------------------------------ DOM changes (client navigation, conditional UI)
-  // P-01: nodes GSAP adds by itself are ignored: ScrollTrigger's pin-spacer (and the pinned element it re-wraps), its
+  // Nodes GSAP adds by itself are ignored: ScrollTrigger's pin-spacer (and the pinned element it re-wraps), its
   // 100vh measuring div on <body>, and SplitText line wrappers inside a wired heading. Re-scanning them restarted
   // ScrollTrigger.refresh() forever.
   const body = doc.body;

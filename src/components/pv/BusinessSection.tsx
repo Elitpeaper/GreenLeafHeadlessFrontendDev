@@ -4,10 +4,10 @@ import { getBusinessNews } from "@/lib/content/business-news";
 import { t, tRawPlan } from "./plan";
 
 /**
- * "Greenleaf iş fırsatı" (#is-firsati) — K-085, K-099. The ONLY place on the site with earnings content.
+ * "Greenleaf iş fırsatı" (#is-firsati). The ONLY place on the site with earnings content.
  * Disclaimer boxes intentionally not rendered (user instruction); every figure comes from the official marketing plan
  * with attribution. Rendered only when the plan is enabled (config businessPlan / ui pv.business.plan.enabled);
- * today: disabled (S-046, numbers pending) -> the page never shows this section.
+ * today: disabled (numbers pending) -> the page never shows this section.
  */
 export function BusinessSection() {
   const plan = tRawPlan();

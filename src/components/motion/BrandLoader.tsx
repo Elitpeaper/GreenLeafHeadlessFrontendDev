@@ -1,9 +1,9 @@
 import { t } from "@/lib/ui-text";
 
 /**
- * Branded loading indicator (K-170). Server component, pure CSS (motion.css › "brand loader"), no JS.
+ * Branded loading indicator. Server component, pure CSS (motion.css › "brand loader"), no JS.
  * Three brand-coloured leaves (green / lime / blue) on one stem point open in turn while the trio turns in
- * 120° steps — inspired by the pinwheel rhythm, deliberately NOT the 7-cluster logo mark (K-157).
+ * 120° steps — inspired by the pinwheel rhythm, deliberately NOT the 7-cluster logo mark.
  * Below: the brandbook signature stripes fill in a loop. Reduced motion / no motion: static leaves, opacity pulse only.
  *
  *   <BrandLoader />                          inline block (route segments)

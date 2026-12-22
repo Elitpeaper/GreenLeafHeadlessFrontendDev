@@ -1,5 +1,5 @@
 /**
- * Campaign JSON adapter — the ONLY module that reads data/content/campaigns.*.json (K-373, K-378).
+ * Campaign JSON adapter — the ONLY module that reads data/content/campaigns.*.json.
  * The files hold example campaigns until the panel/backend arrives (Medusa Promotions or Shopify discounts): replace
  * this file with an adapter returning the same CampaignDef[]; src/lib/campaigns/index.ts and the UI stay unchanged.
  */

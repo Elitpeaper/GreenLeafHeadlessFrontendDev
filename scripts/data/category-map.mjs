@@ -1,8 +1,8 @@
-// Consumer category taxonomy = K-050 (ONAYLI, docs/plan/BILGI-MIMARISI.md): 12 roots, 2 levels.
-// The RU-path RULES below were written against an earlier 12-root draft ("legacy" slugs); migrate() translates every result to the K-050 slugs,
-// so the rules stay readable and only the MIGRATE table is K-050-specific. Edit only here; the pipeline regenerates everything.
+// Consumer category taxonomy = (ONAYLI): 12 roots, 2 levels.
+// The RU-path RULES below were written against an earlier 12-root draft ("legacy" slugs); migrate() translates every result to the slugs,
+// so the rules stay readable and only the MIGRATE table is-specific. Edit only here; the pipeline regenerates everything.
 
-/** [slug, title_tr, [ [childSlug, childTitle_tr], ... ]] in menu order (K-050 order). (+) = child not listed in BILGI-MIMARISI (ÖNERİ, see DOGRULAMA-RAPORU). */
+/** [slug, title_tr, [ [childSlug, childTitle_tr], ... ]] in menu order. (+) = child added by the data pipeline. */
 export const CONSUMER = [
   ['cilt-bakimi', 'Cilt Bakımı', [['yuz-temizleyiciler', 'Yüz Temizleyiciler'], ['tonik-ve-losyonlar', 'Tonik ve Losyonlar'], ['serumlar', 'Serumlar ve Yüz Yağları'], ['nemlendiriciler', 'Nemlendiriciler ve Kremler'], ['yuz-maskeleri', 'Yüz Maskeleri'], ['goz-cevresi', 'Göz Çevresi Bakımı'], ['dudak-bakimi', 'Dudak Bakımı'], ['gunes-koruma', 'Güneş Koruma'], ['erkek-cilt-bakimi', 'Erkek Cilt Bakımı']]],
   ['makyaj', 'Makyaj', [['yuz-makyaji', 'Yüz Makyajı'], ['goz-makyaji', 'Göz Makyajı'], ['kas', 'Kaş'], ['dudak-makyaji', 'Dudak Makyajı'], ['makyaj-aksesuarlari', 'Makyaj Aksesuarları']]],
@@ -13,12 +13,12 @@ export const CONSUMER = [
   ['ev-ve-temizlik', 'Ev ve Temizlik', [['camasir-deterjanlari', 'Çamaşır Deterjanları'], ['camasir-yardimcilari', 'Yumuşatıcı ve Çamaşır Yardımcıları'], ['bulasik', 'Bulaşık Deterjanları'], ['mutfak-temizleyiciler', 'Mutfak ve Yüzey Temizleyiciler'], ['kirec-ve-gider', 'Kireç ve Gider Açıcılar'], ['oda-kokulari', 'Oda Kokuları'], ['temizlik-aksesuarlari', 'Temizlik Bezleri ve Aksesuarları'], ['hasere-kovucular', 'Haşere Kovucular']]],
   ['anne-ve-cocuk', 'Anne ve Çocuk', [['bebek-bezi', 'Bebek Bezleri'], ['cocuk-agiz-bakimi', 'Çocuk Ağız Bakımı'], ['cocuk-banyo-cilt', 'Çocuk Banyo ve Cilt Bakımı'], ['bebek-mendil', 'Bebek Mendilleri'], ['beslenme-gerecleri', 'Beslenme ve Bakım Gereçleri'], ['cocuk-giyim', 'Çocuk Giyim']]],
   ['hijyen-ve-kagit', 'Hijyen ve Kâğıt Ürünleri', [['kadin-hijyeni', 'Kadın Hijyeni'], ['kagit-mendil', 'Kâğıt ve Islak Mendiller'], ['tuvalet-kagidi', 'Tuvalet Kâğıdı'], ['pamuk', 'Pamuk ve Kulak Çubuğu']]],
-  ['saglik-ve-takviye', 'Sağlık ve Takviye', [['gida-takviyeleri', 'Gıda Takviyeleri'], ['vitaminler', 'Vitaminler'], ['masaj', 'Masaj Ürünleri'], ['bant-ve-yamalar', 'Bant ve Yamalar'], ['diger-saglik-urunleri', 'Diğer Sağlık Ürünleri']]], // (+) bant-ve-yamalar, diger-saglik-urunleri: K-067 publishes what K-053 had excluded
+  ['saglik-ve-takviye', 'Sağlık ve Takviye', [['gida-takviyeleri', 'Gıda Takviyeleri'], ['vitaminler', 'Vitaminler'], ['masaj', 'Masaj Ürünleri'], ['bant-ve-yamalar', 'Bant ve Yamalar'], ['diger-saglik-urunleri', 'Diğer Sağlık Ürünleri']]], // (+) bant-ve-yamalar, diger-saglik-urunleri: publishes what had excluded
   ['mutfak-ve-gida', 'Mutfak ve Gıda', [['mutfak-gerecleri', 'Mutfak Gereçleri'], ['cay-ve-icecek', 'Çay ve İçecekler'], ['gida', 'Gıda']]],
   ['giyim-ve-aksesuar', 'Giyim ve Aksesuar', [['kadin-giyim', 'Kadın İç Giyim ve Çorap'], ['erkek-giyim', 'Erkek İç Giyim ve Çorap'], ['havlular', 'Havlular'], ['terlikler', 'Terlikler'], ['ayakkabi-bakimi', 'Ayakkabı Bakımı'], ['gozlukler', 'Gözlükler'], ['valiz-ve-semsiye', 'Çanta, Valiz ve Şemsiye'], ['tarak-ve-fircalar', 'Saç Fırçası ve Taraklar'], ['arac-ve-kirtasiye', 'Araç ve Kırtasiye']]],
 ];
 
-/** legacy parent -> { legacy child -> [K-050 parent, K-050 child] }; "_" = parent only. */
+/** legacy parent -> { legacy child -> [parent, child] }; "_" = parent only. */
 const M = (p, c) => [p, c];
 const MIGRATE = {
   'cilt-bakimi': { _: M('cilt-bakimi', null), 'yuz-kremleri': M('cilt-bakimi', 'nemlendiriciler'), serumlar: M('cilt-bakimi', 'serumlar'), temizleme: M('cilt-bakimi', 'yuz-temizleyiciler'), maskeler: M('cilt-bakimi', 'yuz-maskeleri'), 'tonik-losyon': M('cilt-bakimi', 'tonik-ve-losyonlar'), 'goz-cevresi': M('cilt-bakimi', 'goz-cevresi'), 'gunes-korumasi': M('cilt-bakimi', 'gunes-koruma'), 'dudak-bakimi': M('cilt-bakimi', 'dudak-bakimi'), 'yuz-yaglari': M('cilt-bakimi', 'serumlar'), 'bakim-setleri': M('setler', 'bakim-setleri') },
@@ -36,22 +36,22 @@ const MIGRATE = {
   'mutfak-gida': { _: M('mutfak-ve-gida', null), 'sofra-mutfak': M('mutfak-ve-gida', 'mutfak-gerecleri'), icecek: M('mutfak-ve-gida', 'cay-ve-icecek'), gida: M('mutfak-ve-gida', 'gida') },
   setler: { _: M('setler', null), 'baslangic-setleri': M('setler', 'baslangic-setleri') },
 };
-/** legacy (parent, child) -> K-050 {parent, child}. Throws on an unknown legacy slug so nothing is silently dropped. */
+/** legacy (parent, child) -> {parent, child}. Throws on an unknown legacy slug so nothing is silently dropped. */
 export function migrate(parent, child) {
   const t = MIGRATE[parent]; if (!t) throw new Error('migrate: unknown legacy parent ' + parent);
   const r = child ? t[child] : t._; if (!r) throw new Error('migrate: unknown legacy child ' + parent + '/' + child);
   return { parent: r[0], child: r[1] };
 }
 
-/** TR catalog category (Katalog) -> K-050 consumer parent slug. */
+/** TR catalog category (Katalog) -> consumer parent slug. */
 export const TR_CATALOG_TO_PARENT = {
   'Cilt Bakımı': 'cilt-bakimi', 'Saç Bakımı': 'sac-bakimi', 'Ağız Bakımı': 'agiz-ve-dis-bakimi', 'El & Vücut': 'vucut-bakimi', 'Ev & Temizlik': 'ev-ve-temizlik',
   'Bebek & Çocuk': 'anne-ve-cocuk', 'Kağıt Ürünler': 'hijyen-ve-kagit', 'Sağlık': 'saglik-ve-takviye', 'Setler': 'setler',
 };
-/** Per-code overrides (K-050 slugs) for TR records without a usable source mapping; highest priority (SEMA §2). */
+/** Per-code overrides (slugs) for TR records without a usable source mapping; highest priority (SEMA). */
 export const TR_CODE_OVERRIDES = {
   DAC056: ['ev-ve-temizlik', 'mutfak-temizleyiciler'], T001: ['setler', 'baslangic-setleri'], T003: ['setler', 'baslangic-setleri'], T006: ['setler', 'baslangic-setleri'], SBE042: ['setler', 'bakim-setleri'],
-  // placement of the TR products as listed in BILGI-MIMARISI §2 (TR örnek columns)
+  // placement of the TR products as listed in (TR örnek columns)
   ASB044: ['vucut-bakimi', 'vucut-kremleri'], ASB045: ['vucut-bakimi', 'vucut-kremleri'], DAB087: ['vucut-bakimi', 'vucut-kremleri'],
   CBE034: ['cilt-bakimi', 'serumlar'], DAB089: ['cilt-bakimi', 'nemlendiriciler'], FPA151: ['cilt-bakimi', 'nemlendiriciler'],
   ASF066: ['ev-ve-temizlik', 'camasir-yardimcilari'], EAA022: ['anne-ve-cocuk', 'cocuk-agiz-bakimi'], KLA128: ['hijyen-ve-kagit', 'kagit-mendil'],
@@ -190,7 +190,7 @@ export const RULES = [
 
 
 const byPath = new Map(RULES.map((r) => [r[0], r]));
-/** Map one RU category path (array or " > " string) to {parent, child} (K-050 slugs); walks up to the nearest rule. */
+/** Map one RU category path (array or " > " string) to {parent, child} (slugs); walks up to the nearest rule. */
 export function mapPath(p) {
   const parts = Array.isArray(p) ? [...p] : String(p).split(' > ');
   for (let n = parts.length; n >= 1; n--) {

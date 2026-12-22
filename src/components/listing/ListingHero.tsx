@@ -1,9 +1,9 @@
 /**
- * ListingHero — the forest header band of category, /urunler and search pages (K-230, K-186, K-187, A-1, A-4).
+ * ListingHero — the forest header band of category, /urunler and search pages.
  * 160–220 px (md), forest gradient built from forest-600/700/800 tokens + felt grain, H1 in cream-200, lead in cream-100.
- * Full-width atmosphere photo (K-161, K-270) under a forest-950 scrim (>= 70% behind the text); without a photo a cropped
- * botanical scene fills the right side. Signature stripe = three stacked bands (§9.1), drawn at the bottom edge.
- * The grid below stays on a light ground (commerce mode, K-186).
+ * Full-width atmosphere photo under a forest-950 scrim (>= 70% behind the text); without a photo a cropped
+ * botanical scene fills the right side. Signature stripe = three stacked bands, drawn at the bottom edge.
+ * The grid below stays on a light ground (commerce mode).
  */
 import Image from "next/image";
 import type { ReactNode } from "react";
@@ -28,7 +28,7 @@ export interface ListingHeroProps {
   lead?: ReactNode;
   /** Optional extra block under the lead (description, notes). */
   children?: ReactNode;
-  /** K-161 category photo; without it a botanical scene fills the right side. */
+  /** Category photo; without it a botanical scene fills the right side. */
   photo?: StockPhoto | null;
   /** Round icon disk before the H1 (category icon). */
   icon?: ReactNode;
@@ -59,7 +59,7 @@ export function ListingHero({ title, lead, children, photo, icon, className = ""
               priority
             />
           </div>
-          {/* K-270 scrim: forest-950 >= 70% under the text zone (5.85:1 worst case), lighter over the photo-only right side */}
+          {/* Scrim: forest-950 >= 70% under the text zone (5.85:1 worst case), lighter over the photo-only right side */}
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-forest-950/80 md:bg-transparent md:bg-linear-to-r md:from-forest-950/90 md:via-forest-950/78 md:via-60% md:to-forest-950/40" />
         </>
       ) : (

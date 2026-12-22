@@ -1,6 +1,6 @@
 "use client";
 
-/** Favourites grid (K-033). Reads slugs from the device store, fetches ProductSummary[] and renders ProductGrid. */
+/** Favourites grid. Reads slugs from the device store, fetches ProductSummary[] and renders ProductGrid. */
 import Link from "@/lib/i18n/Link";
 import { useEffect, useState } from "react";
 import { LeafCluster } from "@/components/brand/LeafCluster";

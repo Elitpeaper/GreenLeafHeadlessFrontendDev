@@ -1,12 +1,12 @@
 /**
- * Mega menu / mobile drawer model — client-safe types + merge (K-288 / P-08).
+ * Mega menu / mobile drawer model — client-safe types + merge.
  *
  * The shell used to embed the full menu model (12 roots × featured product, promo photo, category cover, every
  * sub-category packshot, blurDataURLs) in EVERY page's RSC payload (~45 KB raw per copy). Now it is split:
  * - `MenuRootNav` (text only: roots + sub-categories, counts, hrefs) is server-rendered as props — what the search
  *   scope, footer, quick links and the text part of both menus need;
  * - `MenuMediaMap` (images, cover, featured product, promo) is a static JSON route (`/api/menu`, prerendered at build)
- *   fetched on menu intent / first open by `menu-media.ts`. Until it arrives (or if it fails, K-091) the panels render
+ *   fetched on menu intent / first open by `menu-media.ts`. Until it arrives (or if it fails) the panels render
  *   their text with placeholder thumbs.
  */
 import type { CatalogImage, ProductSummary } from "@/lib/catalog/types";
@@ -33,7 +33,7 @@ export interface MenuPromo {
   title?: string;
   text?: string;
   image?: CatalogImage | null;
-  /** Licensed atmosphere photo (K-160/K-161), decorative. */
+  /** Licensed atmosphere photo, decorative. */
   photo?: StockPhoto | null;
   theme?: "premium-gold" | null;
 }
@@ -51,7 +51,7 @@ export interface MenuRootNav {
 /** Media of one root: fetched lazily from /api/menu. */
 export interface MenuMedia {
   image: CatalogImage | null;
-  /** K-161 category atmosphere photo (mobile level-2 cover). */
+  /** Category atmosphere photo (mobile level-2 cover). */
   cover: StockPhoto | null;
   featured: ProductSummary | null;
   promo: MenuPromo | null;

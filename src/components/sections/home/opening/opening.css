@@ -1,5 +1,5 @@
 /* =====================================================================================================================
-   Opening trailer (K-377, docs/tasarim/briefler/acilis-fragmani.md; hareket.md §30).
+   Opening trailer.
    Base rules = STATIC layout (reduced tier, ?motion=off, no JS, GSAP chunk failure): S2, S5, S6, S7 as plain blocks.
    FILM layout = html[data-motion="on"] and not [data-op-static]: one stage, scenes stacked, GSAP timeline (timeline.ts).
    Only transform / opacity / clip-path ever animate. The official logo artwork is never touched (wrapper moves only).
@@ -27,7 +27,7 @@
   }
 }
 html[data-splash] [data-opening] {
-  --op-d: 1300ms; /* K-308: the entrance waits for the forest curtain */
+  --op-d: 1300ms; /* The entrance waits for the forest curtain */
 }
 
 /* ------------------------------------------------------------------------------------------------ shared pieces */
@@ -193,23 +193,29 @@ html[data-splash] [data-opening] {
   margin: 0;
 }
 [data-op-packs] {
+  --pw: clamp(76px, 9vw + 2rem, 156px);
   margin: 0;
   padding: 0;
   list-style: none;
 }
+/* Packshots sit straight on the scene (transparent-background shots only), no frame */
 [data-op-pack] {
   position: relative;
-  width: clamp(72px, 9vw + 2rem, 150px);
+  width: var(--pw);
   aspect-ratio: 1;
-  border-radius: 9999px;
-  background: var(--color-cream-50);
-  box-shadow: 0 16px 40px -14px rgb(0 0 0 / 0.6);
   rotate: var(--r, 0deg);
+}
+:is([data-op-swing], [data-op-body]) {
+  position: absolute;
+  inset: 0;
+  display: block;
 }
 [data-op-pack] img {
   object-fit: contain;
-  padding: 14%;
-  mix-blend-mode: multiply;
+  filter: drop-shadow(0 18px 20px rgb(0 0 0 / 0.45));
+}
+:is([data-op-vine], [data-op-ripple], [data-op-steam], [data-op="jungle"]) {
+  display: none;
 }
 .op-finale {
   margin: 0;
@@ -358,7 +364,7 @@ html[data-motion="on"] .op-cta-primary:hover {
   gap: 1rem;
 }
 html[data-motion="reduced"] [data-opening] [data-op-scene] {
-  animation: gl-fade 320ms linear backwards; /* K-231: gentle opacity only */
+  animation: gl-fade 320ms linear backwards; /* Gentle opacity only */
 }
 
 /* ------------------------------------------------------------------------------------------------ FILM layout */
@@ -368,11 +374,11 @@ html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-stage] {
   container-type: size;
 }
 html[data-motion="on"] [data-opening][data-mode="pin"]:not([data-op-static]) [data-op-track] {
-  height: calc(100svh - var(--op-top) + 400svh);
+  height: calc(100svh - var(--op-top) + 640svh);
 }
 @media (min-width: 768px) {
   html[data-motion="on"] [data-opening][data-mode="pin"]:not([data-op-static]) [data-op-track] {
-    height: calc(100svh - var(--op-top) + 500svh);
+    height: calc(100svh - var(--op-top) + 800svh);
   }
 }
 html[data-motion="on"] [data-opening][data-mode="pin"]:not([data-op-static]) [data-op-stage] {
@@ -512,22 +518,188 @@ html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-packs] {
   inset: 0;
 }
 html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-pack] {
+  --at: var(--myy);
   position: absolute;
   left: var(--mx);
   top: var(--my);
-  margin: calc(clamp(72px, 9vw + 2rem, 150px) / -2) 0 0 calc(clamp(72px, 9vw + 2rem, 150px) / -2);
+  margin: calc(var(--pw) / -2) 0 0 calc(var(--pw) / -2);
 }
 html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-pack]:not([data-op-mobile]) {
   display: none;
 }
 @media (min-width: 768px) {
   html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-pack] {
+    --at: var(--yy);
     left: var(--x);
     top: var(--y);
   }
   html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-pack]:not([data-op-mobile]) {
     display: block;
   }
+}
+
+/* S6 rainforest: photo backdrop, darkened at the edges and behind the title */
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op="jungle"] {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+[data-op="jungle"] img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 34% 62%;
+}
+.op-jungle-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 46% 30% at 50% 58%, rgb(6 30 16 / 0.62), transparent 72%),
+    linear-gradient(180deg, rgb(6 30 16 / 0.8), rgb(6 30 16 / 0.18) 32%, rgb(6 30 16 / 0.12) 68%, rgb(6 30 16 / 0.72));
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-scene="s6"] .op-finale {
+  text-shadow: 0 4px 30px rgb(6 30 16 / 0.7);
+}
+
+/* hang: the item hangs from the top edge; the vine and the item swing together around the top */
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-place="hang"] {
+  top: 0;
+  height: calc(var(--at) * 1cqh + var(--pw) / 2);
+  margin-top: 0;
+  rotate: 0deg;
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-place="hang"] [data-op-swing] {
+  transform-origin: 50% 0;
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-place="hang"] [data-op-body] {
+  top: auto;
+  height: var(--pw);
+  rotate: var(--r);
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-vine] {
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: calc(var(--pw) * 0.84);
+  left: 50%;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #3f5f22, #6f8f3a 45%, #2e4a18);
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-vine]::before,
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-vine]::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 11px;
+  border-radius: 0 100% 0 100%;
+  background: linear-gradient(135deg, #8fbf3e, #3f7a22);
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-vine]::before {
+  top: 58%;
+  left: 1px;
+  rotate: -24deg;
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-vine]::after {
+  top: 80%;
+  right: 1px;
+  rotate: 200deg;
+}
+
+/* water: the item sits in the warm pool, its lower third under the surface; rings and steam around it */
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-place="water"] [data-op-body] {
+  clip-path: inset(-40% -40% 30% -40%);
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-ripple] {
+  display: block;
+  position: absolute;
+  left: -30%;
+  bottom: 6%;
+  width: 160%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-cream-50);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+[data-op-ripple] ellipse:first-child {
+  fill: rgb(255 255 255 / 0.1);
+  stroke-opacity: 0.7;
+}
+[data-op-ripple] ellipse:last-child {
+  stroke-opacity: 0.35;
+}
+html[data-motion="on"] [data-opening]:not([data-op-static]) [data-op-steam] {
+  display: block;
+  position: absolute;
+  left: 12%;
+  bottom: 52%;
+  width: 76%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-cream-50);
+  stroke-width: 7;
+  stroke-linecap: round;
+  opacity: 0.4;
+  filter: blur(3px);
+}
+
+/* once everything has landed: vines keep swinging, the pool items bob, rings breathe, steam keeps rising */
+@keyframes op-swing {
+  from {
+    rotate: -4deg;
+  }
+  to {
+    rotate: 4deg;
+  }
+}
+@keyframes op-bob {
+  to {
+    translate: 0 5%;
+  }
+}
+@keyframes op-ring {
+  from {
+    scale: 0.92;
+    opacity: 1;
+  }
+  to {
+    scale: 1.08;
+    opacity: 0.55;
+  }
+}
+@keyframes op-steam {
+  0% {
+    opacity: 0;
+    translate: 0 18%;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -28%;
+  }
+}
+html[data-motion="on"] [data-op-scene="s6"][data-op-alive] [data-op-place="hang"] [data-op-swing] {
+  animation: op-swing 3.4s ease-in-out calc(var(--i) * -0.9s) infinite alternate;
+}
+html[data-motion="on"] [data-op-scene="s6"][data-op-alive] [data-op-place="water"] img {
+  animation: op-bob 2.6s ease-in-out calc(var(--i) * -0.7s) infinite alternate;
+}
+html[data-motion="on"] [data-op-scene="s6"][data-op-alive] [data-op-ripple] {
+  animation: op-ring 2.6s ease-in-out calc(var(--i) * -0.7s) infinite alternate;
+}
+html[data-motion="on"] [data-op-scene="s6"][data-op-alive] [data-op-steam] path {
+  animation: op-steam 3.8s ease-out var(--d, 0s) infinite;
+}
+[data-op-steam] path:nth-child(2) {
+  --d: -1.3s;
+}
+[data-op-steam] path:nth-child(3) {
+  --d: -2.5s;
 }
 html[data-motion="on"] [data-opening]:not([data-op-static]) .op-finale {
   position: absolute;
@@ -576,8 +748,8 @@ html[data-motion="on"] [data-opening]:not([data-op-static]) :is(.op-timecode, .o
 }
 
 /* ------------------------------------------------------------------------------------------------ pin entrance
-   S0–S2 on a full load (html[data-intro], K-244), pure CSS, fill-mode backwards: the resting frame is the final state,
-   so nothing stays hidden if animations never run. K-233 logo roll reuses motion.css `gl-logo-roll`. */
+   S0–S2 on a full load (html[data-intro]), pure CSS, fill-mode backwards: the resting frame is the final state,
+   so nothing stays hidden if animations never run. logo roll reuses motion.css `gl-logo-roll`. */
 @keyframes op-line-in {
   from {
     scale: 0 1;
@@ -669,7 +841,7 @@ dialog[data-opening]:not([open]) {
 dialog[data-opening]::backdrop {
   background: var(--color-forest-950);
 }
-/* M-1: the dialog rises like the K-308 curtain (clip from the bottom), fades out on close */
+/* M-1: the dialog rises like the curtain (clip from the bottom), fades out on close */
 html[data-motion="on"] dialog[data-opening][open] {
   transition:
     clip-path 700ms var(--motion-ease-out-expo),
@@ -727,7 +899,7 @@ html[data-motion="reduced"] dialog[data-opening][open] {
   background: var(--color-cream-50);
 }
 
-/* M-3: while the dialog is up the K-233 hero entrance holds at its first frame and plays when it closes. The boot
+/* M-3: while the dialog is up the hero entrance holds at its first frame and plays when it closes. The boot
    script clears the attribute after 6 s if the dialog never opened, so the hero can never stay hidden. */
 html[data-opening-modal] :is([data-motion~="hero-intro"], [data-motion~="M-24"]) [data-motion-part] {
   animation-play-state: paused !important;

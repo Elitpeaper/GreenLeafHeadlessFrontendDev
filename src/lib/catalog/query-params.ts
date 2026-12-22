@@ -1,7 +1,7 @@
 /**
- * URL <-> ProductQuery mapping for listings (K-029: filters live in the query string).
+ * URL <-> ProductQuery mapping for listings (filters live in the query string).
  * Param names (Turkish, seo-uzmani may rename here only):
- *   q · kok=cilt-bakimi (K-268 search scope) · marka=a,b · fiyat=min-max · siralama=onerilen|fiyat-artan|fiyat-azalan|yeni · sayfa=2 · stok=tr
+ *   q · kok=cilt-bakimi (search scope) · marka=a,b · fiyat=min-max · siralama=onerilen|fiyat-artan|fiyat-azalan|yeni · sayfa=2 · stok=tr
  *   tip=kuru,yagli · ihtiyac=a,b (cilt tipine göre çipleri)
  * Client-safe (no data import).
  */

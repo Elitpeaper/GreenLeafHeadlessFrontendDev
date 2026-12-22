@@ -1,7 +1,7 @@
 /**
- * Campaign facade, server side (K-373). `getCampaignCards` returns display-safe candidates; the client slot applies
+ * Campaign facade, server side. `getCampaignCards` returns display-safe candidates; the client slot applies
  * the exact time filter with `getActiveCampaigns` (./select). Members-only `body` and `code` never enter static HTML.
- * Nothing is applied to the cart (checkout is closed, K-068).
+ * Nothing is applied to the cart (checkout is closed).
  */
 import { cacheLife, cacheTag } from "next/cache";
 import { runWithLocale } from "@/lib/i18n/server";
@@ -14,7 +14,7 @@ import type { CampaignCard, CampaignDef, CampaignPlacement } from "./types";
 
 const MAX_CARDS = 4;
 
-/** Sellable, imaged, not regulated (K-095): the only products a campaign may put on a card. */
+/** Sellable, imaged, not regulated: the only products a campaign may put on a card. */
 const showable = (p: ProductSummary) => p.sellable && !!p.image && !p.regulated;
 
 async function resolveCodes(def: CampaignDef, exclude: ReadonlySet<string>): Promise<string[]> {
@@ -53,7 +53,7 @@ function toCard(def: CampaignDef, productCodes: string[]): CampaignCard {
 
 /**
  * Candidates for a placement: published, not yet ended, already started at cache time. Cached for an hour
- * (the prerender clock is only used here, inside the cache scope). `exclude` = codes already shown elsewhere (K-008).
+ * (the prerender clock is only used here, inside the cache scope). `exclude` = codes already shown elsewhere.
  */
 export async function getCampaignCards(locale: Locale, placement: CampaignPlacement, exclude: readonly string[] = []): Promise<CampaignCard[]> {
   "use cache";

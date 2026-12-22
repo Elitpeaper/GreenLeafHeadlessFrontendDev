@@ -3,7 +3,7 @@
  *  1. only compositor-friendly properties are animated/transitioned (no layout thrash, CLS 0)
  *  2. CSS duration/easing tokens equal lib/motion/tokens.ts
  *  3. every design point id that needs CSS has a selector
- *  4. hero entrance fits KK-2-03 and the H1 never animates opacity (KK-0-19a)
+ *  4. hero entrance fits and the H1 never animates opacity
  *  5. bounded ambient loops (WCAG 2.2.2)
  */
 import { test } from "node:test";
@@ -43,7 +43,7 @@ test("keyframes animate only transform/opacity/stroke-dashoffset", () => {
   }
 });
 
-// K-231: paint-only properties may transition too (no layout); the shared lists are the two --motion-t-* tokens
+// Paint-only properties may transition too (no layout); the shared lists are the two --motion-t-* tokens
 const PAINT = new Set(["color", "background-color", "border-color", "text-decoration-color", "fill", "stroke", "box-shadow", "filter", "backdrop-filter"]);
 const TOKEN_LISTS = new Set(["var(--motion-t-paint)", "var(--motion-t-move)"]);
 
@@ -79,7 +79,7 @@ test("transitions list only allowed properties", () => {
   }
 });
 
-test("K-231: baseline transition exists, matches tokens.ts and nothing is switched off instantly", () => {
+test("baseline transition exists, matches tokens.ts and nothing is switched off instantly", () => {
   assert.match(css, new RegExp(`--motion-hover:\\s*${TRANSITION.duration}ms;`));
   assert.match(css, new RegExp(`--motion-ease-hover:\\s*${TRANSITION.paintEase};`));
   assert.match(css, /@layer base\s*\{[\s\S]*?transition:\s*var\(--motion-t-paint\),\s*var\(--motion-t-move\);/);
@@ -88,7 +88,7 @@ test("K-231: baseline transition exists, matches tokens.ts and nothing is switch
   assert.doesNotMatch(css, /transition-property\s*:\s*none/);
 });
 
-test("K-231: the gentle / off tiers never move, scale or turn anything", () => {
+test("the gentle / off tiers never move, scale or turn anything", () => {
   const re = /html(?:\[data-motion="reduced"\]|:not\(\[data-motion="on"\]\))[^{]*\{([^}]*)\}/g;
   let n = 0;
   for (const [, body] of css.matchAll(re)) {
@@ -103,7 +103,7 @@ test("K-231: the gentle / off tiers never move, scale or turn anything", () => {
   assert.ok(n >= 10);
 });
 
-test("K-233: hero intro: logo rolls in, title fades after it, all within the hero budget", () => {
+test("hero intro: logo rolls in, title fades after it, all within the hero budget", () => {
   const rule = (part: string) => {
     const i = css.indexOf(`html[data-motion="on"][data-intro] :is([data-motion~="hero-intro"], [data-motion~="M-24"]) [data-motion-part="${part}"]`);
     assert.ok(i > 0, `hero-intro ${part} rule`);
@@ -174,7 +174,7 @@ test("hero entrance ends within 1.2 s and the title gets transform only", () => 
 
 test("ambient loops are bounded (≤ 5 s) and only the marquee is infinite", () => {
   const infinite = [...css.matchAll(/animation:\s*(gl-[\w-]+)[^;]*infinite/g)].map((m) => m[1]);
-  // loading indicators (gl-loader-*) loop only while content is loading (K-170)
+  // loading indicators (gl-loader-*) loop only while content is loading
   assert.deepEqual([...new Set(infinite)].filter((n) => !n!.startsWith("gl-loader-")).sort(), ["gl-marquee", "gl-shimmer"]);
   const float = /gl-float (\d+)ms[^;]* (\d+) alternate/.exec(css);
   assert.ok(float && Number(float[1]) * Number(float[2]) <= LIMITS.ambientMax);

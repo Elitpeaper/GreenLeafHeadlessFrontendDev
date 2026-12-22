@@ -17,8 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * /uye-ol (K-337): the site's own sign-up. The Greenleaf sponsor-link content is kept in components/membership/GreenleafJoin.tsx
- * (not rendered). Switched off by config/page-status.ts (K-314); when passive the route shows the "Çok yakında" panel.
+ * /uye-ol: the site's own sign-up. The Greenleaf sponsor-link content is kept in components/membership/GreenleafJoin.tsx
+ * (not rendered). Switched off by config/page-status.ts; when passive the route shows the "Çok yakında" panel.
  */
 export default async function JoinPage() {
   await initLocale();

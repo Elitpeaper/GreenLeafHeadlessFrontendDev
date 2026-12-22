@@ -2,11 +2,11 @@ import { useId } from "react";
 import { C, Part, Svg, type IllustrationProps } from "./base";
 
 /**
- * Surfaces from the K-185 reference, drawn in-house (v1.2, K-186 / K-188):
+ * Surfaces from the reference, drawn in-house (v1.2):
  * - TextureGrain: felt / paper grain overlay (static feTurbulence, soft-light).
  * - PanelLeafSegments: deep rounded panel ground split into leaf-shaped segments.
  * Both are background layers: `<div class="pointer-events-none absolute inset-0">`. Text sits on the panel's own
- * ground colour; the overlays are capped so they never move text contrast by more than ~0.2 (rules §9.6).
+ * ground colour; the overlays are capped so they never move text contrast by more than ~0.2 (rules).
  */
 
 type GrainProps = IllustrationProps & {

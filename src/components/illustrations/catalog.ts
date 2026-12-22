@@ -121,7 +121,7 @@ export const ILLUSTRATION_GROUPS: IllustrationGroup[] = [
   {
     key: "referans",
     title: "Kâğıt kesimi yapraklar, doku, rozetler",
-    note: "v1.2 · orman zemini üzerinde · K-186…K-188",
+    note: "v1.2 · orman zemini üzerinde",
     items: [
       { name: "SceneHeroLeaves", label: "Katmanlı hero yaprakları", Component: SceneHeroLeaves, interact: "parallax", use: "Hero slaytı sağ yarısı (metin solda), sayfa hero'ları" },
       { name: "LeafOvalSpecimen", label: "Oval yaprak", Component: LeafOvalSpecimen, interact: "sway", use: "Hero katmanı, karo köşesi · tone: forest|deep|green|sand|earth" },

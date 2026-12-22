@@ -2,7 +2,7 @@
 
 /**
  * Mega menu panel body (roots · sub-category tiles · featured + promo). Loaded lazily by MegaMenu on first hover /
- * focus / click intent (or browser idle) so its markup, next/image and ProductCardMini stay off the first-load JS (K-263).
+ * focus / click intent (or browser idle) so its markup, next/image and ProductCardMini stay off the first-load JS.
  */
 import Link from "@/lib/i18n/Link";
 import { useEffect, type RefObject } from "react";
@@ -46,7 +46,7 @@ export default function MegaMenuPanel({
   rootList: RefObject<HTMLUListElement | null>;
   /** True when opened by click: focus the first root once the lazy panel has mounted. */
   focusFirst: boolean;
-  /** K-268: "Bu kategoride ara" — sets the search scope to the active root and focuses the input. */
+  /** "Bu kategoride ara" — sets the search scope to the active root and focuses the input. */
   onSearchInCategory?: (root: string) => void;
 }) {
   const { t } = useT();
@@ -175,7 +175,7 @@ export default function MegaMenuPanel({
               {r.featured && (
                 <div>
                   <p className="mb-2 text-xs font-semibold uppercase tracking-eyebrow text-accent-text">{t("megaMenu.featured")}</p>
-                  {/* K-297: the featured card is the menu's only tint trigger (opacity cross-fade, tint-zone.ts) */}
+                  {/* The featured card is the menu's only tint trigger (opacity cross-fade, tint-zone.ts) */}
                   <div {...accentTriggerProps(r.featured.accent)} className="rounded-lg bg-surface p-2 shadow-card">
                     <ProductCardMini product={r.featured} onNavigate={() => close()} />
                   </div>
@@ -185,7 +185,7 @@ export default function MegaMenuPanel({
             </div>
           ))}
         </nav>
-        {/* Footer strip: scope bridge (K-268) + all-pages panel (K-266) */}
+        {/* Footer strip: scope bridge + all-pages panel */}
         <div className="flex items-center justify-between gap-4 border-t border-line bg-surface px-gutter py-2">
           {onSearchInCategory ? (
             <button

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "@/lib/i18n/Link";
 import { OPTION_IDS, OPTIONS } from "./options";
 
-/** K-287 loading options index (hareket-tasarimcisi prototype). Preview only: not linked, noindex. */
+/** Loading options index (hareket-tasarimcisi prototype). Preview only: not linked, noindex. */
 export const metadata: Metadata = {
   title: "Yükleme seçenekleri",
   robots: { index: false, follow: false },

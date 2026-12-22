@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("header.search.label"), robots: { index: false, follow: true }, alternates: localeAlternates("/arama") };
 }
 
-/** /arama?q= (wireframe/arama.md D, K-028). Static shell + request-time results. */
+/** /arama?q=. Static shell + request-time results. */
 export default async function SearchPage({ searchParams }: { searchParams: Promise<RawSearchParams> }) {
   await initLocale();
   return (
@@ -60,7 +60,7 @@ async function Results({ searchParams }: { searchParams: Promise<RawSearchParams
 
   const title = query.q ? query.q : (brandOnly?.title ?? "");
   const roots = await getCategoryTree();
-  // K-268: ?kok= root scope. Unknown/empty roots are ignored by the data layer; only a resolved scope shows the chip.
+  // ?kok= root scope. Unknown/empty roots are ignored by the data layer; only a resolved scope shows the chip.
   const scope = query.scope ? await getSearchScope(query.scope) : null;
   const allHref = `/arama${toListingSearch({ ...query, scope: undefined, page: undefined })}`;
   const scopeLabel = scope ? t("search.scope.chip", { kategori: scope.title }) : "";

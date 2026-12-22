@@ -17,13 +17,13 @@ export interface DoorDef {
   href: string;
   title: string;
   body: string;
-  /** Target page not built yet -> no link + "Çok yakında" pill (K-182). */
+  /** Target page not built yet -> no link + "Çok yakında" pill. */
   soon?: boolean;
 }
 
 /**
- * Photo per door: first registered stock slot wins (K-270; ui-tasarimci's vertical pin photos "door.<key>.tall",
- * brief fotograf-ve-svg-yerlesim.md §2; later keys are fallbacks). Configure here, nowhere else.
+ * Photo per door: first registered stock slot wins (ui-tasarimci's vertical pin photos "door.<key>.tall";
+ * later keys are fallbacks). Configure here, nowhere else.
  */
 export const DOOR_PHOTO_SLOTS: Record<DoorDef["key"], string[]> = {
   pv: ["door.pv.tall", "door.pv", "pv.scene"],
@@ -51,8 +51,8 @@ const PIN_QUERY = "(min-width: 901px) and (hover: hover) and (pointer: fine)";
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
- * "Kapılar" (K-178 doors to PV / finder / premium / membership / news) as a pinned scene (K-265, K-257;
- * hareket.md §27): > 900 px + fine pointer + full motion tier: a 100vh forest stage is pinned, vertical scrolling scrubs
+ * "Kapılar" (doors to PV / finder / premium / membership / news) as a pinned scene:
+ * > 900 px + fine pointer + full motion tier: a 100vh forest stage is pinned, vertical scrolling scrubs
  * through the doors — the left bar's marker steps down, the middle text block swaps (fade + 30 px rise) and each next
  * photo opens from the bottom like a curtain over the previous one; a giant outline word draws itself behind.
  * Everywhere else (phones, tablets, "Hareketi azalt"): the same doors as a Swiper card strip. No prices (PV chips only).
@@ -66,7 +66,7 @@ export function HomeDoors({
   items: DoorDef[];
   premiumProduct: ProductSummary | null;
   pvProducts: ProductSummary[];
-  /** Swiper strip only, no pin (S-077): used while the opening trailer is the page's one long pinned scene. */
+  /** Swiper strip only, no pin (the pin scene is the default). */
   strip?: boolean;
 }) {
   const Host = strip ? Fragment : PinStage;
@@ -81,7 +81,7 @@ export function HomeDoors({
         {!strip && (
           <div data-pin-stage="" className="relative isolate overflow-hidden bg-gradient-forest-deep">
             <span aria-hidden="true" data-stage-fill="" className="absolute inset-0 -z-10 origin-bottom bg-gradient-forest-radial" />
-            {/* K-295: the pinned stage's content (~200 elements) exists only where the pin can run; elsewhere the strip below is the content */}
+            {/* The pinned stage's content (~200 elements) exists only where the pin can run; elsewhere the strip below is the content */}
             <MountWhen query={PIN_QUERY} sync>
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
                 <PatternLeafVeinEmboss strength={0.5} />

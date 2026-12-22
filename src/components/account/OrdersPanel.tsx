@@ -7,8 +7,8 @@ import { ArrowRight } from "@/components/ui/lucide";
 import { useT } from "@/lib/ui-text/client";
 
 /**
- * /hesap/siparisler and /hesap/siparisler/[no]. Checkout is closed (K-068), so no order can exist yet: both screens show
- * the designed empty state. No sample orders (K-018). When the backend adapter returns orders, `account.listOrders()`
+ * /hesap/siparisler and /hesap/siparisler/[no]. Checkout is closed, so no order can exist yet: both screens show
+ * the designed empty state. No sample orders. When the backend adapter returns orders, `account.listOrders()`
  * feeds a list here.
  */
 export function OrdersPanel({ detail = false }: { detail?: boolean }) {

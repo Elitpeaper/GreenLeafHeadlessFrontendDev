@@ -1,7 +1,7 @@
 /**
- * Business-opportunity summaries for /pv-nedir#is-firsati (K-085, K-099).
+ * Business-opportunity summaries for /pv-nedir#is-firsati.
  * The ONLY module that reads data/content/business-news.tr.json (@data/* only under src/lib).
- * Internal fields (`needsVerification`, `_note`) never leave this module (K-181).
+ * Internal fields (`needsVerification`, `_note`) never leave this module.
  */
 import { getLocale } from "#i18n-runtime";
 import { businessNewsFile } from "@/lib/i18n/content";
@@ -23,7 +23,7 @@ export interface BusinessNews {
 }
 
 /**
- * Items hidden until Turkey validity is confirmed (S-069). Match by id or by sourceUrl.
+ * Items hidden until Turkey validity is confirmed. Match by id or by sourceUrl.
  * To enable one, delete its entry here.
  */
 export const BUSINESS_NEWS_HIDDEN: ReadonlyArray<string> = [

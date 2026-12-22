@@ -2,7 +2,7 @@ import { ListingSkeleton } from "@/components/listing/ListingSkeleton";
 import { BrandLoader } from "./BrandLoader";
 
 /**
- * Route-segment loading states (K-170). Server components; rendered by the loading.tsx files that
+ * Route-segment loading states. Server components; rendered by the loading.tsx files that
  * hareket-tasarimcisi owns. Footprints follow the real pages so the swap to content does not jump.
  */
 

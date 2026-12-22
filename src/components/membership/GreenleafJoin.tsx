@@ -10,11 +10,11 @@ import { site } from "@/config/site";
 import { getCollection } from "@/lib/products";
 
 /**
- * K-337: the Greenleaf sponsor-link join content (hero, price examples, steps, FAQ, dark panel). KEPT, not rendered: since K-337 /uye-ol is the
+ * The Greenleaf sponsor-link join content (hero, price examples, steps, FAQ, dark panel). KEPT, not rendered: since /uye-ol is the
  * site's own sign-up; this content returns when the franchise decides how Greenleaf membership is linked.
- * Original note: /uye-ol (wireframe/uye-ol.md): hero → price examples → steps → FAQ → dark membership panel (moved from the home
- * page, K-178). Shopping-at-member-price language only (K-099). The sponsor link is still a placeholder, so every
- * CTA renders as "Çok yakında" instead of an external link (K-182) — flips automatically when site.ts is filled.
+ * Original note: /uye-ol: hero → price examples → steps → FAQ → dark membership panel (moved from the home
+ * page). Shopping-at-member-price language only. The sponsor link is still a placeholder, so every
+ * CTA renders as "Çok yakında" instead of an external link — flips automatically when site.ts is filled.
  */
 export async function GreenleafJoin() {
   const tr = await getCollection("turkiyede-satista", { limit: 10 });
@@ -27,7 +27,7 @@ export async function GreenleafJoin() {
 
   return (
     <>
-      {/* Short forest hero (K-187, §7.7): paper leaves + member medallion; CTA flips from "Çok yakında" automatically */}
+      {/* Short forest hero: paper leaves + member medallion; CTA flips from "Çok yakında" automatically */}
       <PageHero
         id="join-title"
         eyebrow={t("membership.hero.eyebrow")}
@@ -54,7 +54,7 @@ export async function GreenleafJoin() {
         </section>
       )}
 
-      {/* Steps — leaf-segment panel (K-188) */}
+      {/* Steps — leaf-segment panel */}
       <section aria-labelledby="join-steps" className="mx-auto max-w-page px-gutter pt-section">
         <h2 id="join-steps" className="text-3xl text-ink">
           {t("membership.steps.title")}
@@ -78,7 +78,7 @@ export async function GreenleafJoin() {
 
       <Faq id="join-faq" title={t("membership.faq.title")} items={tFaq("membership.faq")} />
 
-      {/* Closing band (moved from the home page, K-178). No prices on the dark ground. */}
+      {/* Closing band (moved from the home page). No prices on the dark ground. */}
       <section aria-labelledby="join-final" className="mx-auto max-w-page px-gutter pb-section">
         <div className="relative overflow-hidden rounded-panel bg-[linear-gradient(160deg,var(--color-forest-800)_0%,var(--color-forest-900)_60%,var(--color-forest-950)_100%)] text-cream-100 shadow-long" data-motion="M-20">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">

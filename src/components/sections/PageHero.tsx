@@ -6,7 +6,7 @@ import { InlineStripe, SignatureStripe } from "./parts";
 
 /**
  * Short forest hero for the promo pages (/pv-nedir, /uye-ol, /cilt-tipine-gore, /hakkimizda)
- * (K-186/K-187). Layers back to front: forest-hero gradient → grain → text column (left) + visual column (right) →
+ *. Layers back to front: forest-hero gradient → grain → text column (left) + visual column (right) →
  * signature stripe on the bottom edge (the one stripe on screen).
  * Text never sits on a photo or paper layer. Mobile: visual on top (order-first), text below on the flat ground.
  * Prices never appear on this dark ground; PV chips/values live in their own light plates.
@@ -60,8 +60,8 @@ export function PageHero({
 }
 
 /**
- * Default visual column: paper-cut leaves (K-187 a) + one big cream medallion. Leaves sit BEHIND the medallion and
- * outside any text (B-9, §9.5). Pass `children` to replace the medallion (e.g. the PV coin).
+ * Default visual column: paper-cut leaves + one big cream medallion. Leaves sit BEHIND the medallion and
+ * outside any text. Pass `children` to replace the medallion (e.g. the PV coin).
  */
 export function HeroArt({ glyph = "leaf", children }: { glyph?: BadgeGlyph; children?: ReactNode }) {
   return (
@@ -74,7 +74,7 @@ export function HeroArt({ glyph = "leaf", children }: { glyph?: BadgeGlyph; chil
   );
 }
 
-/** Cream pill CTA for forest grounds (K-186): forest-900 text, cream gradient, cream shadow. */
+/** Cream pill CTA for forest grounds: forest-900 text, cream gradient, cream shadow. */
 export const creamCta =
   "inline-flex min-h-control-lg items-center justify-center gap-2 rounded-pill bg-[linear-gradient(180deg,var(--color-cream-50),var(--color-cream-200))] px-8 text-lg font-semibold text-forest-900 shadow-cta-cream transition-[translate,scale,filter,box-shadow] duration-250 hover:brightness-105 motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.97]";
 
@@ -83,7 +83,7 @@ export const creamLink =
   "inline-flex min-h-tap items-center gap-2 font-medium text-cream-100 underline decoration-transparent underline-offset-4 transition-[color,text-decoration-color] duration-250 hover:decoration-current";
 
 /**
- * Photo visual column for PageHero (K-270): licensed stock photo (slot from stock-images.json) inside the leaf-cut
+ * Photo visual column for PageHero: licensed stock photo (slot from stock-images.json) inside the leaf-cut
  * frame, filling the column. Never carries text; `children` = small corner element on its own light plate (e.g. the
  * PV coin) so prices/PV never sit directly on the photo. Unknown slot -> falls back to the paper-cut HeroArt.
  */

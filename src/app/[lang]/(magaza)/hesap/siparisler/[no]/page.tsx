@@ -6,7 +6,7 @@ import { OrdersSection } from "@/components/account/Sections";
 import { ACCOUNT_ENABLED } from "@/config/features";
 import { t } from "@/lib/ui-text";
 
-/** Address-dependent page: waits on purpose, like the other [param] pages (K-326). */
+/** Address-dependent page: waits on purpose, like the other [param] pages. */
 export const instant = false;
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("member.orders.notFound.title"), robots: { index: false, follow: false }, alternates: localeAlternates("/hesap/siparisler") };
 }
 
-/** /hesap/siparisler/[no] — no order can exist while checkout is closed (K-068): shows the designed "not found" state. */
+/** /hesap/siparisler/[no] — no order can exist while checkout is closed: shows the designed "not found" state. */
 export default async function OrderPage() {
   await initLocale();
   if (!ACCOUNT_ENABLED) notFound();

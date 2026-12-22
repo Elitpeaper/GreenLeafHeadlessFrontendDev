@@ -1,5 +1,5 @@
 /**
- * Hover tint trigger (K-066 rebuilt for K-297; hareket.md §29). Client-safe, framework-free.
+ * Hover tint trigger (rebuilt for). Client-safe, framework-free.
  * The palette is resolved on the server (product.accent). A hover no longer rewrites accent custom properties on a
  * zone (the 9 @property vars re-styled the whole subtree every frame); it only names ONE colour that
  * src/lib/motion/tint-zone.ts copies onto an idle backdrop layer and cross-fades with opacity.

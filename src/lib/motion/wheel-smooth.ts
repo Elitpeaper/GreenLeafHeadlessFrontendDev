@@ -1,6 +1,6 @@
 /**
- * Home page wheel smoothing (K-392) with SmoothScroll.js (smoothscroll-for-websites, MIT for websites). Lenis stays
- * off (K-335).
+ * Home page wheel smoothing with SmoothScroll.js (smoothscroll-for-websites, MIT for websites). Lenis stays
+ * off.
  *
  * The library does not take over scrolling: it turns each wheel notch into a short eased series of native
  * window.scrollBy calls, so position: sticky, ScrollTrigger scrub and anchors keep working unchanged.
@@ -13,7 +13,7 @@
  * Chromium (the library itself skips Firefox and mobile; Safari is skipped here).
  */
 
-/** Glide settings (K-392). */
+/** Glide settings. */
 export const WHEEL_SMOOTH_OPTIONS = {
   animationTime: 1000,
   stepSize: 100,
@@ -36,7 +36,7 @@ function eligible(): boolean {
 
 function locked(): boolean {
   const over = (el: Element) => /hidden|clip/.test(getComputedStyle(el).overflowY);
-  if (over(document.documentElement) || over(document.body)) return true; // cart, mobile nav, modal layer (K-293)
+  if (over(document.documentElement) || over(document.body)) return true; // cart, mobile nav, modal layer
   if (document.querySelector('#header-accent [data-state="open"]')) return true; // mega menu
   return false;
 }

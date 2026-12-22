@@ -8,7 +8,7 @@ export function generateStaticParams() {
 }
 
 /**
- * GET /api/menu/{lang} -> MenuMediaMap (K-288 / P-08): category images, covers, featured product and promo per root.
+ * GET /api/menu/{lang} -> MenuMediaMap: category images, covers, featured product and promo per root.
  * Reads build-time catalog data only, so each language is prerendered as a static JSON file (Cache Components model).
  * Fetched by the mega menu / mobile drawer on first intent (src/components/shell/menu-media.ts).
  */

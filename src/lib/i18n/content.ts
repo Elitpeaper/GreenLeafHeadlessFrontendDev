@@ -1,12 +1,12 @@
 /**
- * Translated content next to the Turkish sources (K-321). Server-only; the only module that reads the overlay files:
+ * Translated content next to the Turkish sources. Server-only; the only module that reads the overlay files:
  *   data/content/products.<en|ru>.json       { "<product id>": { t, s, d?, f?, u?, c? } }
  *   data/content/catalog.<en|ru>.json        { categories: { slug: title }, images: { slot: alt } }
  *   data/content/blog.<en|ru>.json           { "<slug>": { title, excerpt, category, coverAlt, body_html } }
  *   data/content/business-news.<lang>.json   same shape as the Turkish file
  * Completeness is enforced by translations.test.ts. English overlays follow the Turkish copy. Russian products without
- * an overlay show the official source text unchanged (title_ru + shortDescription_ru): user decision K-322, which
- * overrides K-024 and the claim check for Russian product texts only. content-ru.json (long texts) is not used.
+ * an overlay show the official source text unchanged (title_ru + shortDescription_ru): user decision, which
+ * overrides and the claim check for Russian product texts only. content-ru.json (long texts) is not used.
  */
 import type { Product } from "@data/schema";
 import blogEn from "@data/content/blog.en.json";
@@ -68,7 +68,7 @@ export function productText(locale: Locale, p: Product) {
   }
   const o = productOverlays[locale]?.[p.id];
   if (!o?.t) {
-    // K-322: source text as is. A title with lost characters ("?????520e????") is unreadable, not content: needs an overlay.
+    // Source text as is. A title with lost characters ("?????520e????") is unreadable, not content: needs an overlay.
     if (locale !== "ru" || !p.title_ru || p.title_ru.includes("??")) return null;
     return { title: p.title_ru, short: p.shortDescription_ru, description: null, features: [], usage: null, setContents: [] };
   }

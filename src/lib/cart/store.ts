@@ -1,5 +1,5 @@
 /**
- * Cart store (K-003, K-031): Zustand + localStorage. Persists ONLY { code, qty } lines — names and prices are
+ * Cart store: Zustand + localStorage. Persists ONLY { code, qty } lines — names and prices are
  * re-read from the catalog on every render (computeCart), so stale prices can never be shown.
  *
  * Hydration safety: `skipHydration: true` -> server render and the first client render both see an empty cart;

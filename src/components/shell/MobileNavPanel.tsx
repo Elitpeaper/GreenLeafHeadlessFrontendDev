@@ -2,7 +2,7 @@
 
 /**
  * Mobile navigation panel body (levels 1-2). Loaded lazily by MobileNav on first open / intent / idle so the drawer
- * markup, next/image and ProductCardMini stay off the first-load JS (K-263). Remounted per opening (key) = level reset.
+ * markup, next/image and ProductCardMini stay off the first-load JS. Remounted per opening (key) = level reset.
  */
 import Image from "next/image";
 import Link from "@/lib/i18n/Link";
@@ -28,7 +28,7 @@ export default function MobileNavPanel({ roots, siteNav, close }: { roots: MenuR
   const hint = useSessionHint();
   const rootEl = useRef<HTMLDivElement>(null);
   const [level, setLevel] = useState<string | null>(null);
-  /** Level 1 re-enters from the left after "Geri" (hareket-tasarimcisi note, motion-v2 §3). */
+  /** Level 1 re-enters from the left after "Geri" (hareket-tasarimcisi note, motion-v2). */
   const [back, setBack] = useState(false);
   const lastRootButton = useRef<string | null>(null);
 

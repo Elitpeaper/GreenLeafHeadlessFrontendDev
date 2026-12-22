@@ -1,5 +1,5 @@
 /**
- * Profile photo pipeline (K-376 §3.5), browser only. Pick -> validate -> crop (react-easy-crop dialog) -> canvas re-encode.
+ * Profile photo pipeline, browser only. Pick -> validate -> crop (react-easy-crop dialog) -> canvas re-encode.
  * Re-encoding drops EXIF/GPS (KVKK) and the raw file is never stored. Output: 512 px webp + 96 px thumb data URL.
  */
 import type { AccountErrorCode } from "./types";

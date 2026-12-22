@@ -1,6 +1,6 @@
 /**
- * Forum categories (K-372 §6.1). Structure only: titles and descriptions are ui-text `forum.category.<slug>.title|desc`.
- * The final list is a content decision (franchise list, K-336); adding a category = one row here + two ui-text keys x 3 languages.
+ * Forum categories. Structure only: titles and descriptions are ui-text `forum.category.<slug>.title|desc`.
+ * The final list is a content decision (franchise list); adding a category = one row here + two ui-text keys x 3 languages.
  * Isomorphic and import-free (node:test loads it).
  */
 export interface ForumCategoryDef {

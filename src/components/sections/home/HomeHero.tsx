@@ -20,11 +20,11 @@ import { PhotoFrame, Sticker, layerVars } from "./HeroCollage";
 import { HeroSwiper, LazyCollage } from "./HeroSwiper";
 
 /**
- * Home hero "Mühür" (K-233 + K-172 + K-243, brief §2). ONE scene:
+ * Home hero "Mühür". ONE scene:
  *  - persistent layers (never slides): forest ground + grain, giant outline word, logo mark (rolls in once), controls;
  *  - rotating layers (5 slides): text block (left) + collage (right). Slide 1's H1 is the page's only h1.
  * The entrance (logo roll, H1 fade, staggered text, collage settle) is pure CSS from the motion system, only on a
- * full page load (K-244), and the swiper clock starts after it (HeroSwiper -> whenHeroIntroDone).
+ * full page load, and the swiper clock starts after it (HeroSwiper -> whenHeroIntroDone).
  * Text never sits on a photo, packshot or paper layer; packshots show PV only (hero exception to the price rule).
  */
 export function HomeHero({
@@ -223,7 +223,7 @@ export function HomeHero({
         }}
       />
 
-      {/* persistent logo mark (K-233, K-239): official artwork untouched; only this wrapper rolls in. Not a link: the accessible name lives in the header logo. */}
+      {/* persistent logo mark: official artwork untouched; only this wrapper rolls in. Not a link: the accessible name lives in the header logo. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-20">
         <div className="mx-auto max-w-wide px-gutter pt-6 lg:pt-8">
           <IntroLogo className="w-[88px] rounded-full shadow-badge lg:w-[136px]">

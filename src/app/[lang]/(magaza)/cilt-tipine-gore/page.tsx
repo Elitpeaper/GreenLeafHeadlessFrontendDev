@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("finder.title"), description: t("finder.intro"), alternates: localeAlternates("/cilt-tipine-gore") };
 }
 
-/** /cilt-tipine-gore (K-089). Selections live in the URL (?tip=&hassas=&ihtiyac=&rutin=&gorunum=). */
+/** /cilt-tipine-gore. Selections live in the URL (?tip=&hassas=&ihtiyac=&rutin=&gorunum=). */
 export default async function SkinFinderPage({ searchParams }: PageProps<"/[lang]/cilt-tipine-gore">) {
   await initLocale();
   return <FinderPage searchParams={searchParams} />;

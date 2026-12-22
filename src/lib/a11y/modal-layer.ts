@@ -1,5 +1,5 @@
 /**
- * Modal layer for the shell drawers (cart, mobile nav, mobile search) — K-288 / P-02.
+ * Modal layer for the shell drawers (cart, mobile nav, mobile search).
  *
  * Why not `dialog.showModal()`: Chrome makes the rest of the document inert synchronously, which forces a style
  * recalculation of EVERY element inside the click's frame (measured, Pixel 7 + 4× CPU: 108–226 ms on "/" with 4100

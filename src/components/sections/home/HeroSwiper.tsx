@@ -7,13 +7,13 @@ import { whenHeroIntroDone } from "@/lib/motion";
 import { motionTier, onMotionTier } from "@/lib/motion/preference";
 
 /**
- * Full-width hero swiper (K-172) on Swiper.js (K-256): fade effect, so the persistent ground + logo (HomeHero, K-243)
+ * Full-width hero swiper on Swiper.js: fade effect, so the persistent ground + logo (HomeHero)
  * never move; only each slide's text block + collage cross-fade. Slides are server-rendered children.
- * Autoplay (Swiper Autoplay) starts only after the K-233 entrance (whenHeroIntroDone) and then gives slide 1 its full
- * interval. K-309: it does NOT pause on mouse hover (the 100vh hero is under the pointer almost all the time, so slides
+ * Autoplay (Swiper Autoplay) starts only after the entrance (whenHeroIntroDone) and then gives slide 1 its full
+ * interval. it does NOT pause on mouse hover (the 100vh hero is under the pointer almost all the time, so slides
  * never changed); it pauses on keyboard focus inside and hidden tab (Swiper), has no pause
  * button (user request 2026-12-05) and never starts under reduced motion. The active dot shows the remaining time
- * (autoplayTimeLeft drives one compositor animation per slide, no per-frame style writes; P-07) and autoplay stops while
+ * (autoplayTimeLeft drives one compositor animation per slide, no per-frame style writes) and autoplay stops while
  * the hero is off screen (IntersectionObserver). Inactive slides are `inert`. Arrow keys work while focus is inside (not page-wide).
  * Swiper core is loaded lazily and initialised on the server-rendered markup (slide 1 is visible before it arrives, so
  * Swiper is not first-load JS). swiper/react is not used: it builds its instance during render, which reads the clock
@@ -30,7 +30,7 @@ export interface HeroSwiperLabels {
 }
 
 type BarAnim = { current: { el: HTMLElement; anim: Animation } | null };
-/** P-07: stop and forget the active progress-bar animation (class state takes over again). */
+/** Stop and forget the active progress-bar animation (class state takes over again). */
 const dropBar = (ref: BarAnim) => {
   ref.current?.anim.cancel();
   ref.current = null;
@@ -40,7 +40,7 @@ const fill = (s: string, n: number, total: number) => s.replace("{n}", String(n)
 
 const CollageReady = createContext(true);
 
-/** K-295: children (a slide's collage) render only when the hero is "full"; slide 1 does not use this (LCP). */
+/** Children (a slide's collage) render only when the hero is "full"; slide 1 does not use this (LCP). */
 export function LazyCollage({ children }: { children: ReactNode }) {
   return useContext(CollageReady) ? <>{children}</> : null;
 }
@@ -54,10 +54,10 @@ export function HeroSwiper({ slides, names, labels }: { slides: ReactNode[]; nam
   const api = useRef<Swiper | null>(null);
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState(0);
-  const [reduced, setReduced] = useState(false); // site motion tier (K-264)
+  const [reduced, setReduced] = useState(false); // site motion tier
   const [introDone, setIntroDone] = useState(false);
   const [onScreen, setOnScreen] = useState(true);
-  // K-295: slides 2..n keep their text block in the first HTML (it sets the hero height: no CLS) but their collage (SVGs,
+  // Slides 2..n keep their text block in the first HTML (it sets the hero height: no CLS) but their collage (SVGs,
   // photos, packshots) mounts once the hero is idle (entrance done) or on first interaction (LazyCollage).
   const [full, setFull] = useState(false);
   const barAnim = useRef<{ el: HTMLElement; anim: Animation } | null>(null);
@@ -65,7 +65,7 @@ export function HeroSwiper({ slides, names, labels }: { slides: ReactNode[]; nam
   const manual = reduced; // no autoplay in the reduced tier (no pause button any more, user request 2026-12-05)
   const allowed = total > 1 && introDone && !manual && onScreen;
 
-  // P-07: no autoplay clock (Swiper rAF + timer) while the hero is scrolled out of view
+  // No autoplay clock (Swiper rAF + timer) while the hero is scrolled out of view
   useEffect(() => {
     const node = root.current;
     if (!node || typeof IntersectionObserver === "undefined") return;
@@ -74,7 +74,7 @@ export function HeroSwiper({ slides, names, labels }: { slides: ReactNode[]; nam
     return () => io.disconnect();
   }, []);
 
-  // K-243: wait for the hero entrance (resolves at once when it does not play: client return, motion off)
+  // Wait for the hero entrance (resolves at once when it does not play: client return, motion off)
   useEffect(() => {
     let live = true;
     whenHeroIntroDone(root.current).then(() => {
@@ -84,7 +84,7 @@ export function HeroSwiper({ slides, names, labels }: { slides: ReactNode[]; nam
       const idle = typeof window.requestIdleCallback === "function" ? window.requestIdleCallback : (cb: () => void) => window.setTimeout(cb, 200);
       idle(() => live && setFull(true));
     });
-    // K-264: site motion tier (html[data-motion]) is the single gate; the OS setting no longer stops autoplay
+    // Site motion tier (html[data-motion]) is the single gate; the OS setting no longer stops autoplay
     const onTier = () => setReduced(motionTier() !== "on");
     onTier();
     const off = onMotionTier(onTier);
@@ -109,12 +109,12 @@ export function HeroSwiper({ slides, names, labels }: { slides: ReactNode[]; nam
         autoplay: { delay: INTERVAL, disableOnInteraction: false, pauseOnMouseEnter: false },
         a11y: { itemRoleDescriptionMessage: "slide", slideRole: "group", slideLabelMessage: "" },
         on: {
-          init: (sw) => void sw.autoplay.stop(), // started by the effect below, after the K-233 entrance
+          init: (sw) => void sw.autoplay.stop(), // started by the effect below, after the entrance
           slideChange: (sw) => {
             setActive(sw.activeIndex);
             dropBar(barAnim);
           },
-          // P-07: the fill is one linear WAAPI animation (compositor). Swiper's per-frame time-left only keeps it in step:
+          // The fill is one linear WAAPI animation (compositor). Swiper's per-frame time-left only keeps it in step:
           // it is paused / resumed with autoplay and re-seeked only when it drifts, so nothing is written per frame.
           autoplayTimeLeft: (sw, _ms, left) => {
             const bar = bars.current[sw.activeIndex];
@@ -149,7 +149,7 @@ export function HeroSwiper({ slides, names, labels }: { slides: ReactNode[]; nam
   }, []);
 
 
-  // K-231: opacity cross-fade stays smooth in every tier, just shorter in the gentle tier
+  // Opacity cross-fade stays smooth in every tier, just shorter in the gentle tier
   useEffect(() => {
     if (ready && api.current) api.current.params.speed = reduced ? 250 : 600;
   }, [ready, reduced]);
@@ -170,7 +170,7 @@ export function HeroSwiper({ slides, names, labels }: { slides: ReactNode[]; nam
     else api.current?.slidePrev();
   };
 
-  // K-231: transition list covers colour AND movement; movement only with motion-safe (reduced = colour fade only)
+  // Transition list covers colour AND movement; movement only with motion-safe (reduced = colour fade only)
   const ctrl =
     "grid size-12 place-items-center rounded-full bg-cream-50 text-forest-900 shadow-cta-cream ring-1 ring-cream-200 transition-[background-color,box-shadow,translate,scale] duration-250 hover:bg-cream-100 motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95";
 
@@ -210,7 +210,7 @@ export function HeroSwiper({ slides, names, labels }: { slides: ReactNode[]; nam
       {total > 1 && (
         <div className="pointer-events-none relative z-20 pb-4 md:absolute md:inset-x-0 md:bottom-6 md:pb-0">
           <div className="mx-auto flex max-w-wide items-end justify-between gap-3 px-gutter md:justify-end">
-            {/* K-309 pagination: "01" + slide name + a progress line that fills with the autoplay time */}
+            {/* Pagination: "01" + slide name + a progress line that fills with the autoplay time */}
             <ol className="pointer-events-auto flex min-w-0 flex-1 items-end gap-1 rounded-tile bg-forest-950/70 px-2 py-1.5 ring-1 ring-cream-100/15 md:max-w-[34rem] xl:max-w-[44rem]">
               {slides.map((_, i) => {
                 const on = i === active;
@@ -235,7 +235,7 @@ export function HeroSwiper({ slides, names, labels }: { slides: ReactNode[]; nam
                           {names[i]}
                         </span>
                       </span>
-                      {/* K-231: fixed track; state = colour + the remaining-time fill (no width animation) */}
+                      {/* Fixed track; state = colour + the remaining-time fill (no width animation) */}
                       <span className="relative block h-[3px] w-full overflow-hidden rounded-pill bg-cream-100/20">
                         <span
                           ref={(el) => {

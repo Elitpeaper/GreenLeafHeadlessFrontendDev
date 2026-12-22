@@ -80,7 +80,7 @@ const VEINS = (() => {
 })();
 
 /**
- * Embossed leaf veins (v1.2, K-186) — the reference's felt ground with pressed vein lines.
+ * Embossed leaf veins (v1.2) — the reference's felt ground with pressed vein lines.
  * Each vein is drawn twice: a dark groove (forest-950, offset down-right) and a light ridge (cream, offset up-left).
  * Only for forest/earth grounds. 180 px half-drop tile; `strength` 0.5–0.9 (strokes are already low-contrast).
  */

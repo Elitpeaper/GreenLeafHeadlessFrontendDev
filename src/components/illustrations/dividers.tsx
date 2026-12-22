@@ -2,7 +2,7 @@ import { C, Drop, Leaf, Part, Svg, leafD, type IllustrationProps } from "./base"
 
 /**
  * Section dividers. Wave dividers are SURFACE transitions (fill = currentColor = next section background),
- * not the signature stripe (tasarim-kurallari §9.1/§9.5). Use full width: `className="block w-full h-12 text-surface-muted"`.
+ * not the signature stripe (tasarim-kurallari). Use full width: `className="block w-full h-12 text-surface-muted"`.
  * `flip` mirrors vertically (use at the top edge of a section).
  */
 type DividerProps = IllustrationProps & { flip?: boolean };

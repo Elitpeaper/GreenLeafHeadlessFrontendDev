@@ -1,5 +1,5 @@
 /**
- * Product card tilt + cursor glare (K-298) with the vanilla-tilt library. Client only, started by the runtime.
+ * Product card tilt + cursor glare with the vanilla-tilt library. Client only, started by the runtime.
  *
  * - Only for a fine hover pointer and the full tier (html[data-motion="on"]); checked on every hover, so the footer
  *   "Hareketi azalt" switch and pointer changes apply live.
@@ -7,7 +7,7 @@
  * - A card gets its VanillaTilt instance on hover intent (pointerover) and loses it (destroy) once the pointer has left
  *   and the reset glide is over: no instance, listener, inline transform or will-change on cards nobody touches.
  *   Cards of a previous page are destroyed on the next hover (and all on stop).
- * - K-303: the transform sits on the card's image tile ([data-card-tile]) only. The card lift uses `translate` on the
+ * - the transform sits on the card's image tile ([data-card-tile]) only. The card lift uses `translate` on the
  *   root, the image zoom `scale` on the <img>, the quick-add pill its own translate: separate elements/properties.
  * - Cursor glare: vanilla-tilt's own glare element is off (it would add DOM + a resize listener per card); its
  *   `tiltChange` event slides the card's pre-painted [data-card-glare] layer under the cursor (translate only).
@@ -18,7 +18,7 @@ import type { TiltOptions } from "vanilla-tilt";
 type Cleanup = () => void;
 type TiltEl = HTMLElement & { vanillaTilt?: VanillaTiltType | null };
 
-/** Card tilt settings (K-265, K-298). */
+/** Card tilt settings. */
 export const CARD_TILT: TiltOptions = {
   max: 7.5,
   speed: 1000,
@@ -29,7 +29,7 @@ export const CARD_TILT: TiltOptions = {
   glare: false,
   gyroscope: false,
 };
-/** K-303: only the image tile of a product card tilts (the body, prices and name stay flat). */
+/** Only the image tile of a product card tilts (the body, prices and name stay flat). */
 const TILE = "[data-product-card] [data-card-tile]";
 const RELEASE_MS = (CARD_TILT.speed ?? 1000) + 100; // after vanilla-tilt's own reset glide
 

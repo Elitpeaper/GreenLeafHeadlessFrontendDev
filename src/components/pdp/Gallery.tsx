@@ -5,7 +5,7 @@ import { useState } from "react";
 import type { CatalogImage } from "@/lib/catalog/types";
 
 /**
- * PDP gallery (wireframe §2a): single-image-first; thumbnails only with ≥ 2 images. Never upscaled beyond 800 px.
+ * PDP gallery: single-image-first; thumbnails only with ≥ 2 images. Never upscaled beyond 800 px.
  * Surface reads --accent-soft (product palette) — premium pages override via the theme. LCP = first image (priority).
  */
 export function Gallery({

@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import "./curtain.css";
 
 /**
- * K-308 loading screen (K-287 option D, chosen by the user): forest curtain + paper-cut leaves + the official Greenleaf
+ * Loading screen (option D, chosen by the user): forest curtain + paper-cut leaves + the official Greenleaf
  * logo on a white plate (logo untouched, always on white) + the signature stripes. Server component, no JS of its own:
  *   - first full load of the session: html[data-splash] (boot script) → covers from the first paint, lifts by itself
  *     (pure CSS, so it can never stick); the home hero entrance waits for it (curtain.css).

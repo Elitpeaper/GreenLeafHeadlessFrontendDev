@@ -6,7 +6,7 @@ import { EmptyNews } from "@/components/illustrations/empty-states";
 import { useT } from "@/lib/ui-text/client";
 
 /**
- * /hesap/kampanyalar — members-only campaigns (K-349 infrastructure). The campaign data layer (src/lib/campaigns) is built
+ * /hesap/kampanyalar — members-only campaigns (infrastructure). The campaign data layer (src/lib/campaigns) is built
  * by the home-page developer; until it is wired here the tab shows the designed empty state.
  */
 export function CampaignsPanel() {

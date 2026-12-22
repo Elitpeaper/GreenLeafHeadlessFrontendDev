@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * /urunler — every listed product in one listing (K-173): filters (kategori bağlantıları, bulunabilirlik, marka,
+ * /urunler — every listed product in one listing: filters (kategori bağlantıları, bulunabilirlik, marka,
  * fiyat) + numbered pagination (?sayfa=N, ?adet=24|48). Static header; results are request-time (Suspense).
  */
 export default async function AllProductsPage({ searchParams }: { searchParams: Promise<RawSearchParams> }) {
@@ -35,7 +35,7 @@ export default async function AllProductsPage({ searchParams }: { searchParams: 
         <p className="mt-1 text-sm font-medium text-cream-200">{t("megaMenu.rootCount", { count: total })}</p>
       </ListingHero>
 
-      {/* Category shortcuts with the K-175 category illustrations */}
+      {/* Category shortcuts with the category illustrations */}
       <nav aria-label={t("listing.filter.category")} className="-mx-gutter mt-6 overflow-x-auto px-gutter [scrollbar-width:none] max-md:[mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)] md:mx-0 md:overflow-visible md:px-0">
         <ul className="flex gap-3 pb-1 md:flex-wrap">
           {roots.map((r) => (

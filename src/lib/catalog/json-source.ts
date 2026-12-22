@@ -60,11 +60,11 @@ function build(locale: Locale): CatalogSnapshot {
   for (const p of rawProducts) {
     if (!isListed(p, PREVIEW_ALL)) continue;
     const brand = brandMap.get(p.brand) ?? { slug: p.brand, title: p.brand };
-    // K-321: a product appears in a language only once it is translated; pages never mix languages.
+    // A product appears in a language only once it is translated; pages never mix languages.
     const text = productText(locale, p);
     if (!text) continue;
     const titleTr = textOrNull(text.title);
-    // K-024: Russian never shown. Preview fallback = brand + code, flagged so the UI can mark it.
+    // Russian never shown. Preview fallback = brand + code, flagged so the UI can mark it.
     const name = titleTr ?? (p.code ? `${brand.title} ${p.code}` : `${brand.title} ürünü`);
     const root = p.consumerCategory.parent;
     const child = p.consumerCategory.child;

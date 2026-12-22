@@ -1,4 +1,4 @@
-/** Pure cart math (K-031, K-059, K-062). Client-safe; unit-tested in totals.test.ts. */
+/** Pure cart math. Client-safe; unit-tested in totals.test.ts. */
 import type { CartCatalog, CartProduct } from "@/lib/catalog/types";
 
 export interface CartLine {
@@ -18,7 +18,7 @@ export interface ResolvedCartLine extends CartLine {
 
 export interface CartTotals {
   lines: ResolvedCartLine[];
-  /** Codes in storage that are no longer sellable (K-031: dropped with a notice). */
+  /** Codes in storage that are no longer sellable (dropped with a notice). */
   missing: string[];
   /** Total item count (sum of quantities). */
   count: number;

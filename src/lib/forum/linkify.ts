@@ -1,5 +1,5 @@
 /**
- * Plain-text bodies (K-372 §6.2): line breaks are kept by CSS, URLs become links. No Markdown, never HTML.
+ * Plain-text bodies: line breaks are kept by CSS, URLs become links. No Markdown, never HTML.
  * Returns parts the component renders as text / <a rel="ugc nofollow noopener" target="_blank">.
  */
 export type BodyPart = { type: "text"; value: string } | { type: "link"; value: string; href: string };

@@ -1,5 +1,5 @@
 /**
- * The single IndexedDB store shared by the local account and forum adapters (K-370 §3.3, K-372 §6.4).
+ * The single IndexedDB store shared by the local account and forum adapters.
  * Only src/lib/account/local-adapter.ts and src/lib/forum/local-adapter.ts import this file; screens never do.
  * Lazily created so importing the module on the server (metadata helpers) never touches IndexedDB.
  */

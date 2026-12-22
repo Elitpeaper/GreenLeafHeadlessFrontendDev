@@ -4,7 +4,7 @@ import { runWithLocale } from "@/lib/i18n/server";
 import { searchProductsScoped } from "@/lib/products";
 
 /**
- * Instant-search endpoint for the header panel (K-028, K-268):
+ * Instant-search endpoint for the header panel:
  *   GET /api/arama?q=…&limit=8&lang=tr|en|ru[&kok=cilt-bakimi] -> SearchHit[]
  * Response headers (body stays an array so existing consumers keep working):
  *   X-Search-Total  total matches in the scope (for "Cilt Bakımı'nda 12 sonuç")

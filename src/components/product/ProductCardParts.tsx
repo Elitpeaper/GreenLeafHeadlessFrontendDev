@@ -1,5 +1,5 @@
 /**
- * Text-free card parts: ProductImage, ProductCardMini, ProductCardSkeleton (split out of ProductCard.tsx, K-263).
+ * Text-free card parts: ProductImage, ProductCardMini, ProductCardSkeleton (split out of ProductCard.tsx).
  * ProductCard.tsx reads copy through the server-only `t()`; client components (search panel, mega menu, mobile nav,
  * favourites) import THESE parts directly so the whole UI dictionary never enters the client bundle.
  * Re-exported from ProductCard.tsx; the STABLE API documented there is unchanged.
@@ -33,7 +33,7 @@ export function ProductImage({
   name: string;
   sizes: string;
   priority?: boolean;
-  /** Card tile image (K-288): carries the card-media motion hook itself and keeps its packshot margins as padding
+  /** Card tile image: carries the card-media motion hook itself and keeps its packshot margins as padding
    *  (object-contain letterboxes inside the content box), so no wrapper element is needed. */
   media?: boolean;
   className?: string;
@@ -104,7 +104,7 @@ export function ProductCardMini({
     <Link
       href={p.href}
       onClick={onNavigate}
-      // K-297: no data-accent here — product rows never trigger the menu/header recolor
+      // No data-accent here — product rows never trigger the menu/header recolor
       style={p.accent ? accentStyle(p.accent, ["--accent-soft", "--accent-decor", "--accent-line"]) : undefined}
       className={`group/mini flex min-h-tap items-center gap-3 rounded-md p-2 transition-colors duration-250 hover:bg-surface-muted ${className}`}
     >

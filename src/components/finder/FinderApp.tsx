@@ -36,7 +36,7 @@ const typeName = (s: string) => t(`finder.skinType.${s}.name`);
 const concernName = (c: string) => t(`finder.concern.${c}`);
 
 /**
- * Skin-type finder (wireframe/cilt-tipine-gore.md, CILT-TESTI.md, skin-finder.md visuals). One page: selection
+ * Skin-type finder (visuals). One page: selection
  * panel (sticky on desktop) + live result. Every choice is written to the URL (tip change = history entry, the
  * rest replace). Results use the pure matcher in lib/catalog/skin.ts. No hover-recolor here.
  */
@@ -91,14 +91,14 @@ export function FinderApp({
       {/* Selection panel */}
       <aside aria-label={t("finder.panel.aria")} className="lg:col-span-4">
         <div className="grid gap-6 rounded-xl bg-blue-50 p-5 sm:p-6 lg:sticky lg:top-28">
-          {/* B-13: the same type choice is never offered twice - before a pick, the big cards on the right are the only selector. */}
+          {/* The same type choice is never offered twice - before a pick, the big cards on the right are the only selector. */}
           {sel.tip && (
           <fieldset>
             <legend className="flex items-center gap-2 text-lg font-semibold text-ink">
               {t("finder.step.type")}
               <span className="rounded-sm bg-surface px-2 py-0.5 text-xs font-medium text-ink-muted">{t("finder.step.type.required")}</span>
             </legend>
-            {/* B-13: after a pick the panel is a SUMMARY (chosen type) + a closed "change" disclosure, never a second selector. */}
+            {/* After a pick the panel is a SUMMARY (chosen type) + a closed "change" disclosure, never a second selector. */}
             <div className="mt-3 flex items-center gap-3 rounded-lg bg-surface p-3 shadow-card ring-2 ring-green-700">
               <SkinTexture type={sel.tip} className="size-12 shrink-0" />
               <p className="min-w-0 text-lg font-semibold text-ink">{typeName(sel.tip)}</p>
@@ -468,7 +468,7 @@ function Results({
   );
 }
 
-/** Horizontal routine card (wireframe §3c): no separate add button; TR = two prices + PV, yakında = badge + PV. */
+/** Horizontal routine card: no separate add button; TR = two prices + PV, yakında = badge + PV. */
 function RoutineCard({ p, why, compact = false }: { p: FinderProduct; why: string; compact?: boolean }): ReactNode {
   const s = p.product;
   return (

@@ -3,7 +3,7 @@
 import { useT } from "@/lib/ui-text/client";
 import Link from "@/lib/i18n/Link";
 
-/** Error boundary for store pages (SAYFA-HARITASI §2.5). Header/footer stay (layout is outside the boundary). */
+/** Error boundary for store pages. Header/footer stay (layout is outside the boundary). */
 export default function StoreError({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   const { t } = useT();
   return (

@@ -1,9 +1,9 @@
 "use client";
 
 /**
- * Device-local favourites (K-033). Stores product SLUGS only (yakında products may have no code); product data is
+ * Device-local favourites. Stores product SLUGS only (yakında products may have no code); product data is
  * fetched fresh on /favoriler. Same hydration pattern as the cart store (skipHydration + rehydrate after mount).
- * NOTE: slugs are not locked before launch (K-110) — a slug change silently drops that favourite.
+ * NOTE: slugs are not locked before launch — a slug change silently drops that favourite.
  */
 import { useEffect } from "react";
 import { create } from "zustand";

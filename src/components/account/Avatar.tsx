@@ -5,7 +5,7 @@ import type { AvatarRef } from "@/lib/account/types";
 
 const initialOf = (name: string) => [...name.trim()][0]?.toLocaleUpperCase() ?? "?";
 
-/** Round avatar: full photo (object URL) or the small thumb, else the first letter. Plain <img> (blob / data URL, K-370 §3.5). */
+/** Round avatar: full photo (object URL) or the small thumb, else the first letter. Plain <img> (blob / data URL). */
 export function Avatar({ name, avatar, size = 48, full = false }: { name: string; avatar: AvatarRef | null; size?: number; full?: boolean }) {
   const url = useAvatarUrl(full ? avatar : null);
   const src = url ?? avatar?.thumb ?? null;

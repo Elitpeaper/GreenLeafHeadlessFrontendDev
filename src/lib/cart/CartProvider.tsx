@@ -9,9 +9,9 @@ const CartCatalogContext = createContext<CartCatalog | null>(null);
 /**
  * Mount once in the store layout with `catalog={await getCartCatalog()}`.
  * - rehydrates the persisted cart after mount (hydration-safe)
- * - prunes lines that are no longer sellable (K-031 notice via `droppedCodes`)
+ * - prunes lines that are no longer sellable (notice via `droppedCodes`)
  * - syncs across tabs (storage event)
- * - opens the drawer when the URL has ?sepet=ac (target of the /sepet and /odeme redirects, K-087)
+ * - opens the drawer when the URL has ?sepet=ac (target of the /sepet and /odeme redirects)
  */
 export function CartProvider({ catalog, children }: { catalog: CartCatalog; children: ReactNode }) {
   const codes = useMemo(() => new Set(Object.keys(catalog)), [catalog]);

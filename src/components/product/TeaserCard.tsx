@@ -3,7 +3,7 @@ import type { TeaserProduct } from "@/lib/products";
 import { formatPrice, formatPv } from "@/lib/format";
 
 /**
- * LEGACY card for the K-046 "/yakinda" landing only (TeaserProduct data, frozen page). Do not use elsewhere —
+ * LEGACY card for the "/yakinda" landing only (TeaserProduct data, frozen page). Do not use elsewhere —
  * the store uses ProductCard. Kept byte-identical in output to the launched landing.
  */
 export function TeaserCard({ product, priority = false }: { product: TeaserProduct; priority?: boolean }) {

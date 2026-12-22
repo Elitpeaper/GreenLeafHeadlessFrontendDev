@@ -4,7 +4,7 @@ import { ILLUSTRATION_GROUPS, type IllustrationEntry, type IllustrationGroup } f
 import { DividerLeafDiamond, SceneHeroBotanical } from "@/components/illustrations";
 
 /**
- * /svg-kutuphanesi — catalogue of the in-house SVG illustration library (K-175, K-179).
+ * /svg-kutuphanesi — catalogue of the in-house SVG illustration library.
  * For the user's presentation and for developers: every component with its name, hover behaviour and placement.
  * noindex, not linked from navigation. Owner: ui-tasarimci.
  */

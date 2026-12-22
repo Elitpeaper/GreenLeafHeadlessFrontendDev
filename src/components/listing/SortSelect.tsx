@@ -1,6 +1,6 @@
 "use client";
 
-/** Sort control (K-029). Hrefs are precomputed on the server; the select only navigates (no scroll jump). */
+/** Sort control. Hrefs are precomputed on the server; the select only navigates (no scroll jump). */
 import { useLocale } from "@/lib/i18n/client";
 import { localizeHref } from "@/lib/i18n/config";
 import { useRouter } from "next/navigation";

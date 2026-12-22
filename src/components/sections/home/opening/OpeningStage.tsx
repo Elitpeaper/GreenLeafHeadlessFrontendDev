@@ -7,10 +7,10 @@ import { OpeningScenes, type OpeningCounts } from "./OpeningScenes";
 import "./opening.css";
 
 /**
- * "Greenleaf Türkiye'de açıldı" opening trailer (K-347, K-352, K-377; senaryo docs/tasarim/briefler/acilis-fragmani.md).
+ * "Greenleaf Türkiye'de açıldı" opening trailer (senaryo).
  * Server component; the scene markup is server-rendered, two small client players drive it:
- *   mode "pin"   top of "/": sticky stage + one GSAP timeline scrubbed by scrolling (≈ 6 screens, mobile ≈ 4.4).
- *                The stage owns the page's h1. Logo roll (K-233) + title fade play as the CSS entrance on a full load.
+ *   mode "pin"   top of "/": sticky stage + one GSAP timeline scrubbed by scrolling (≈ 9 screens, mobile ≈ 7.4).
+ *                The stage owns the page's h1. Logo roll + title fade play as the CSS entrance on a full load.
  *   mode "modal" full-screen dialog over the hero slider, the same timeline played in time (≈ 21 s), once per content
  *                version on this device (localStorage gl-opening), `?acilis=1` or the "gl-opening:open" event reopen
  *                it; the hero entrance waits while it is open. Headings inside are h2/h3 (the hero keeps the h1).

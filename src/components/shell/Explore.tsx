@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Keşfet all-pages panel host + triggers (K-266, K-269). Panel lives inside #header-accent so Lenis locks while open
+ * Keşfet all-pages panel host + triggers. Panel lives inside #header-accent so Lenis locks while open
  * (data-state="open") and the hover-recolor header zone stays the same. Triggers:
  *   <ExploreTrigger />  sub-nav "Keşfet ▾"      <ExploreCompass />  compact-header icon (shown once the sub-nav scrolled away)
  *   <ExploreHost nav photo />  once, inside the header's relative row.

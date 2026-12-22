@@ -1,5 +1,5 @@
 /**
- * Publication + cart gate (K-024, K-109, K-121, S-025, TASARIM-INCELEME-1 M-1). Pure and unit-tested (gate.test.ts).
+ * Publication + cart gate (M-1). Pure and unit-tested (gate.test.ts).
  * Any adapter (JSON today, Medusa/Shopify later) must apply these rules before handing products to the UI.
  */
 export interface GateInput {

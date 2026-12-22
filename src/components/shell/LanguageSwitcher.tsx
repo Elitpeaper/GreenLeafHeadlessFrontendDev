@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Language switcher (K-321): same page, other language. Plain <a> on purpose — a full load swaps <html lang>, the menu
+ * Language switcher: same page, other language. Plain <a> on purpose — a full load swaps <html lang>, the menu
  * cache and the cart catalogue together, so two languages never mix on one page. The current query string (filters,
  * search) and hash are added on click. Language names are always written in their own language.
  */

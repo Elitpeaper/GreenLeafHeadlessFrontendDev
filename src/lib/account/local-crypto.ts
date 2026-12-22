@@ -1,5 +1,5 @@
 /**
- * Password hashing for the local (in-browser) adapter: PBKDF2-SHA256 through WebCrypto (K-370).
+ * Password hashing for the local (in-browser) adapter: PBKDF2-SHA256 through WebCrypto.
  * Not a security boundary (anyone with the device can read IndexedDB) — it only avoids storing plaintext and keeps the
  * wrong-password flow real. The plaintext never leaves these functions.
  */

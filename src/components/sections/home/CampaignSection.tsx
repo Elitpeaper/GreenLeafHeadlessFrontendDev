@@ -24,9 +24,9 @@ const productRow = (products: ProductSummary[]) =>
   );
 
 /**
- * Server half of the campaign area (K-348, K-379): reads the cached candidate cards, resolves each card's products into
- * white ProductCards (full price + member price + PV, K-036) and the "Altın seri" fallback (S-078), then hands everything
- * to the client slot that applies the exact time filter. `exclude` = codes already shown in Vitrin 1 (K-008).
+ * Server half of the campaign area: reads the cached candidate cards, resolves each card's products into
+ * white ProductCards (full price + member price + PV) and the "Altın seri" fallback, then hands everything
+ * to the client slot that applies the exact time filter. `exclude` = codes already shown in Vitrin 1.
  */
 export async function CampaignSection({ exclude }: { exclude: readonly string[] }) {
   const locale = getLocale();

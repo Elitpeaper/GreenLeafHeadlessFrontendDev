@@ -5,7 +5,7 @@ import { ComingSoonBadge, type ComingSoonBadgeProps } from "./ComingSoonBadge";
 import { isPlaceholderHref } from "./placeholders";
 
 /**
- * K-182 drop-in for <a>/<Link> whose target may not exist yet (site.ts sponsor link, e-mail, phone, a page that is
+ * Drop-in for <a>/<Link> whose target may not exist yet (site.ts sponsor link, e-mail, phone, a page that is
  * not built). Real href → normal link. Placeholder/empty/"#"/"javascript:" → NOT a link: the label is rendered as
  * plain text followed by a "Çok yakında" pill (no focus stop, nothing to click).
  *

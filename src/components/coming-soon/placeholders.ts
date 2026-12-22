@@ -1,7 +1,7 @@
 /**
- * K-182 — "no empty or placeholder link" guard. Pure helpers, isomorphic (safe in client components).
+ * "no empty or placeholder link" guard. Pure helpers, isomorphic (safe in client components).
  *
- * src/config/site.ts (frontend-mimar) still carries placeholder seller data (K-047). Instead of rendering those as
+ * src/config/site.ts (frontend-mimar) still carries placeholder seller data. Instead of rendering those as
  * links, callers ask here and render <ComingSoonBadge /> (or use <ComingSoonLink />, which does it for them).
  * When the real values land in site.ts these return "ready" automatically — no call site changes.
  */

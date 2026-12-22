@@ -16,7 +16,7 @@ export const PATHS = {
   docs: path.join(ROOT, 'docs', 'veri'),
 };
 
-/** Single source of truth for the list-price rule (K-036): list price = member price x this constant. */
+/** Single source of truth for the list-price rule: list price = member price x this constant. */
 export const LIST_PRICE_MULTIPLIER = 2;
 /** Rounding of the derived list price (whole lira, half up). */
 export const roundList = (n) => Math.floor(n + 0.5);
@@ -36,10 +36,10 @@ export const NAME_CONFLICT_CODES = ['NWA052', 'CCA016', 'ASB046', 'SAA069', 'EBB
 export const CLAIM_WORDS_TR = ['tedavi', 'iyileştirir', 'geçirir', 'şifa', 'ilaç', 'kanser', 'hastalık'];
 export const CLAIM_WORDS_RU = ['лечит', 'лечени', 'излечи', 'болезн', 'от рака', 'терапевт'];
 
-/** TR records whose price looks implausible (kept, flagged `price-implausible`, listed in ACIK-SORULAR). */
+/** TR records whose price looks implausible (kept, flagged `price-implausible`). */
 export const PRICE_REVIEW_CODES = ['LGD012'];
 
-/** Consumer category (K-050 slugs) for the new panel-only TR products that have no catalog/shop mapping. Key = code, or "panel-<id>" when the record has no code.
+/** Consumer category (slugs) for the new panel-only TR products that have no catalog/shop mapping. Key = code, or "panel-<id>" when the record has no code.
  *  Decided from the Russian product name; flagged `category-guess` so it is reviewed. */
 export const TR_CATEGORY_GUESS = {
   XNA038: ['makyaj', 'goz-makyaji'],                         // gel eyeliner

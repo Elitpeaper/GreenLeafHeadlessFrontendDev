@@ -6,7 +6,7 @@ import { SITE_NAV_GROUPS, buildSiteNavDefs, siteNavDefs } from "../config/site-n
 import { collections } from "../config/storefront.ts";
 
 /**
- * K-266 / K-182: every internal href in the site navigation must hit a real route (no dead links), every in-page
+ * Every internal href in the site navigation must hit a real route (no dead links), every in-page
  * anchor must exist in the source, every label key must exist in the ui-text dictionary.
  */
 const root = path.resolve(import.meta.dirname, "../..");
@@ -82,10 +82,10 @@ test("siteNav has all four groups, unique hrefs and known label keys", () => {
   for (const g of SITE_NAV_GROUPS) assert.ok(siteNavDefs.some((d) => d.group === g), `group ${g} empty`);
   assert.equal(new Set(hrefs).size, hrefs.length, "duplicate href");
   for (const k of [...labels, ...SITE_NAV_GROUPS.map((g) => `siteNav.group.${g}`)]) assert.ok(typeof dict[k] === "string", `missing ui-text key ${k}`);
-  assert.ok(hrefs.includes("/sss"), "K-269: /sss must be in the menu");
+  assert.ok(hrefs.includes("/sss"), "/sss must be in the menu");
 });
 
-test("a switched-off forum leaves no menu row (K-371)", () => {
+test("a switched-off forum leaves no menu row", () => {
   const has = (defs: typeof siteNavDefs) => defs.some((d) => d.kind === "link" && d.href === "/forum");
   assert.ok(has(buildSiteNavDefs({ forum: true })));
   assert.ok(!has(buildSiteNavDefs({ forum: false })));

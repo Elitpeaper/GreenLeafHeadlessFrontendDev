@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight } from "@/components/ui/lucide";
 
 /**
  * Horizontal rail (scroll-snap) with 48 px round arrows on fine pointers (≥ md). The list itself is a focusable
- * region so keyboard users scroll it with arrow keys (tasarim-kurallari §13). Motion hook: M-10.
+ * region so keyboard users scroll it with arrow keys (tasarim-kurallari). Motion hook: M-10.
  */
 export function Rail({
   label,
@@ -45,7 +45,7 @@ export function Rail({
   const go = (dir: 1 | -1) => {
     const el = ref.current;
     if (!el) return;
-    const reduce = document.documentElement.dataset.motion !== "on"; // K-264: site motion tier
+    const reduce = document.documentElement.dataset.motion !== "on"; // Site motion tier
     el.scrollBy({ left: dir * el.clientWidth * 0.9, behavior: reduce ? "auto" : "smooth" });
   };
 

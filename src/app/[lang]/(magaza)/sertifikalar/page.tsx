@@ -11,8 +11,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Manufacturer certificates (K-045, K-058). A badge is a link ONLY when its PDF exists; until the documents are
- * delivered each certificate shows as a card with the "Çok yakında" pill (K-181/K-182 — no dead links, no
+ * Manufacturer certificates. A badge is a link ONLY when its PDF exists; until the documents are
+ * delivered each certificate shows as a card with the "Çok yakında" pill (no dead links, no
  * internal notes). To publish: set `pdf` below (files under public/belgeler/).
  */
 const CERTIFICATES: Array<{ type: "iso22716" | "gmp" | "halal"; pdf: string | null }> = [
@@ -33,7 +33,7 @@ export default async function CertificatesPage() {
         visual={<HeroPhoto slot="page.sertifikalar.hero" glyph="certificate" />}
       />
     <div className="mx-auto max-w-page px-gutter py-section-tight">
-      {/* K-312: each card = mark + short name + full name + what the standard covers + document state (PDF link or "Çok yakında") */}
+      {/* Each card = mark + short name + full name + what the standard covers + document state (PDF link or "Çok yakında") */}
       <ul className="grid gap-grid-gap md:grid-cols-3">
         {CERTIFICATES.map((c, i) => (
           <li key={c.type}>

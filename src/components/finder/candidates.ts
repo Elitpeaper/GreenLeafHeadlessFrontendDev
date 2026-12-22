@@ -1,7 +1,7 @@
 /**
- * Server-side: builds the finder candidate list (CILT-TESTI §4 Adım 1) from the data layer.
+ * Server-side: builds the finder candidate list (Adım 1) from the data layer.
  * Uses whatever skinType tags exist in the catalog. Only if NO product is tagged at all, products fall back to the
- * category default step (§3.3) as "tum-ciltler" so the finder still returns a routine. No UI notice either way.
+ * category default step as "tum-ciltler" so the finder still returns a routine. No UI notice either way.
  */
 import { CATEGORY_DEFAULT_STEP, type FinderCandidate } from "@/lib/catalog/skin";
 import { getProduct, getProducts, type ProductSummary } from "@/lib/products";

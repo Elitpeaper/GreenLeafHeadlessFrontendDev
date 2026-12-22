@@ -3,9 +3,9 @@ import { forwardRef } from "react";
 import "./loaders.css";
 
 /**
- * K-287 loading OPTIONS A–D (hareket-tasarimcisi prototype). NOT wired to the site: the user picks one first.
+ * Loading OPTIONS A–D (hareket-tasarimcisi prototype). NOT wired to the site: the user picks one first.
  * Presentational, no hooks (server-compatible). Who decides phase/mode: the caller (lab: /hareket-lab/loading).
- * Plan: docs/tasarim/loading-secenekleri.md · CSS contract: ./loaders.css.
+ * Plan: · CSS contract: ./loaders.css.
  *
  * The overlay is decorative (aria-hidden) and never traps focus; the page underneath stays in the a11y tree.
  * A screen-reader status is only rendered in transition mode ("Sayfa yükleniyor").

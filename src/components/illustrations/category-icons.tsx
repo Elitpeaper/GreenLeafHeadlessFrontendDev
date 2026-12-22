@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { C, Leaf, Part, Svg, ink, leafD, sparkD, type IllustrationProps } from "./base";
 
 /**
- * 12 root-category icons (K-050 roots), 48 px grid, duotone:
+ * 12 root-category icons (roots), 48 px grid, duotone:
  *   blob   — leaf-shaped tint behind (accent-decor-3 @35 %), the "bloom" target
  *   fill   — translucent colour inside the object (second tone)
  *   line   — 2 px ink line art (currentColor)
@@ -252,7 +252,7 @@ export const IconApparel = (p: IllustrationProps) => {
   );
 };
 
-/** Root-category slug -> icon (K-050 order). */
+/** Root-category slug -> icon. */
 export const CATEGORY_ICONS = {
   "cilt-bakimi": IconSkinCare,
   makyaj: IconMakeup,

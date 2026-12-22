@@ -16,7 +16,7 @@ const BAR = ["bg-brand-green", "bg-brand-lime", "bg-brand-blue", "bg-green-700"]
 const COLS: Record<number, string> = { 1: "lg:grid-cols-1", 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4" };
 
 /**
- * "Sayaç bandı" (K-348, K-358; ana-sayfa-v3 §5). Every number comes from the catalog (HomeCounts): exact value, locale
+ * "Sayaç bandı" (ana-sayfa-v3). Every number comes from the catalog (HomeCounts): exact value, locale
  * format, no "+" and no rounding; zero or under its configured minimum hides the item (the rest re-centre). The HTML
  * carries the FINAL value; counting is visual only (NumberTicker: no JS = static number, screen readers read it once).
  * Fixed-width tabular digits keep CLS at 0. id="sayac" is the anchor of the opening's skip link.

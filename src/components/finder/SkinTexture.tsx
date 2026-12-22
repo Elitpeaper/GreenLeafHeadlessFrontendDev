@@ -1,7 +1,7 @@
 import type { SkinTypeSlug } from "@/lib/catalog/skin";
 
 /**
- * Skin-type "texture tiles" (skin-finder.md §1): a leaf surface metaphor per type, no faces/photos.
+ * Skin-type "texture tiles": a leaf surface metaphor per type, no faces/photos.
  * kuru = fine-veined matte leaf · yagli = glossy leaf with drops · karma = half glossy · normal = fresh balanced
  * leaf · hassas = soft, downy leaf. Drawn with accent vars (repaint with themes). Decorative.
  */

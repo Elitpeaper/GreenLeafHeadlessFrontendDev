@@ -1,8 +1,8 @@
-/** Listing URL helpers (K-029, K-173): every filter lives in the query string. Client-safe. */
+/** Listing URL helpers: every filter lives in the query string. Client-safe. */
 import { toListingSearch, type RawSearchParams } from "@/lib/catalog/query-params";
 import type { ProductQuery } from "@/lib/catalog/types";
 
-/** Page sizes offered by the numbered pagination (K-173). The first one is the default (omitted from the URL). */
+/** Page sizes offered by the numbered pagination. The first one is the default (omitted from the URL). */
 export const PAGE_SIZES = [24, 48] as const;
 export type PageSize = (typeof PAGE_SIZES)[number];
 export const PAGE_SIZE_PARAM = "adet";

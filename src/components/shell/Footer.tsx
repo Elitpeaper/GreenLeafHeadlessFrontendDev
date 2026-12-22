@@ -1,8 +1,8 @@
 /**
- * Forest footer (K-189, replaces K-078): forest-800 → forest-950 gradient + felt grain, radius.panel top corners,
+ * Forest footer (replaces): forest-800 → forest-950 gradient + felt grain, radius.panel top corners,
  * cream-100 text (9.12+), logo on a white plate (logo only on white), light "Çok yakında" pills, signature stripe last.
  * Desktop: brand column + 4 link columns. Mobile: brand + PV strip on top, link columns as accordions (<details>),
- * legal links always flat (visible), seller band + stripe last. Certificate mini badges: none until PDFs exist (K-058).
+ * legal links always flat (visible), seller band + stripe last. Certificate mini badges: none until PDFs exist.
  * Motion hooks: data-motion="footer-stripe" | "footer-watermark".
  */
 import Link from "@/lib/i18n/Link";
@@ -20,11 +20,11 @@ import { t } from "@/lib/ui-text";
 import type { SiteNavGroup } from "@/lib/site-nav";
 import type { MenuRootNav } from "./menu-model";
 
-/** soon = target page exists but shows the K-181 "Çok yakında" state → K-182 badge next to the link. */
+/** soon = target page exists but shows the "Çok yakında" state → badge next to the link. */
 type FLink = { href: string | null; label: string; soon?: boolean; external?: boolean };
 
 export function Footer({ roots, siteNav }: { roots: MenuRootNav[]; siteNav: SiteNavGroup[] }) {
-  // K-266: every link column except the shop roots comes from the single siteNav source (same as Keşfet panel + drawer).
+  // Every link column except the shop roots comes from the single siteNav source (same as Keşfet panel + drawer).
   const toLinks = (g: SiteNavGroup | undefined): FLink[] =>
     (g?.items ?? []).map((i) => ({ href: i.href, label: i.label, soon: i.soon, external: i.external }));
   // `key` is a fixed id: titles are translated text and two columns may share one ("Alışveriş").
@@ -36,7 +36,7 @@ export function Footer({ roots, siteNav }: { roots: MenuRootNav[]; siteNav: Site
   const legal: FLink[] = toLinks(legalGroup);
   const linkCls =
     "inline-flex min-h-tap-min items-center text-sm text-cream-100 transition-[color,translate] duration-250 hover:text-white motion-safe:hover:translate-x-1";
-  // K-295: one <li> flex row, no wrapper span; the draw-underline span only on desktop (hover devices).
+  // One <li> flex row, no wrapper span; the draw-underline span only on desktop (hover devices).
   const itemCls = "flex flex-wrap items-center gap-x-2";
   const item = (l: FLink, draw: boolean) => {
     const label = draw ? <span data-link-draw="">{l.label}</span> : l.label;
@@ -65,7 +65,7 @@ export function Footer({ roots, siteNav }: { roots: MenuRootNav[]; siteNav: Site
       <LeafCluster className="pointer-events-none absolute -bottom-10 -right-16 w-[28rem] opacity-[0.10]" />
 
       <div className="relative mx-auto max-w-page px-gutter pt-[calc(var(--spacing-section-tight)+2.25rem)]">
-        {/* [A] PV + finder strip (hidden on home, A-11) */}
+        {/* [A] PV + finder strip (hidden on home) */}
         <HideOnHome>
         <div className="grid gap-4 rounded-tile bg-surface p-5 text-ink shadow-card-on-forest sm:p-6 md:grid-cols-2 md:gap-8">
           <div className="flex items-start gap-4">
@@ -159,7 +159,7 @@ export function Footer({ roots, siteNav }: { roots: MenuRootNav[]; siteNav: Site
           <p className="font-medium text-cream-200">
             {siteReady.sellerName ? `${site.sellerName} — ${t("site.sellerTitle")}` : t("site.sellerTitle")}
           </p>
-          {/* K-182: placeholder contact values are never links — icon + "Çok yakında" pill until site.ts is filled. */}
+          {/* Placeholder contact values are never links — icon + "Çok yakında" pill until site.ts is filled. */}
           <span className="inline-flex min-h-tap-min items-center gap-2">
             <Mail size={18} />
             <ComingSoonLink href={`mailto:${site.email}`} hideLabelWhenSoon badge={{ tone: "onDark" }} className="transition-colors duration-250 hover:text-white">

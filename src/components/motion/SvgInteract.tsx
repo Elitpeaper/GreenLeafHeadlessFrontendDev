@@ -2,7 +2,7 @@ import { cloneElement, isValidElement, type ReactElement, type ReactNode, type S
 import type { SvgBehaviour } from "@/lib/motion/svg-interact";
 
 /**
- * Makes an existing inline <svg> interactive (K-179) without touching its source. Server component.
+ * Makes an existing inline <svg> interactive without touching its source. Server component.
  * The runtime does the rest (hover/focus of the host, cursor parallax, draw-in on view).
  *
  *   <SvgInteract mode={["bloom", "draw"]}><FlowerIllustration /></SvgInteract>

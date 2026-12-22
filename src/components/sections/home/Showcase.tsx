@@ -14,11 +14,11 @@ const card = (p: ProductSummary) => (
 );
 
 /**
- * Vitrin 1 "Türkiye'de satışta" (brief §5). K-297 cheap tint: hovering a card cross-fades a backdrop (TintBackdrop, opacity only);
+ * Vitrin 1 "Türkiye'de satışta". cheap tint: hovering a card cross-fades a backdrop (TintBackdrop, opacity only);
  * the outline count and the specimen leaf keep the brand accent.
  * Header collage: giant outline count (= total, decor, aria-hidden, follows --accent-decor) behind eyebrow + H2, a
  * paper-cut heart leaf bleeding off the right edge (sway on showcase hover). Grid: 4 x 2 cards on desktop, a 1.25-card rail on phones
- * (one list, two layouts: no duplicated cards). Cards stay white; price, member price and PV are complete (K-036, K-062).
+ * (one list, two layouts: no duplicated cards). Cards stay white; price, member price and PV are complete.
  */
 export function Showcase({
   id,
@@ -37,7 +37,7 @@ export function Showcase({
   total: number;
   products: ProductSummary[];
 }) {
-  products = products.filter((p) => p.image); // showcases only with an official image (K-153)
+  products = products.filter((p) => p.image); // showcases only with an official image
   if (products.length === 0) return null;
   return (
     <section aria-labelledby={id} data-tint-zone="" data-svg-host="" className="relative isolate mt-0 overflow-hidden bg-surface py-section">
@@ -68,7 +68,7 @@ export function Showcase({
         </div>
 
         <ul className="-mx-gutter mt-8 flex scroll-px-gutter snap-x snap-mandatory gap-grid-gap overflow-x-auto px-gutter pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0 lg:pb-0">
-          {/* K-295: the first 4 cards are in the first HTML; the other 4 (second desktop row / rail tail) mount when idle */}
+          {/* The first 4 cards are in the first HTML; the other 4 (second desktop row / rail tail) mount when idle */}
           {products.slice(0, 4).map(card)}
           <IdleMount>{products.slice(4, 8).map(card)}</IdleMount>
         </ul>

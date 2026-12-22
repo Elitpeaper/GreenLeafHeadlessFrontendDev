@@ -1,9 +1,9 @@
 /**
- * Skin-type finder (K-056, K-069, K-089; rules: docs/plan/CILT-TESTI.md §2–§4).
+ * Skin-type finder (rules).
  * Pure, deterministic, dependency-free and client-safe: the page passes slim candidates, the browser re-ranks on
- * every selection change. Same input -> same output (CILT-TESTI §1.3). Unit tests: skin.test.ts.
+ * every selection change. Same input -> same output. Unit tests: skin.test.ts.
  *
- * Vocabulary (K-056) + URL slugs of the 5 pre-selected pages /cilt-tipine-gore/{tip} (K-087).
+ * Vocabulary + URL slugs of the 5 pre-selected pages /cilt-tipine-gore/{tip}.
  * Matcher implemented by frontend-gelistirici on frontend-mimar's stub (orchestrator assignment, 2026-11-16).
  */
 export const SKIN_TYPES = [
@@ -47,17 +47,17 @@ export type RoutineStep = (typeof ROUTINE_STEPS)[number];
 export const ROUTINE_LEVELS = ["sade", "dengeli", "kapsamli"] as const;
 export type RoutineLevel = (typeof ROUTINE_LEVELS)[number];
 
-/** CILT-TESTI §3.5 */
+/** */
 export const LEVEL_STEPS: Record<RoutineLevel, RoutineStep[]> = {
   sade: ["temizleme", "nemlendirme", "gunes-koruma"],
   dengeli: ["temizleme", "tonik", "serum", "nemlendirme", "gunes-koruma"],
   kapsamli: ["temizleme", "tonik", "serum", "nemlendirme", "gunes-koruma", "maske", "peeling", "goz-bakimi"],
 };
 
-/** §3.3: `makyaj-temizleme` counts as an alternative for the `temizleme` step. */
+/** `makyaj-temizleme` counts as an alternative for the `temizleme` step. */
 const STEP_ALIASES: Partial<Record<RoutineStep, RoutineStep[]>> = { temizleme: ["temizleme", "makyaj-temizleme"] };
 
-/** §3.3 category default (used for "yakında" items whose routineStep is not set by an editor). */
+/** Category default (used for "yakında" items whose routineStep is not set by an editor). */
 export const CATEGORY_DEFAULT_STEP: Record<string, RoutineStep> = {
   "cilt-bakimi/yuz-temizleyiciler": "temizleme",
   "cilt-bakimi/tonik-ve-losyonlar": "tonik",
@@ -73,7 +73,7 @@ const isSkinType = (v: string): v is SkinTypeSlug => SKIN_TYPES.some((t) => t.sl
 const isConcern = (v: string): v is Concern => (CONCERNS as readonly string[]).includes(v);
 const isLevel = (v: string): v is RoutineLevel => (ROUTINE_LEVELS as readonly string[]).includes(v);
 
-// ------------------------------------------------------------------ selection <-> URL (CILT-TESTI §2)
+// ------------------------------------------------------------------ selection <-> URL
 
 export interface FinderSelection {
   /** null = nothing chosen yet (start state) */
@@ -97,7 +97,7 @@ const one = (sp: Raw, key: string): string | undefined => {
   return Array.isArray(v) ? v[0] : v;
 };
 
-/** Invalid values are ignored silently; invalid `tip` -> start state (§2). `pathTip` = /cilt-tipine-gore/{tip}. */
+/** Invalid values are ignored silently; invalid `tip` -> start state. `pathTip` = /cilt-tipine-gore/{tip}. */
 export function parseFinderParams(sp: Raw, pathTip?: string | null): FinderSelection {
   const rawTip = pathTip ?? one(sp, "tip") ?? "";
   const tip = isSkinType(rawTip) ? rawTip : null;
@@ -133,7 +133,7 @@ export function toFinderSearch(sel: FinderSelection, includeTip = true): string 
   return s ? `?${s}` : "";
 }
 
-// ------------------------------------------------------------------ matching (CILT-TESTI §4)
+// ------------------------------------------------------------------ matching
 
 export interface FinderCandidate {
   id: string;
@@ -145,15 +145,15 @@ export interface FinderCandidate {
   /** "Fiyat"; null = no price (yakında) -> sorts last */
   price: number | null;
   isSet?: boolean;
-  /** Optional editor tie-breaker (§3.4) */
+  /** Optional editor tie-breaker */
   quizPriority?: number | null;
-  /** Optional flag `hassas-uygun-degil` (§3.4) */
+  /** Optional flag `hassas-uygun-degil` */
   notForSensitive?: boolean;
-  /** Sets only (§3.4) */
+  /** Sets only */
   quizRoutine?: RoutineLevel | null;
 }
 
-/** null = eliminated by the eligibility filter (§4 Adım 2), otherwise the score (§4 Adım 3). */
+/** null = eliminated by the eligibility filter (Adım 2), otherwise the score (Adım 3). */
 export function scoreCandidate(c: FinderCandidate, sel: FinderSelection): number | null {
   if (!sel.tip || c.skinType.length === 0) return null;
   const exact = c.skinType.includes(sel.tip);
@@ -188,9 +188,9 @@ export interface FinderResult<T> {
   /** Every eligible candidate, best first (view "Tüm uygun ürünler"). Sets excluded. */
   all: T[];
   routine: RoutineSlot<T>[];
-  /** §4 Adım 5 */
+  /** Adım 5 */
   set: T | null;
-  /** §4 Adım 6 */
+  /** Adım 6 */
   empty: boolean;
   scores: Map<string, number>;
 }
@@ -199,7 +199,7 @@ export function matchFinder<T extends FinderCandidate>(candidates: readonly T[],
   const scores = new Map<string, number>();
   const ranked: Array<{ c: T; s: number }> = [];
   for (const c of candidates) {
-    if (!c.routineStep && !c.isSet) continue; // §4 Adım 1
+    if (!c.routineStep && !c.isSet) continue; // Adım 1
     const s = scoreCandidate(c, sel);
     if (s === null) continue;
     scores.set(c.id, s);
@@ -224,7 +224,7 @@ export function matchFinder<T extends FinderCandidate>(candidates: readonly T[],
   return { all, routine, set, empty: all.length === 0 || routine.every((r) => r.main === null), scores };
 }
 
-/** "Rutindeki ürünleri sepete ekle (N)": only TR main picks (§5.4). */
+/** "Rutindeki ürünleri sepete ekle (N)": only TR main picks. */
 export function routineCartCodes<T extends FinderCandidate>(routine: RoutineSlot<T>[]): { tr: T[]; comingSoon: T[] } {
   const mains = routine.flatMap((r) => (r.main ? [r.main] : []));
   return { tr: mains.filter((m) => m.availability === "tr"), comingSoon: mains.filter((m) => m.availability !== "tr") };

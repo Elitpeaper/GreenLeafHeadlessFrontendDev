@@ -7,7 +7,7 @@ import { Skeleton } from "@/components/account/ui";
 import { ACCOUNT_ENABLED } from "@/config/features";
 import { useSession } from "@/lib/account/hooks";
 
-/** /hesap: guest -> the device view (cart, favourites; K-310) with sign-in / sign-up; member -> the account dashboard. */
+/** /hesap: guest -> the device view (cart, favourites) with sign-in / sign-up; member -> the account dashboard. */
 export function AccountHome({ copy, memberLoginUrl }: { copy: AccountCopy; memberLoginUrl: string | null }) {
   const { status } = useSession();
   if (!ACCOUNT_ENABLED || status === "guest") return <AccountView copy={copy} memberLoginUrl={memberLoginUrl} />;

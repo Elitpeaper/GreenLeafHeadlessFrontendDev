@@ -9,9 +9,9 @@ import { goTo, storeTarget } from "./shared";
 const NARROW = "(max-width: 767px)";
 
 /**
- * Pin player (K-347 A, K-377): the stage is CSS `position: sticky` inside a tall track (K-346: no GSAP pin, no
+ * Pin player: the stage is CSS `position: sticky` inside a tall track (no GSAP pin, no
  * pin-spacer, no transform pin on native scrolling), and ONE ScrollTrigger scrubs the trailer timeline over the track.
- * No progress rail, no snap (acilis-fragmani §0). The scene sits at the top of "/", so the ScrollTrigger lease (K-299)
+ * No progress rail, no snap. The scene sits at the top of "/", so the ScrollTrigger lease
  * is taken as soon as the page mounts and given back when the track is a full viewport away (and re-taken on return).
  * Only in the full motion tier; otherwise the CSS static layout is the content. A failed chunk switches to it too.
  */
@@ -78,7 +78,7 @@ export function OpeningPin({ headingId, children }: { headingId: string; childre
               trigger: track,
               start: () => `top top+=${Math.round(header?.getBoundingClientRect().height ?? 0)}`,
               end: "bottom bottom",
-              scrub: 1,
+              scrub: 1.5,
               animation: film.tl,
               invalidateOnRefresh: true,
             });

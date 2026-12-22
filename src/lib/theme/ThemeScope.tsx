@@ -9,7 +9,7 @@ import { normalizeTheme, type ThemeKey } from "./themes";
  *   <ThemeScope theme="premium-gold">…</ThemeScope>           -> [data-theme="premium-gold"] vars from tokens.css
  *   <ThemeScope accent={product.accent}>…</ThemeScope>         -> static per-product accent (PDP top block, card)
  * Unknown/null theme = brand theme (no attribute). Premium scopes also expose the Cormorant variable
- * (only downloaded if a premium display style actually uses it — K-082 preview option).
+ * (only downloaded if a premium display style actually uses it — preview option).
  */
 export function ThemeScope({
   theme,

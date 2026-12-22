@@ -5,7 +5,7 @@ import path from "node:path";
 import { AUTH_TEXT_PREFIXES, CLIENT_TEXT_PREFIXES, FINDER_TEXT_PREFIXES, FORUM_TEXT_PREFIXES, MEMBER_TEXT_PREFIXES } from "./fill.ts";
 
 /**
- * Client components read copy through useT() from a server-picked subset (K-263). A key outside CLIENT_TEXT_PREFIXES
+ * Client components read copy through useT() from a server-picked subset. A key outside CLIENT_TEXT_PREFIXES
  * or missing from the dictionary would render as the raw key name; this test makes that a build-time failure.
  */
 const root = path.resolve(import.meta.dirname, "../../..");

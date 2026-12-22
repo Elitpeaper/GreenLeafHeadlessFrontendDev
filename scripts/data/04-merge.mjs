@@ -2,7 +2,7 @@
 // Inputs : .cache/pipeline/panel.json (step 0), shop-index/tree/parsed (steps 1-3),
 //          .cache/yerel/xlsx-products.json + catalog-products.json (Phase-0 snapshots of the local xlsx / catalog; "Bilgi" sheet never read)
 // Priority: commercial fields (price, PV, boxQty)  panel > xlsx.  TR name: catalog (curated, verified vs RU) > panel title.tr > xlsx > "".
-//           wide catalog (K-038) = RU shop.  "yakinda" products: no price (K-036); PV = shop bonus points / 100 (K-062, ratio verified below).
+//           wide catalog = RU shop.  "yakinda" products: no price; PV = shop bonus points / 100 (ratio verified below).
 // RUB is stored ONLY in _source.rubPrice.
 import path from 'node:path';
 import { PATHS, SHOP, SHOP_EXTRA_IDS, LIST_PRICE_MULTIPLIER, NAME_CONFLICT_CODES, PRICE_REVIEW_CODES, TR_CATEGORY_GUESS } from './config.mjs';
@@ -113,7 +113,7 @@ for (const t of trRecs) {
   const cleaned = shop ? { title: shop.title_ru, boxQty: shop.boxQty } : cleanRu(rawRu);
   const title_tr = (c?.name_clean ?? p?.title_tr_usable ?? x?.name_clean ?? '').trim();
   if (!title_tr) needs.push('title-tr-missing');
-  // --- price (K-036): member = panel base; list = panel client when it is a real higher tier, else member x LIST_PRICE_MULTIPLIER
+  // --- price: member = panel base; list = panel client when it is a real higher tier, else member x LIST_PRICE_MULTIPLIER
   const member = p?.memberPrice ?? x?.price ?? null;
   let list = member != null ? r2(member * LIST_PRICE_MULTIPLIER) : null; let priceSource = 'derived-x' + LIST_PRICE_MULTIPLIER;
   if (p) {
@@ -122,7 +122,7 @@ for (const t of trRecs) {
   }
   if (x && p && Math.abs(x.price - p.memberPrice) > 0.005) { needs.push('price-xlsx-mismatch'); logs.xlsxPriceDiff.push({ code: t.code, panel: p.memberPrice, xlsx: x.price }); }
   if (PRICE_REVIEW_CODES.includes(t.code)) needs.push('price-implausible');
-  // --- PV (K-062): panel > xlsx > shop points / 100
+  // --- PV: panel > xlsx > shop points / 100
   let pv = null, pvSource = null;
   if (p?.pv != null) { pv = p.pv; pvSource = 'panel'; } else if (x?.pv != null) { pv = x.pv; pvSource = 'xlsx'; } else if (shop?.pointsRu != null) { pv = shop.pointsRu / 100; pvSource = 'shop-points'; }
   if (pv == null) needs.push('pv-missing');
@@ -185,7 +185,7 @@ for (const r of shopRecs) {
   });
 }
 
-// ---------------- Turkish content layer (EL, icerik-editoru; K-105: EL title wins over the catalog title) ----------------
+// ---------------- Turkish content layer (EL, icerik-editoru, EL title wins over the catalog title) ----------------
 // data/content/products.tr.json (TR products, key = code or id) + products.tr.yakinda.json (key = id). nonProduct records are dropped (catalogs / marketing material).
 const contentTr = readJson(path.join(PATHS.data, 'content', 'products.tr.json'), {});
 const contentYk = readJson(path.join(PATHS.data, 'content', 'products.tr.yakinda.json'), {});

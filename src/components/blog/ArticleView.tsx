@@ -12,7 +12,7 @@ import { ShareButtons } from "./ShareButtons";
 import { basePath, getRelatedPosts, type Post } from "./source";
 
 /**
- * Article detail (K-180): breadcrumb, header (category, title, lead, meta, share), cover, body typography,
+ * Article detail: breadcrumb, header (category, title, lead, meta, share), cover, body typography,
  * source note, related TR products (4) and related posts (3). Body HTML comes from the content pipeline
  * (h2/h3/p/ul/ol/li/strong/em only), styled here with token classes — no typography plugin.
  */

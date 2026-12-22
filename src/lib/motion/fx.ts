@@ -1,17 +1,17 @@
 /**
- * Site-wide GSAP scenes (K-265, K-264, K-271, K-272; hareket.md §27). Client only, started by the runtime in
+ * Site-wide GSAP scenes. Client only, started by the runtime in
  * the full tier (html[data-motion="on"]) and reverted when the visitor picks "Hareketi azalt".
  *
  *  1. SplitText headings   main h2 (and [data-split]) below the fold: lines rise from a mask, y 90 -> 0, stagger .12.
  *                          Triggered by an IntersectionObserver (no ScrollTrigger).
- *  2. smart header         retired by K-292; only a stale html[data-header-hidden] is cleared on stop.
- *  3. scroll-top ring      pure CSS scroll-driven animation (motion.css), no JS (K-297).
+ *  2. smart header         retired; only a stale html[data-header-hidden] is cleared on stop.
+ *  3. scroll-top ring      pure CSS scroll-driven animation (motion.css), no JS.
  *  4. header band parallax [data-listing-hero] / [data-page-hero] photo scales 1 -> 1.1, scene drifts (scrub)
  *  5. scroll SVG           [data-scroll-svg] draw (DrawSVG scrub) / parallax (y scrub + cursor lean) / view (IO) / near
- *  6. card tilt + glare    removed here (K-297); the tilt is vanilla-tilt in card-tilt.ts (K-298), glare stays off
+ *  6. card tilt + glare    removed here; the tilt is vanilla-tilt in card-tilt.ts, glare stays off
  *  7. magnetic CTAs        [data-magnetic] + large pill CTAs follow the cursor (max 10 px), elastic return
  *
- * K-297: ScrollTrigger runs an idle rAF loop for as long as it is enabled. Only the scrub scenes (4, 5 draw/parallax)
+ * ScrollTrigger runs an idle rAF loop for as long as it is enabled. Only the scrub scenes (4, 5 draw/parallax)
  * need it, so each is wired while it is within half a viewport of the screen and unwired when it leaves; the ScrollTrigger
  * lease (gsap.ts) is held only while at least one is wired. Pages without such an element never load ScrollTrigger.
  * Everything hidden by a scene is hidden by this file only after GSAP has loaded, and only below the fold (LCP/CLS 0).
@@ -166,6 +166,15 @@ export function startFx(): FxController {
     if (has("parallax")) {
       gsap.fromTo(el, { y: 60 }, { y: -60, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 1.2 } });
     }
+    if (has("drift")) {
+      // sideways drift with a slight turn; data-drift="-1" runs the other way, so neighbouring lines cross
+      const dir = Number(el.dataset.drift) < 0 ? -1 : 1;
+      gsap.fromTo(
+        el,
+        { x: -80 * dir, rotate: -3 * dir },
+        { x: 80 * dir, rotate: 3 * dir, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 1.2 } },
+      );
+    }
   }
 
   /** Unwires what left (view or page), releases ScrollTrigger when nothing is wired, wires what came near. */
@@ -234,7 +243,7 @@ export function startFx(): FxController {
         });
       }
     }
-    if (has("draw") || has("parallax")) observeScrub(host);
+    if (has("draw") || has("parallax") || has("drift")) observeScrub(host);
   }
   function observeScrub(el: HTMLElement) {
     scrubbed.add(el);
@@ -243,7 +252,7 @@ export function startFx(): FxController {
 
   function scanInto(node: ParentNode) {
     // drop hosts of the previous page: the pointermove gate sees an empty list where nothing needs the cursor, and the
-    // scrub scenes of a page that is gone give their ScrollTrigger lease back (K-297)
+    // scrub scenes of a page that is gone give their ScrollTrigger lease back
     for (let i = nears.length; i--; ) if (!nears[i]?.isConnected) nears.splice(i, 1);
     for (let i = leaners.length; i--; ) if (!leaners[i]?.host.isConnected) leaners.splice(i, 1);
     let gone = false;
@@ -273,10 +282,10 @@ export function startFx(): FxController {
     });
   }
 
-  // ------------------------------------------------------------ 2. smart header: retired (K-292)
+  // ------------------------------------------------------------ 2. smart header: retired
   const header = () => doc.querySelector<HTMLElement>("[data-smart-header]") ?? doc.getElementById("header-accent");
 
-  // ------------------------------------------------------------ geometry cache (P-09): no layout reads per pointermove
+  // ------------------------------------------------------------ geometry cache: no layout reads per pointermove
   let geoGen = 0;
   const bumpGeo = () => void geoGen++;
   type Cached = { gen: number; r: DOMRect; pull?: [number, number] };
@@ -329,7 +338,7 @@ export function startFx(): FxController {
   let moveRaf = 0;
   const onMove = (e: PointerEvent) => {
     if (!kit || e.pointerType !== "mouse") return;
-    // no frame is scheduled when the move has nothing to drive (card tilt is vanilla-tilt's own listener, K-298)
+    // no frame is scheduled when the move has nothing to drive (card tilt is vanilla-tilt's own listener)
     const tg = e.target as Element;
     if (!magnet && !nears.length && !leaners.length && !tg.closest?.(MAGNET)) return;
     moveEv = e;

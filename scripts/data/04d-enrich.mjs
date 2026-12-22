@@ -8,9 +8,9 @@ const merged = readJson(path.join(PATHS.cache, 'merged.json'));
 const images = readJson(path.join(PATHS.cache, 'images.json'), {});
 const palette = readJson(path.join(PATHS.cache, 'palette.json'), {});
 
-// K-065 theme keywords, matched on titles only (descriptions proved too noisy: generic marketing words).
+// Theme keywords, matched on titles only (descriptions proved too noisy: generic marketing words).
 const GOLD = /золот(?!исто)|\bgold\b|24\s?k\b|\baltın|\baltin/i;
-// themeHint gold only for genuine gold/24K COSMETICS (K-065): not for colour names ("altın bej", золотисто-бежевый), perfume names ("Altın Rüzgar") or non-cosmetic roots.
+// themeHint gold only for genuine gold/24K COSMETICS: not for colour names ("altın bej", золотисто-бежевый), perfume names ("Altın Rüzgar") or non-cosmetic roots.
 const GOLD_ROOTS = new Set(['cilt-bakimi', 'makyaj', 'sac-bakimi', 'vucut-bakimi', 'agiz-ve-dis-bakimi', 'setler']);
 const GOLD_FALSE_FRIEND = /золотисто|золотой ветер|цвет|altın rüzgar|renk|altın bej/i;
 const PREMIUM = /премиум|премиальн|люкс|\bluxury\b|\bluxe\b|\bpremium\b/i;
@@ -35,10 +35,10 @@ for (const p of merged.products) {
   else if (pal && isGoldHue(pal.primaryHsv)) candidates.push(p.id);
   p.themeHint = hint; p.themeHintSource = hintSource;
   if (hint === 'gold') gold++; if (hint === 'premium') premium++; if (hintSource === 'palette') goldPalette++;
-  // ---- publish rule (K-024, mechanical part): Turkish title + (price if tr) + >= 1 image. Claim review is a separate human gate (icerik-editoru).
-  p.publishReady = !!p.title_tr && p.images.length > 0 && (p.availability !== 'tr' || (p.price > 0 && p.memberPrice > 0)) && !p.needsReview.includes('price-implausible'); // price-implausible (S-025, K-096) is never sellable/published // yakinda: no price required (K-052)
+  // ---- publish rule (mechanical part): Turkish title + (price if tr) + >= 1 image. Claim review is a separate human gate (icerik-editoru).
+  p.publishReady = !!p.title_tr && p.images.length > 0 && (p.availability !== 'tr' || (p.price > 0 && p.memberPrice > 0)) && !p.needsReview.includes('price-implausible'); // price-implausible is never sellable/published // yakinda: no price required
 }
-// ---- category images (mega menu, K-064): 1 representative packshot per root / sub-category.
+// ---- category images (mega menu): 1 representative packshot per root / sub-category.
 // Preference: TR products (local webp, known size) > yakinda (remote; resolution unknown -> prefer non-thumbnail-derived URLs). Only publishReady, non-set (except Setler), deterministic order by code.
 const rank = (p) => (p.availability === 'tr' ? 0 : 2) + (p.needsReview.includes('image-derived-from-thumb') ? 1 : 0);
 const pickFor = (key) => {

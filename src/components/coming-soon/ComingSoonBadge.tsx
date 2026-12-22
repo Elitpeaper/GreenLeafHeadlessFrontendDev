@@ -1,7 +1,7 @@
 import { t } from "@/lib/ui-text";
 
 /**
- * K-181/K-182 "Çok yakında" pill. Server/client safe (no hooks). Put it next to (or instead of) anything that is not
+ * "Çok yakında" pill. Server/client safe (no hooks). Put it next to (or instead of) anything that is not
  * ready yet: a disabled feature, a missing contact value, an unfinished page link.
  *
  *   <ComingSoonBadge />                    default, sm
@@ -9,7 +9,7 @@ import { t } from "@/lib/ui-text";
  *   <ComingSoonBadge tone="onDark" />      on green-900 / forest panels
  *   <ComingSoonBadge label="Yakında" />    shorter label where space is tight
  *
- * Colours: blue-50 / blue-800 (7.6:1) — the "not yet" family of tasarim-kurallari §2.2; onDark: white/15 + white.
+ * Colours: blue-50 / blue-800 (7.6:1) — the "not yet" family of tasarim-kurallari; onDark: white/15 + white.
  * Pill shape (rounded-pill) on purpose so it is never confused with the square product badge "Türkiye'ye yakında".
  */
 export type ComingSoonBadgeProps = {

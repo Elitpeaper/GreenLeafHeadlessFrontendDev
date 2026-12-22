@@ -1,5 +1,5 @@
 /**
- * Cheap showcase hover tint (K-066 / K-075 rebuilt for K-297; hareket.md §29). Client only, started by the runtime.
+ * Cheap showcase hover tint (rebuilt for). Client only, started by the runtime.
  *
  *   <section data-tint-zone className="relative isolate">        any product area that may tint
  *     <TintBackdrop />                                           one aria-hidden backdrop, two colour layers
@@ -11,7 +11,7 @@
  * listener, no rAF, no layout reads. Touch never tints; prefers-contrast / forced-colors hide the backdrop in CSS.
  *
  * Linked surfaces: `data-tint-link="header-accent"` on a zone mirrors its colour on that element's own TintBackdrop
- * (mega menu panel -> header, K-075 Z1/Z2). The linked element is not a zone itself.
+ * (mega menu panel -> header). The linked element is not a zone itself.
  */
 const RELEASE_MS = 200; // gap between cards: keep the colour, fade out only when the pointer stays off cards
 

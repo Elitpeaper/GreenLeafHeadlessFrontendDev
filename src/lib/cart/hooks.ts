@@ -49,8 +49,8 @@ export function useAddToCart() {
 }
 
 /**
- * K-068 / K-088: checkout is disabled. The button stays focusable with aria-disabled and does nothing.
- * `onDisabledClick` is where the analytics event `checkout_disabled_click` will be sent (K-020).
+ * Checkout is disabled. The button stays focusable with aria-disabled and does nothing.
+ * `onDisabledClick` is where the analytics event `checkout_disabled_click` will be sent.
  */
 export function useCheckout() {
   return {

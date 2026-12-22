@@ -7,7 +7,7 @@ import { useFavoritesHydration, useFavoritesStore, useIsFavorite } from "./favor
 /** Caller-supplied positioning replaces the default `relative` (otherwise both classes fight). */
 const POSITIONED = /(^|\s)(absolute|fixed|sticky)(\s|$)/;
 
-/** Heart toggle (product-card.md §3.5). 44×44 target, aria-pressed. Motion hook: data-motion="fav-pop". */
+/** Heart toggle. 44×44 target, aria-pressed. Motion hook: data-motion="fav-pop". */
 export function FavoriteButton({ slug, name, className = "" }: { slug: string; name: string; className?: string }) {
   const { t } = useT();
   useFavoritesHydration();

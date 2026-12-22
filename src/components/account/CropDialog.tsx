@@ -9,7 +9,7 @@ import { renderAvatar } from "@/lib/account/avatar";
 import { closeLayer, openLayer } from "@/lib/a11y/modal-layer";
 import { useT } from "@/lib/ui-text/client";
 
-/** Round-crop dialog for the profile photo (loaded on demand with next/dynamic, K-376). */
+/** Round-crop dialog for the profile photo (loaded on demand with next/dynamic). */
 export default function CropDialog({ file, onClose, onSaved }: { file: File; onClose: () => void; onSaved: () => void }) {
   const { t } = useT();
   const dialog = useRef<HTMLDialogElement>(null);

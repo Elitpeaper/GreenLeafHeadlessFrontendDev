@@ -163,7 +163,7 @@ function MarketingToggle({ member }: { member: Member }) {
   );
 }
 
-/** /hesap/profil: photo, personal details, password, optional Greenleaf link (K-374), contact preference. */
+/** /hesap/profil: photo, personal details, password, optional Greenleaf link, contact preference. */
 export function ProfilePanel({ member }: { member: Member }) {
   const { t } = useT();
   return (

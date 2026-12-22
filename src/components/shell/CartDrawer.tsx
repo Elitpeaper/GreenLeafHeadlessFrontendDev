@@ -3,7 +3,7 @@
 /**
  * Cart drawer shell. The drawer itself (CartDrawerPanel: dialog, lines, totals, next/image, PvChip) loads lazily:
  * at browser idle after first paint, or immediately when the cart is opened (button, `?sepet=ac`). Keeping it out
- * of the first-load bundle is part of the K-263 JS budget. The panel opens itself on mount because `isOpen` is true.
+ * of the first-load bundle is part of the JS budget. The panel opens itself on mount because `isOpen` is true.
  */
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";

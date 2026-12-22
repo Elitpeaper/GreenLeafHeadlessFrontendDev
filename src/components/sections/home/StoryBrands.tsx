@@ -13,7 +13,7 @@ type Logo = { src: string; width: number; height: number };
 const LOGOS = logos as Record<string, Logo>;
 
 /**
- * "Markalarımız" (K-307, replaces the K-236 lime typographic marquee): official brand logos (greenleaf-global.com, K-102)
+ * "Markalarımız" (replaces the lime typographic marquee): official brand logos (greenleaf-global.com)
  * on white tiles, one continuous Swiper row (BrandSlider), grey at rest and in brand colours on hover/focus, product count
  * under each logo. Calm cream ground with a thin signature rule; only brands that have both a logo and listed products.
  * The block still runs 2.25 rem under the footer's rounded forest sheet (negative bottom margin + matching padding).

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { TextureGrain } from "@/components/illustrations";
 
 /**
- * Forest panel shared by "Çok yakında" pages and 404 (TASARIM-INCELEME-1 C-5, K-186/K-188):
+ * Forest panel shared by "Çok yakında" pages and 404 (C-5):
  * cream-50 page ground + centred `rounded-panel shadow-long` panel on `gradient.forest-deep` with grain.
  * Values are tokens.json › gradient literals (emitted as CSS vars later; the var() is picked up when it exists).
  * `layout="inline"` = compact block inside another page (no full-page ground / min height).
@@ -10,7 +10,7 @@ import { TextureGrain } from "@/components/illustrations";
 const FOREST_DEEP = "var(--gradient-forest-deep, linear-gradient(160deg, #14482F 0%, #0F3B22 60%, #0A2A18 100%))";
 const CTA_CREAM = "var(--gradient-cta-cream, linear-gradient(180deg, #EFDFC3 0%, #E2C49E 100%))";
 
-/** Cream pill CTA on forest (forest-900 text 7.56:1). Enter/leave = 250 ms (K-231). */
+/** Cream pill CTA on forest (forest-900 text 7.56:1). Enter/leave = 250 ms. */
 export const creamCtaClass =
   "group inline-flex min-h-control-lg items-center justify-center gap-2 rounded-pill px-7 text-base font-semibold text-forest-900 shadow-[var(--shadow-cta-cream)] transition-[transform,filter] duration-[250ms] hover:-translate-y-0.5 hover:brightness-105 motion-reduce:hover:translate-y-0";
 export const creamCtaStyle = { backgroundImage: CTA_CREAM } as const;

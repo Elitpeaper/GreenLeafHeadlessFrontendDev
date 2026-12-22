@@ -1,4 +1,4 @@
-// Deterministic keyword rules for quiz tags (K-056 vocabulary). Documented in docs/veri/ETIKET-KURALLARI.md.
+// Deterministic keyword rules for quiz tags.
 // Principle: explicit evidence only; ambiguous -> empty. No network, no randomness.
 
 export const SKIN_TYPES = ['kuru', 'yagli', 'karma', 'normal', 'hassas', 'tum-ciltler'];
@@ -76,7 +76,7 @@ const STEP_TEXT = [
   ['temizleme', /умыван|очищающ|пенк[аи]|cleanser|temizley|temizleme|köpüğü|köpük|yıkama|гель для лица|мыло для лица/],
   ['nemlendirme', /\bкрем|\bcream|\bkrem|emulsi|эмульси|лосьон|молочко|\bsüt|nemlend|увлажня|\bбальзам|\bгель\b|\bjel/],
 ];
-// category (child slug) defaults, spec §3.3
+// category (child slug) defaults, spec
 const CHILD_DEFAULT = {
   'yuz-temizleyiciler': 'temizleme', 'tonik-ve-losyonlar': 'tonik', serumlar: 'serum', nemlendiriciler: 'nemlendirme',
   'yuz-maskeleri': 'maske', 'goz-cevresi': 'goz-bakimi', 'gunes-koruma': 'gunes-koruma', 'dudak-bakimi': 'dudak-bakimi',

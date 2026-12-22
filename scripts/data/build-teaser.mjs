@@ -13,7 +13,7 @@ const xlsx = read(".cache/yerel/xlsx-products.json");
 const catalog = read(".cache/yerel/catalog-products.json");
 const byCode = new Map(catalog.map((p) => [p.code, p]));
 
-// K-036: list price = member price × LIST_PRICE_MULTIPLIER
+// List price = member price × LIST_PRICE_MULTIPLIER
 const LIST_PRICE_MULTIPLIER = 2;
 
 // Curated mix (images reviewed visually: clean packshots, green/yellow harmony): skin, hair, hand/body, kids, home.

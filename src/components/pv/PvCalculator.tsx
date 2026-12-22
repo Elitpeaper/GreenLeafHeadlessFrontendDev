@@ -29,7 +29,7 @@ export interface CalcLabels {
 }
 
 /**
- * Live PV example basket (pv-explainer.md §2.3): three real TR products with steppers, totals update live
+ * Live PV example basket: three real TR products with steppers, totals update live
  * (aria-live). No add-to-cart here — single CTA rule; it is a calculator. Totals: Toplam · Üye fiyatıyla · PV.
  */
 export function PvCalculator({ items, labels }: { items: CalcItem[]; labels: CalcLabels }) {

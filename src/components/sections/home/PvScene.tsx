@@ -8,10 +8,10 @@ import { t } from "@/components/sections/copy";
 import { AccentLeaves, Eyebrow } from "../parts";
 
 /**
- * PV band / scene (wireframe §5 variant A as its own band; brief §8a variant B as the membership opener).
- * Left: the big lime "PV chip" signature (pv-explainer.md §1). Right: three real TR products whose PV chips
- * "flow" into a Toplam PV box (M-18 flow, M-19 count-up — hareket-tasarimcisi). No earnings language (K-099).
- * Products here show name + PV only (not cards) so Vitrin 1 is not repeated (K-008).
+ * PV band / scene (variant A as its own band, variant B as the membership opener).
+ * Left: the big lime "PV chip" signature. Right: three real TR products whose PV chips
+ * "flow" into a Toplam PV box (M-18 flow, M-19 count-up — hareket-tasarimcisi). No earnings language.
+ * Products here show name + PV only (not cards) so Vitrin 1 is not repeated.
  */
 export function PvScene({
   id,

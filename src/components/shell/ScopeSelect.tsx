@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Search scope selector (K-268, header-arama-kategori.md §2 part 2): button + listbox popover.
+ * Search scope selector (part 2): button + listbox popover.
  * "Tüm ürünler" (value "") + product-bearing root categories. Keys: ↑/↓/Home/End/Enter/Esc + type-ahead by first letter.
  * Selecting closes the list and calls onChange; the caller moves focus to the search input.
  */

@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * Mobile search: icon -> full-screen sheet with the same SearchBox (arama.md A). <dialog> opened through the modal
- * layer (src/lib/a11y/modal-layer.ts, K-288/P-02) instead of showModal().
+ * Mobile search: icon -> full-screen sheet with the same SearchBox. <dialog> opened through the modal
+ * layer (src/lib/a11y/modal-layer.ts) instead of showModal().
  */
 import { useEffect, useRef, useState } from "react";
 import { Search, X } from "@/components/ui/lucide";

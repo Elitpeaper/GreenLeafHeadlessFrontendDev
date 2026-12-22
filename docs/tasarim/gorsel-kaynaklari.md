@@ -167,3 +167,4 @@ Açılış fragmanı S3'te "TÜRKİYE'YE" harf maskesinin içi (K-377). Lisans f
 | Dosya | Slot | Kaynak (fotoğraf sayfası) | Fotoğrafçı | Lisans | Yayın | Boyut | Alt metin |
 |---|---|---|---|---|---|---|---|
 | `opening-istanbul-ortakoy.webp` | `opening.istanbul` | https://unsplash.com/photos/O1n-f15L668 | Spenser Sembrat (@spensersembrat) | [Unsplash License](https://unsplash.com/license) | 2025-11-24 | 1600×1200 · 173 KB | Gün batımında Boğaz Köprüsü ve Ortaköy Camii |
+| `opening-rainforest-pool.webp` | `opening.rainforest` | https://unsplash.com/photos/zkC69QhNxoQ | Riley Crawford (@ricrawfo) | [Unsplash License](https://unsplash.com/license) | 2026-03-18 | 1600×992 · 321 KB | Hocking Hills: kayalıklardan yeşil havuza dökülen şelale (yatay kırpım, insan yok) |

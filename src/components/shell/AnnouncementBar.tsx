@@ -1,6 +1,6 @@
 "use client";
 
-/** Optional announcement strip (header.md layer 0): blue-50, ink text, 40px, close target 44px. Closing is per page view. */
+/** Optional announcement strip (layer 0): blue-50, ink text, 40px, close target 44px. Closing is per page view. */
 import Link from "@/lib/i18n/Link";
 import { useState } from "react";
 import { X } from "@/components/ui/lucide";

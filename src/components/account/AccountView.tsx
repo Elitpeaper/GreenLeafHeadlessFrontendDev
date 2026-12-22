@@ -1,10 +1,10 @@
 "use client";
 
 /**
- * /hesap "Hesabım" (K-291, K-310). No backend yet: everything that works today works for real on this device (cart, favourites,
- * motion preference); what needs an account (sign-in, orders, addresses) is designed and marked "Çok yakında" (K-181, K-182) —
- * its fields are disabled and nothing is sent or stored. Copy comes from the server as props (keeps the client dictionary small,
- * K-263). Layout: sticky section nav (desktop) / chip row (mobile) + stacked panels.
+ * /hesap "Hesabım". No backend yet: everything that works today works for real on this device (cart, favourites,
+ * motion preference); what needs an account (sign-in, orders, addresses) is designed and marked "Çok yakında" —
+ * its fields are disabled and nothing is sent or stored. Copy comes from the server as props (keeps the client dictionary
+ * small). Layout: sticky section nav (desktop) / chip row (mobile) + stacked panels.
  */
 import Image from "next/image";
 import Link from "@/lib/i18n/Link";
@@ -71,7 +71,7 @@ function Stat({ label, value, href, onClick }: { label: string; value: ReactNode
   );
 }
 
-/** Disabled field: the label stays visible (K-181 forms), nothing can be typed or sent. */
+/** Disabled field: the label stays visible (forms), nothing can be typed or sent. */
 function Field({ label, type = "text" }: { label: string; type?: string }) {
   return (
     <label className="block">
@@ -86,7 +86,7 @@ function Field({ label, type = "text" }: { label: string; type?: string }) {
   );
 }
 
-/** K-314: action whose page is switched off — plain text + "Çok yakında", never a link. */
+/** Action whose page is switched off — plain text + "Çok yakında", never a link. */
 function SoonAction({ label }: { label: string }) {
   return (
     <span className="inline-flex min-h-control items-center gap-2 px-2 text-sm text-ink-muted">

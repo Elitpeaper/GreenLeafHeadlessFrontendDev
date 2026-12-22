@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * Lazy menu media (K-288 / P-08): one GET /api/menu per page life, started on menu intent (pointer/focus on the
- * trigger) or first open. Failure keeps the text-only menu (K-091 fallback) and retries on the next intent.
+ * Lazy menu media: one GET /api/menu per page life, started on menu intent (pointer/focus on the
+ * trigger) or first open. Failure keeps the text-only menu (fallback) and retries on the next intent.
  */
 import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { mergeMenu, type MenuMediaMap, type MenuRoot, type MenuRootNav } from "./menu-model";

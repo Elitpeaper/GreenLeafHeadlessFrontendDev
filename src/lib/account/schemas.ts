@@ -1,5 +1,5 @@
 /**
- * Form / adapter validation (zod/mini, K-376). Shared by the screens and by every adapter (a backend adapter reuses them).
+ * Form / adapter validation (zod/mini). Shared by the screens and by every adapter (a backend adapter reuses them).
  * Error "messages" are CODES, mapped to ui-text `auth.error.field.<code>` by the screens: required, email, short, long,
  * name, phone, mismatch, same-as-email, nospace.
  */

@@ -1,6 +1,6 @@
 /**
- * UI copy accessor (MIKRO-METIN / data/content/ui.tr.json, owner icerik-editoru).
- * Language-aware (K-321): "#i18n-runtime" reads the request's dictionary on the server and the provided subset in the
+ * UI copy accessor (data/content/ui.tr.json, owner icerik-editoru).
+ * Language-aware: "#i18n-runtime" reads the request's dictionary on the server and the provided subset in the
  * client layer, so modules rendered on both sides may import this file. Render-time only: "use client" components with
  * event handlers use `useT()` from ./client. The subset is `pickClientText()` (StoreChrome, FinderPage).
  *

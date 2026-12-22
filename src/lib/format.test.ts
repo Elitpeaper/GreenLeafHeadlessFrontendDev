@@ -6,14 +6,14 @@ import { foldTurkish, scoreDoc, tokenize } from "./search.ts";
 // Intl may use a narrow no-break space in some locales; normalise for comparison.
 const norm = (s: string) => s.replace(/\s/g, " ");
 
-test("formatPrice follows K-059", () => {
+test("formatPrice: tr-TR lira format", () => {
   assert.equal(norm(formatPrice(1299.9, "tr")), "₺1.299,90");
   assert.equal(norm(formatPrice(1300, "tr")), "₺1.300");
   assert.equal(norm(formatPrice(123.3, "tr")), "₺123,30");
   assert.equal(norm(formatPrice(0.1 + 0.2, "tr")), "₺0,30");
 });
 
-test("formatPrice notation per language (K-321)", () => {
+test("formatPrice notation per language", () => {
   assert.equal(norm(formatPrice(1299.9, "en")), "₺1,299.90");
   assert.equal(norm(formatPrice(1300, "en")), "₺1,300");
   assert.equal(norm(formatPrice(1299.9, "ru")), "1 299,90 ₺");

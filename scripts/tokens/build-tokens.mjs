@@ -2,16 +2,16 @@
 // Run: npm run tokens  (also runs automatically before dev/build)
 //
 // Output sections:
-//   1. (removed, K-297) @property registrations of the hover-recolor accent vars: no custom property is animated any
+//   1. (removed) @property registrations of the hover-recolor accent vars: no custom property is animated any
 //      more; the hover tint is an opacity cross-fade of two backdrop layers (src/lib/motion/tint-zone.ts).
 //   2. @theme            static design tokens (colors, type, spacing, radius, shadow, ease, size, tracking, z).
 //   3. @theme inline     Tailwind colors that point at the runtime accent layer (bg-accent-soft, text-accent-text ...).
 //   4. :root             default theme accent vars + motion durations + gradients.
 //   5. [data-theme=...]  theme presets (premium-gold).
-//   6. (removed, K-297) [data-accent-zone] transition rule.
-//   7. @utility          v1.2 (K-186/K-188): bg-gradient-<key> for every gradient + surface-showcase / surface-commerce.
+//   6. (removed) [data-accent-zone] transition rule.
+//   7. @utility          v1.2: bg-gradient-<key> for every gradient + surface-showcase / surface-commerce.
 //                        tokens.texture is doc-only (textures are SVG components in src/components/illustrations).
-//   8. v1.3 (K-234 home maximalist): text-stroke-<key> (typeStroke), color-block-<key> (colorBlock),
+//   8. v1.3 (home maximalist): text-stroke-<key> (typeStroke), color-block-<key> (colorBlock),
 //                        --stripe-<variant>-band-N vars (stripe.variants; giant is responsive), --z-collage-*,
 //                        --collage-* rotations, --hero-intro-* size/timing budget (keyframes stay in motion.css).
 //                        fontSize.ultra/colossal and shadow.sticker are covered by the generic fontSize/shadow loops.
@@ -72,7 +72,7 @@ for (const [k, v] of Object.entries(tokens.z ?? {})) {
 // Gradients are global (usable anywhere a premium ornament is drawn), values come from the premium theme.
 const gradients = new Map();
 for (const [k, v] of Object.entries(themes["premium-gold"]?.gradients ?? {})) gradients.set(k, v.value);
-// v1.2 showcase gradients (K-186/K-188): top-level tokens.gradient, "$doc" keys skipped. Names must not collide.
+// v1.2 showcase gradients: top-level tokens.gradient, "$doc" keys skipped. Names must not collide.
 for (const [k, v] of Object.entries(tokens.gradient ?? {})) {
   if (k.startsWith("$")) continue;
   if (gradients.has(k)) throw new Error(`tokens: gradient name collision "${k}" (premium-gold vs tokens.gradient)`);
@@ -86,8 +86,8 @@ const utilityBlocks = [...gradients.keys()].map(
   background-image: var(--gradient-${k});
 }`,
 );
-// Surface modes (K-186, tokens.surfaceMode): showcase = forest ground + cream text; commerce = light ground + ink.
-// Prices/member badge/PV are never placed directly on surface-showcase (invariant, tasarim-kurallari §1.2).
+// Surface modes (tokens.surfaceMode): showcase = forest ground + cream text; commerce = light ground + ink.
+// Prices/member badge/PV are never placed directly on surface-showcase (invariant, tasarim-kurallari).
 if (tokens.surfaceMode?.showcase) {
   if (!gradients.has("forest-hero")) throw new Error("tokens: surfaceMode.showcase needs gradient.forest-hero");
   utilityBlocks.push(
@@ -105,7 +105,7 @@ if (tokens.surfaceMode?.commerce) {
 }`);
 }
 
-// ---- v1.3 additions (K-233 / K-234 / K-235 / K-236 / K-237) ----
+// ---- v1.3 additions ----
 const v13Root = [];
 const mdLines = []; // responsive overrides, min-width 768px (tokens.breakpoint.md)
 const isCssLen = (v) => typeof v === "string" && /^-?\d*\.?\d+(px|rem|em|ms|s|deg)$/.test(v.trim());
@@ -128,7 +128,7 @@ for (const [k, v] of Object.entries(tokens.typeStroke ?? {})) {
 }`);
 }
 
-// colorBlock -> @utility color-block-<key>: flat brand ground + its verified text colour (HOME only, K-236).
+// colorBlock -> @utility color-block-<key>: flat brand ground + its verified text colour (HOME only).
 for (const [k, v] of Object.entries(tokens.colorBlock ?? {})) {
   if (k.startsWith("$")) continue;
   utilityBlocks.push(`@utility color-block-${k} {
@@ -171,7 +171,7 @@ if (collage) {
   if (gap) v13Root.push(decl("--collage-gap-to-text", gap));
 }
 
-// heroIntro -> size + timing budget only (K-233). Keyframes/easing belong to hareket-tasarimcisi (motion.css).
+// heroIntro -> size + timing budget only. Keyframes/easing belong to hareket-tasarimcisi (motion.css).
 const hi = tokens.heroIntro;
 if (hi) {
   const dur = (s, path) => {
@@ -201,10 +201,10 @@ for (const [key, spec] of Object.entries(themes)) {
 
 const css = `/* AUTO-GENERATED from docs/tasarim/tokens.json by scripts/tokens/build-tokens.mjs — do not edit. */
 
-/* Variant for the full motion layer (K-190): html[data-motion="on"] is set by the motion runtime, incl. the
-   ?motion=full preview switch. Use motion-on:hover:-translate-y-1 for movement; colour transitions need no variant (K-231). */
+/* Variant for the full motion layer: html[data-motion="on"] is set by the motion runtime, incl. the
+   ?motion=full preview switch. Use motion-on:hover:-translate-y-1 for movement; colour transitions need no variant. */
 @custom-variant motion-on (&:where(html[data-motion="on"] *));
-/* K-264: the site's own motion tier is the single source, not the OS media query. motion-safe / motion-reduce follow
+/* The site's own motion tier is the single source, not the OS media query. motion-safe / motion-reduce follow
    html[data-motion] (set by the boot script from the visitor's "Hareketi azalt" choice), so an OS "reduce" setting no
    longer switches hover movement off on its own. */
 @custom-variant motion-safe (&:where(html[data-motion="on"] *));
@@ -227,7 +227,7 @@ ${rootLines.join("\n")}
 ${themeBlocks.join("\n\n")}
 
 ${mdLines.length ? `/* v1.3 responsive token values (mobile-first; md = 768px). */\n@media (min-width: 768px) {\n  :root {\n${mdLines.join("\n")}\n  }\n}\n` : ""}
-/* v1.2 gradient + surface-mode utilities (K-186/K-188); v1.3 text-stroke-* / color-block-* (K-234/K-236). */
+/* v1.2 gradient + surface-mode utilities; v1.3 text-stroke-* / color-block-*. */
 ${utilityBlocks.join("\n\n")}
 `;
 

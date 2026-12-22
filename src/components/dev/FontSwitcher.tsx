@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import { DEFAULT_FONT, FONT_OPTIONS, type FontKey } from "@/lib/fonts";
 
 /**
- * Font comparison pill (K-042). Visible ONLY when the URL has ?font=… (K-181: no dev widgets in the presented UI).
+ * Font comparison pill. Visible ONLY when the URL has ?font=… (no dev widgets in the presented UI).
  * Remove once the user has chosen a font.
  */
 const EVENT = "gl-font-change";

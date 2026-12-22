@@ -21,13 +21,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * /pv-nedir (wireframe/pv.md §B, pv-explainer.md). Order: hero → 3 steps → where → example basket (live) →
- * coming-soon PV → what it gives (sourced) → #is-firsati (gated, K-099) → FAQ → final CTA.
+ * /pv-nedir. Order: hero → 3 steps → where → example basket (live) →
+ * coming-soon PV → what it gives (sourced) → #is-firsati (gated) → FAQ → final CTA.
  * Upper half = shopping language only; earnings content exists only inside BusinessSection.
  */
 export default async function PvPage() {
   await initLocale();
-  if (isPagePassive("/pv-nedir")) return <ComingSoonPage title={t("header.nav.pv")} />; // K-314
+  if (isPagePassive("/pv-nedir")) return <ComingSoonPage title={t("header.nav.pv")} />; //
   const [tr, soon] = await Promise.all([
     getCollection("turkiyede-satista", { limit: 12 }),
     getCollection("turkiyeye-yakinda", { limit: 12 }),
@@ -50,7 +50,7 @@ export default async function PvPage() {
 
   return (
     <>
-      {/* 1 Hero — short forest hero (K-187); PV coin on a light plate, paper leaves behind it (B-9) */}
+      {/* 1 Hero — short forest hero; PV coin on a light plate, paper leaves behind it */}
       <PageHero
         id="pv-title"
         eyebrow={t("pv.hero.eyebrow")}
@@ -84,7 +84,7 @@ export default async function PvPage() {
         }
       />
 
-      {/* 2 Steps — leaf-segment panel (K-188) */}
+      {/* 2 Steps — leaf-segment panel */}
       <section aria-labelledby="pv-steps" className="mx-auto max-w-page px-gutter pt-section">
         <h2 id="pv-steps" className="text-3xl text-ink">
           {t("pv.steps.title")}
@@ -105,7 +105,7 @@ export default async function PvPage() {
           </ol>
         </div>
       </section>
-      {/* 2b PV scene (moved from the home page, K-178): three real products flow into a total */}
+      {/* 2b PV scene (moved from the home page): three real products flow into a total */}
       {sceneItems.length > 0 && (
         <section aria-labelledby="pv-scene-title" className="mt-section bg-[linear-gradient(180deg,var(--color-surface),var(--color-lime-50))] py-section-tight">
           <PvScene id="pv-scene-title" products={sceneItems} eyebrow={t("pv.hero.eyebrow")} title={t("pv.scene.title")} body={t("pv.scene.body")} cta={false} />
@@ -194,7 +194,7 @@ export default async function PvPage() {
         </div>
       </section>
 
-      {/* 6 Business opportunity — gated (K-085, K-099) */}
+      {/* 6 Business opportunity — gated */}
       <BusinessSection />
 
       {/* 7 FAQ */}

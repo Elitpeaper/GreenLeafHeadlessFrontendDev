@@ -1,5 +1,5 @@
 /**
- * SAMPLE forum content (K-378): pseudonymous members and conversations so the forum is not empty while there is no
+ * SAMPLE forum content: pseudonymous members and conversations so the forum is not empty while there is no
  * backend. One file, replaced by real data when the forum service arrives. No real names, no health claims, no sales
  * talk (the forum rules forbid them). Read-only: the local adapter merges it with what the visitor writes.
  */

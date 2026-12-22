@@ -170,7 +170,7 @@ function ReplyBox({ topicId, locked, onPosted }: { topicId: string; locked: bool
   const { session } = useSession();
   const path = usePathname();
   const draftKey = `gl-forum-draft:${topicId}`;
-  // Draft survives the sign-in round trip (sessionStorage, K-370 §5.2). The first render of this box is after the topic loaded, so no mismatch.
+  // Draft survives the sign-in round trip (sessionStorage). The first render of this box is after the topic loaded, so no mismatch.
   const [body, setBody] = useState(() => {
     try {
       return sessionStorage.getItem(draftKey) ?? "";
@@ -259,7 +259,7 @@ export function TopicView({ id, segment }: { id: string; segment: string }) {
   const [editing, setEditing] = useState<string | null>(null);
   const tp = topic.data;
 
-  // A stale slug keeps working: the id is authoritative (K-375).
+  // A stale slug keeps working: the id is authoritative.
   useEffect(() => {
     if (tp && tp.slug !== segment) router.replace(localizeHref(locale, `/forum/${tp.categorySlug}/${tp.slug}`));
   }, [tp, segment, router, locale]);

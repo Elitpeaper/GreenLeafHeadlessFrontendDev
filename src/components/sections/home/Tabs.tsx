@@ -11,18 +11,18 @@ export interface TabDef {
   bigIcon?: ReactNode;
   panel: ReactNode;
   /**
-   * K-295: light server-rendered stand-in (e.g. a link list) shown until the tab is first opened or warmed (pointer /
+   * Light server-rendered stand-in (e.g. a link list) shown until the tab is first opened or warmed (pointer /
    * focus on its pill). Only then is `panel` (heavy, client-rendered) mounted. Omit for a normal, always-mounted panel.
    */
   placeholder?: ReactNode;
 }
 
 /**
- * WAI-ARIA tabs (automatic activation, arrow/Home/End). Big pills: 56 px, selected = --accent fill + --on-accent (brief §7).
+ * WAI-ARIA tabs (automatic activation, arrow/Home/End). Big pills: 56 px, selected = --accent fill + --on-accent.
  * Panels are all present in the DOM (hidden attribute); a tab with a `placeholder` keeps only a light link list until it is
- * opened/warmed (K-295), so SEO/no-JS still see its links.
+ * opened/warmed, so SEO/no-JS still see its links.
  * `head` is the section heading; the active tab's giant icon sits at its right (V-1: re-keyed + data-motion="fade-in").
- * K-231: colour changes are transitioned (list below), no layout property animates.
+ * Colour changes are transitioned (list below), no layout property animates.
  */
 export function Tabs({ tabs, label, head }: { tabs: TabDef[]; label: string; head?: ReactNode }) {
   const [active, setActive] = useState(0);

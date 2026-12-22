@@ -6,9 +6,9 @@ import type { Post } from "./source";
 
 /**
  * Post cover. Real cover -> next/image (local /public/blog/... or remote). Missing cover -> original paper-cut
- * artwork from the SVG library (K-175, K-185 reference language): 8 compositions that differ in leaf species,
- * layout, ground tone and pattern, plus a topic medallion. No radial fan (evokes the logo mark, tasarim-kurallari §9.2)
- * and no signature stripe (max one per screen, §9.1 — TASARIM-INCELEME-1 C-1/C-2).
+ * artwork from the SVG library (reference language): 8 compositions that differ in leaf species,
+ * layout, ground tone and pattern, plus a topic medallion. No radial fan (evokes the logo mark, tasarim-kurallari)
+ * and no signature stripe (max one per screen, C-1/C-2).
  * Opaque paper layers + `PaperShadow`; token classes only (ground = Tailwind colour utilities).
  */
 type LeafSpec = { species: "oval" | "lance" | "heart" | "skeleton"; tone: "forest" | "deep" | "green" | "sand" | "earth"; x: number; y: number; r: number; l: number; w: number; stem?: number };
@@ -174,7 +174,7 @@ export function PostCover({
   /** sizing/aspect classes for the frame, e.g. "aspect-[16/10]" */
   className?: string;
 }) {
-  // K-270: real cover > licensed stock cover (blog.cover.<slug>) > paper-cut artwork
+  // Real cover > licensed stock cover (blog.cover.<slug>) > paper-cut artwork
   const stock = post.cover ? null : getStockImage(`blog.cover.${post.slug}`);
   if (stock) {
     return (

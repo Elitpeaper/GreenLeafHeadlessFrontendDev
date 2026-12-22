@@ -1,4 +1,4 @@
-// Builds data/content/blog.json, public/blog/<slug>/cover.webp and docs/icerik/BLOG-KAYNAKLARI.md
+// Builds data/content/blog.json, public/blog/<slug>/cover.webp and
 import fs from 'node:fs'; import path from 'node:path';
 import sharp from 'sharp';
 import { articles } from './blog-03-articles.mjs';

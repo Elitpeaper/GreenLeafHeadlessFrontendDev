@@ -1,7 +1,7 @@
 import { Comfortaa, Cormorant_Garamond, Jost, Poppins } from "next/font/google";
 
 /**
- * K-042 + brandbook (FuturaBookC / FuturaDemiC / Comfortaa Bold).
+ * + brandbook (FuturaBookC / FuturaDemiC / Comfortaa Bold).
  * Three candidates, switchable with `?font=jost|poppins|comfortaa` for preview comparison:
  *  - jost      (DEFAULT) Jost body + headings — closest free Futura.
  *  - poppins   Poppins body + headings — previous working assumption.
@@ -31,7 +31,7 @@ export const comfortaa = Comfortaa({
 });
 
 /**
- * Premium display option B (K-082, premium-theme.md §3). Variable is attached only inside premium ThemeScope
+ * Premium display option B. Variable is attached only inside premium ThemeScope
  * containers; preload: false -> the file downloads only if [data-premium-font="cormorant"] actually uses it.
  * Preview switch: ?premiumFont=cormorant (handled by fontBootScript).
  */

@@ -1,6 +1,6 @@
 /**
- * Server-side assembly of the mega menu / mobile drawer model (mega-menu wireframe A1–A4, K-064, K-077, K-091, K-095).
- * K-288/P-08: two halves. getMenuNav() = text only, passed as props with every page (StoreChrome);
+ * Server-side assembly of the mega menu / mobile drawer model (mega-menu wireframe A1–A4).
+ * Two halves. getMenuNav() = text only, passed as props with every page (StoreChrome);
  * getMenuMedia() = images / featured / promo, served by the static route /api/menu and fetched on menu intent.
  * Never import from a client module.
  */
@@ -19,7 +19,7 @@ const toImage = (src: string): CatalogImage => ({ src, width: null, height: null
 
 /**
  * Category image (veri-muhendisi: categories.json `image`, official packshot) or, as fallback, the first product
- * image under the node, TR products first. Official packshots only (K-077, K-102).
+ * image under the node, TR products first. Official packshots only.
  */
 async function nodeImage(path: string, image?: string | null): Promise<CatalogImage | null> {
   if (image) return toImage(image);
@@ -27,7 +27,7 @@ async function nodeImage(path: string, image?: string | null): Promise<CatalogIm
   return items.find((p) => p.image && !p.regulated)?.image ?? items.find((p) => p.image)?.image ?? null;
 }
 
-/** K-091 fallback chain: megaFeatured -> first TR (non-regulated) -> first listed yakında -> none. */
+/** Fallback chain: megaFeatured -> first TR (non-regulated) -> first listed yakında -> none. */
 async function featuredFor(root: string): Promise<ProductSummary | null> {
   const codes = megaFeatured[root];
   if (codes?.length) {
@@ -49,7 +49,7 @@ async function promoFor(node: CategoryNode, premiumHref: string | null): Promise
   if (node.root === "cilt-bakimi" || node.root === "makyaj") return { kind: "finder", href: "/cilt-tipine-gore", photo: stockPhoto("promo.mega") };
   if (node.root === "setler" && premiumHref) return { kind: "sets", href: premiumHref, theme: "premium-gold", photo: stockPhoto("premium.gold.2") };
   if (node.trCount > 0) return { kind: "inStock", href: `${node.href}?stok=tr`, photo: stockPhoto("promo.mega") };
-  if (isPagePassive("/pv-nedir")) return null; // K-314
+  if (isPagePassive("/pv-nedir")) return null; //
   return { kind: "pv", href: "/pv-nedir", photo: stockPhoto("promo.mega") };
 }
 

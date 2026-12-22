@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * First-load JS budget check (K-097 / K-263). Run after `next build`:
+ * First-load JS budget check. Run after `next build`:
  *   node scripts/perf/first-load-js.mjs [route-html ...]
  * Reads the prerendered HTML in .next/server/app, gzips (level 9) every <script>/<link> chunk it references and
  * prints per-chunk sizes plus the total. Lazy chunks (import()) are not in the HTML, so they are excluded by design.
@@ -11,7 +11,7 @@ import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
 
-const BUDGET_KB = { default: 220 }; // K-263 (ÖNERİ): store pages; framework alone is 167.6
+const BUDGET_KB = { default: 220 }; // store pages; framework alone is 167.6
 const APP = ".next/server/app";
 // One prerendered product page (PDP): first concrete urun/<slug>.html, skipping the [slug] fallback shell.
 function firstPdp() {

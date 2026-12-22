@@ -1,6 +1,6 @@
 "use client";
 
-/** Price range (K-029): two labelled number inputs, applied as ?fiyat=min-max. Only covers TR products (note). */
+/** Price range: two labelled number inputs, applied as ?fiyat=min-max. Only covers TR products (note). */
 import { useLocale } from "@/lib/i18n/client";
 import { localizeHref } from "@/lib/i18n/config";
 import { useRouter } from "next/navigation";

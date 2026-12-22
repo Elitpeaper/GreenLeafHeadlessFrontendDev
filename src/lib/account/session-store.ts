@@ -1,5 +1,5 @@
 /**
- * Session state for the account screens (K-370 §3.2). NOT persisted (the adapter is the source of truth); starts as
+ * Session state for the account screens. NOT persisted (the adapter is the source of truth); starts as
  * "unknown" on the server and on the first client render, so hydration never mismatches (same pattern as the cart).
  * The header does not use this file (it would pull the adapter into the first load) — see session-hint.ts.
  */

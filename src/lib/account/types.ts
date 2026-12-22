@@ -1,26 +1,26 @@
 import type { CampaignMemberDetails } from "@/lib/campaigns/types";
 
 /**
- * Account contract (K-349, K-370). The UI depends ONLY on these types and on the facade in `src/lib/account/index.ts`
- * (written in G-030). Today an in-browser adapter implements `AccountAdapter`; when a backend (Medusa / Shopify) arrives,
- * only the adapter file changes. Spec: docs/teknik/UYELIK-TEKNIK-TASARIM.md §3.
+ * Account contract. The UI depends ONLY on these types and on the facade in `src/lib/account/index.ts`.
+ * Today an in-browser adapter implements `AccountAdapter`; when a backend (Medusa / Shopify) arrives,
+ * only the adapter file changes.
  *
  * Rules:
  *  - No plaintext password ever leaves the form handler or is stored; adapters receive it, derive/forward, forget it.
  *  - Every adapter method is async and returns `AccountResult` (never throws for expected failures).
- *  - No Server Actions / fetch to our own server while the local adapter is active (K-349: data is not sent anywhere).
+ *  - No Server Actions / fetch to our own server while the local adapter is active (data is not sent anywhere).
  */
 
 /** ISO 8601 string with offset, e.g. "2026-12-18T10:00:00+03:00". */
 export type IsoDateTime = string;
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Membership level (S-074a is open: the UI must support both readings)
+// Membership level (is open: the UI must support both readings)
 // ---------------------------------------------------------------------------------------------------------------------
 
 /**
  * guest     = not signed in
- * site      = signed-in site member (K-337)
+ * site      = signed-in site member
  * greenleaf = site member whose official Greenleaf membership the franchise approved
  */
 export type MembershipLevel = "guest" | "site" | "greenleaf";
@@ -239,7 +239,7 @@ export interface AccountAdapter {
   listOrders(): Promise<AccountResult<OrderSummary[]>>;
   getOrder(no: string): Promise<AccountResult<OrderDetail>>;
 
-  /** Members-only campaign body + code; only for eligible members (K-373). */
+  /** Members-only campaign body + code; only for eligible members. */
   getMemberCampaignDetails(id: string): Promise<AccountResult<CampaignMemberDetails>>;
 
   /** KVKK: export everything stored about the member (JSON). */

@@ -2,9 +2,9 @@ import { useId } from "react";
 import { C, Part, Svg, leafD, type IllustrationProps } from "./base";
 
 /**
- * Paper-cut botanical set (v1.2, K-185 / K-187). Reference language: large layered realistic leaves with
+ * Paper-cut botanical set (v1.2). Reference language: large layered realistic leaves with
  * depth (drop shadow between layers), visible vein structure, forest + earth + sand tones.
- * Original drawing — the reference image is never traced or reused (K-102, K-185).
+ * Original drawing — the reference image is never traced or reused.
  *
  * Unlike the translucent brand leaves (base.tsx `Leaf`, multiply) these are OPAQUE paper layers:
  * each layer casts a soft shadow onto the one below. Use on forest grounds (showcase surface mode).

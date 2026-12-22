@@ -6,11 +6,11 @@ import type { ProductSummary } from "@/lib/products";
 import type { StockImage } from "../media";
 
 /**
- * Collage building blocks for the home hero (ana-sayfa-maximalist.md §2.3, K-237). Server components, decorative
+ * Collage building blocks for the home hero. Server components, decorative
  * (aria-hidden by the caller). Layer order back -> front: dekor tipografi, renk bloğu, fotoğraf çerçevesi,
- * kâğıt yaprak, packshot çıkartması. Real text never sits on these layers (rules §15.2).
+ * kâğıt yaprak, packshot çıkartması. Real text never sits on these layers (rules).
  *
- * Motion hooks (hareket.md §23/§24): pieces carry data-motion-part="layer" + --i (arkadan öne) + --from-x/-y/-r; the photo
+ * Motion hooks: pieces carry data-motion-part="layer" + --i (arkadan öne) + --from-x/-y/-r; the photo
  * carries data-motion-part="media" (never hidden: LCP). Only slide 1 passes `intro`; the other slides get no
  * entrance parts (the entrance is the page's, not the swiper's).
  */
@@ -34,7 +34,7 @@ export function layerVars(i: number, from?: [string, string, string]) {
 
 /**
  * Packshot "sticker": official packshot on a cream-50 podium disc, white plate with the PV chip underneath
- * (hero price exception, K-062: no price here). `size` = Tailwind size classes (responsive).
+ * (hero price exception, no price here). `size` = Tailwind size classes (responsive).
  */
 export function Sticker({
   product,

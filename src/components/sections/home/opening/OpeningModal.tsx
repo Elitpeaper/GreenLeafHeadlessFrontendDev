@@ -12,7 +12,7 @@ export const OPENING_STORAGE_KEY = "gl-opening";
  * Boot decision before the first paint (rendered by OpeningStage in modal mode, only on "/"; an inline script never runs
  * after a client navigation, so the dialog opens by itself only on a full load). Sets on <html>:
  *  - data-opening-want   the dialog should open (version not closed on this device yet, or ?acilis=1)
- *  - data-opening-modal  the K-233 hero entrance holds (opening.css) until the dialog closes (M-3). Safety net: cleared
+ *  - data-opening-modal  the hero entrance holds (opening.css) until the dialog closes (M-3). Safety net: cleared
  *                        after 6 s if the dialog never opened (chunk failed), so the hero can never stay hidden.
  * Storage: localStorage gl-opening = { v, closedAt }; sessionStorage when localStorage is blocked.
  */
@@ -33,7 +33,7 @@ function remember(version: number) {
 }
 
 /**
- * Modal player (K-347 B, K-356, K-377): full-screen dialog on the shared modal layer (K-293: popover top layer, focus
+ * Modal player: full-screen dialog on the shared modal layer (popover top layer, focus
  * trap, Esc, scroll lock, background inert after paint). Opens after `load` (its JS and images never compete with the
  * hero LCP); the same trailer timeline plays in time (≈ 21 s, GSAP core only, no ScrollTrigger). It does not close by
  * itself at the end: the closing scene's links wait. "Fragmanı geç" jumps to the end; Kapat / Esc close at any time.

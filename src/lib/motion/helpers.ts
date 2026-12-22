@@ -34,7 +34,7 @@ const EXIT_FRAMES: Record<ExitKind, Keyframe[]> = {
 
 /**
  * Plays a short exit (transform/opacity only) and resolves when done. Gentle (reduced) tier: opacity-only fade
- * (K-231: nothing disappears instantly); motion off / no animate(): resolves immediately.
+ * (nothing disappears instantly); motion off / no animate(): resolves immediately.
  * Remove the element from state AFTER the promise — the height change then happens in one step right after
  * user input, which is excluded from CLS.
  *   await motionExit(barRef.current, "collapse"); setDismissed(true);   // H10
@@ -55,7 +55,7 @@ export function motionExit(el: Element | null, kind: ExitKind = "collapse"): Pro
 }
 
 /**
- * Smooth scroll to a y position or an element (K-183): Lenis glide on desktop, native smooth on touch, instant when
+ * Smooth scroll to a y position or an element: Lenis glide on desktop, native smooth on touch, instant when
  * motion is off. Element targets respect scroll-margin-top / the sticky header.
  *   motionScrollTo(document.getElementById("sss"));   motionScrollTo(0);
  */
@@ -71,7 +71,7 @@ export function motionScrollTo(target: number | Element | null, onDone?: () => v
 }
 
 /**
- * K-238: resolves when the K-233 hero entrance has finished (all CSS animations inside the hero-intro host), or at
+ * Resolves when the hero entrance has finished (all CSS animations inside the hero-intro host), or at
  * once when it does not play (client-side return to /, motion off, no animations). Safety cap: HERO_INTRO.total + 300 ms.
  * Hero swiper: start the autoplay clock only after this, then keep slide 1 for its full interval (≥ 7 s).
  *   useEffect(() => { let live = true; whenHeroIntroDone(rootRef.current).then(() => live && startAutoplay()); return () => { live = false; }; }, []);
@@ -84,7 +84,7 @@ export function whenHeroIntroDone(scope?: Element | null): Promise<void> {
   if (!host || !document.documentElement.hasAttribute("data-intro")) return Promise.resolve();
   const anims = host.getAnimations?.({ subtree: true }) ?? [];
   if (anims.length === 0) return Promise.resolve();
-  const splash = document.documentElement.hasAttribute("data-splash") ? 1300 : 0; // K-308: the intro waits for the curtain
+  const splash = document.documentElement.hasAttribute("data-splash") ? 1300 : 0; // The intro waits for the curtain
   const cap = new Promise<void>((r) => window.setTimeout(r, HERO_INTRO.total + 300 + splash));
   const all = Promise.all(anims.map((a) => a.finished.catch(() => undefined))).then(() => undefined);
   return Promise.race([all, cap]);

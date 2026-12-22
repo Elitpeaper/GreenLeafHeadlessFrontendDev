@@ -5,9 +5,9 @@ import { Check } from "@/components/ui/lucide";
 import { useT } from "@/lib/ui-text/client";
 
 /**
- * Share row (K-180). URL comes from window.location at runtime — site.ts domain is still a placeholder, so no
+ * Share row. URL comes from window.location at runtime — site.ts domain is still a placeholder, so no
  * absolute URL is baked in at build time. Before hydration only the copy button renders (a <button>, never "#").
- * Native share sheet where supported; X and Facebook intent links appear once the URL is known. No WhatsApp (K-010).
+ * Native share sheet where supported; X and Facebook intent links appear once the URL is known. No WhatsApp.
  */
 export function ShareButtons({ title }: { title: string }) {
   const { t } = useT();

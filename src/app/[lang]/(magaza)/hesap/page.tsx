@@ -28,7 +28,7 @@ const KEYS = [
 ] as const;
 
 /**
- * /hesap "Hesabım" (K-291, K-310, K-337): guest -> device view (cart, favourites) with sign-in / sign-up; signed-in member ->
+ * /hesap "Hesabım": guest -> device view (cart, favourites) with sign-in / sign-up; signed-in member ->
  * dashboard (client switch in AccountHome). With ACCOUNT_ENABLED off the old "Çok yakında" view returns. noindex (personal page).
  */
 export default async function AccountPage() {

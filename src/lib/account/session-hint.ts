@@ -1,5 +1,5 @@
 /**
- * Tiny session pointer (K-370 §3.2). The header reads ONLY this file (never the adapter, so IndexedDB stays out of the
+ * Tiny session pointer. The header reads ONLY this file (never the adapter, so IndexedDB stays out of the
  * first load). `gl-session-v1` lives in localStorage ("remember me", 30 days) or sessionStorage (until the browser
  * closes). Not authoritative: the facade re-validates against the adapter on hydration and clears it when stale.
  * No e-mail, no password, no token — only what the header paints.

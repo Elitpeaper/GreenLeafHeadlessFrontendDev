@@ -1,8 +1,7 @@
 /**
- * Forum contract (K-349, K-372). UI depends only on these types and the facade `src/lib/forum/index.ts` (G-030).
+ * Forum contract. UI depends only on these types and the facade `src/lib/forum/index.ts`.
  * Kept separate from the account adapter on purpose: neither Medusa nor Shopify has a forum, so the forum backend
  * (self-hosted or third-party) can change independently. Whole feature behind `FORUM_ENABLED` (src/config/features.ts).
- * Spec: docs/teknik/UYELIK-TEKNIK-TASARIM.md §6.
  *
  * Bodies are PLAIN TEXT (line breaks kept, URLs auto-linked with rel="ugc nofollow noopener"). Never render as HTML.
  */
@@ -150,6 +149,6 @@ export interface ForumAdapter {
   toggleHelpful(input: { type: "topic" | "reply"; id: string }): Promise<AccountResult<{ helpful: boolean; count: number }>>;
   report(input: ForumReportInput): Promise<AccountResult<void>>;
 
-  // Moderation placeholders (no UI in G-030; types reserve the shape).
+  // Moderation placeholders (no UI yet, types reserve the shape).
   moderate?(input: { type: "topic" | "reply"; id: string; action: "publish" | "hide" | "lock" | "unlock" | "pin" | "unpin" }): Promise<AccountResult<void>>;
 }

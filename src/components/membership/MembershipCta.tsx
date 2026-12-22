@@ -3,11 +3,11 @@ import { isPlaceholderHref } from "@/components/coming-soon/placeholders";
 import { ArrowUpRight } from "@/components/ui/lucide";
 
 /**
- * Primary CTA "Greenleaf'te üyeliğini başlat" (K-016): external sponsor link in a new tab.
- * While the real link is missing (placeholder in src/config/site.ts) the CTA is NOT a link (K-182): same visual
+ * Primary CTA "Greenleaf'te üyeliğini başlat": external sponsor link in a new tab.
+ * While the real link is missing (placeholder in src/config/site.ts) the CTA is NOT a link: same visual
  * weight, muted, with the "Çok yakında" pill — nothing to click, no focus stop. Flips automatically when the
  * real link lands in site.ts / NEXT_PUBLIC_MEMBERSHIP_URL.
- * Analytics hook: data-event="membership_click" data-source=… (K-020).
+ * Analytics hook: data-event="membership_click" data-source=….
  */
 export function MembershipCta({
   href,

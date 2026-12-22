@@ -1,4 +1,4 @@
-// Step 4c: dominant colour palette per product (K-065/K-066) -> .cache/pipeline/palette.json  { <id>: { primary, secondary, tertiary, onPrimary, contrast, swatches[], source } }
+// Step 4c: dominant colour palette per product -> .cache/pipeline/palette.json  { <id>: { primary, secondary, tertiary, onPrimary, contrast, swatches[], source } }
 // Image source: TR products -> public/products/<slug>/main.webp (step 4b); "yakinda" -> cached 250px shop thumbnail (step 6a). Pure computation, no network.
 // Method (sharp only): 48 px copy flattened on white -> drop near-white / light-grey background pixels -> bucket remaining pixels by hue (24 bins) + neutral dark bin,
 // weight = saturation-biased pixel count -> primary = heaviest chromatic bucket (or neutral if packaging is dark/grey), secondary/tertiary = next buckets >= 35 deg apart.

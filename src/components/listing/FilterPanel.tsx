@@ -1,5 +1,5 @@
 /**
- * Filter groups (kategori.md §6, K-029). Server-rendered links (work without JS). Groups: Kategori · Bulunabilirlik ·
+ * Filter groups. Server-rendered links (work without JS). Groups: Kategori · Bulunabilirlik ·
  * Marka · Fiyat · Cilt tipi. Each group is a <details> with a visible <summary>. Used both in the desktop sidebar
  * and inside MobileFilterSheet.
  */

@@ -5,8 +5,8 @@ import { ProductView } from "@/components/pdp/ProductView";
 import { getCollection, getProduct, getRelatedProducts, getStaticProductSlugs } from "@/lib/products";
 
 /**
- * Dev-only check off: this page reads `params` and waits on purpose. No skeleton (K-192: it shifted the layout), slow
- * navigations show the forest curtain (K-308), and unknown addresses keep a real 404 status.
+ * Dev-only check off: this page reads `params` and waits on purpose. No skeleton (it shifted the layout), slow
+ * navigations show the forest curtain, and unknown addresses keep a real 404 status.
  */
 export const instant = false;
 
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/urun/[slug
   await initLocale();
   const p = await getProduct((await params).slug);
   if (!p) return {};
-  // Preview-only fallback names must never be indexed (K-024). Final title/JSON-LD: seo-uzmani (src/lib/seo/).
+  // Preview-only fallback names must never be indexed. Final title/JSON-LD: seo-uzmani (src/lib/seo/).
   return {
     title: `${p.name} | ${p.brand.title}`,
     description: p.shortDescription ?? undefined,
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/urun/[slug
   };
 }
 
-/** PDP (wireframe/urun-detay.md). "Yakında": related rail shows only TR products (K-052), up to 8. */
+/** PDP. "Yakında": related rail shows only TR products, up to 8. */
 export default async function ProductPage({ params }: PageProps<"/[lang]/urun/[slug]">) {
   await initLocale();
   const { slug } = await params;

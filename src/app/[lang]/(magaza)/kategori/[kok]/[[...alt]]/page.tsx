@@ -16,17 +16,17 @@ import { getCategory, getCategoryTree, type CategoryNode } from "@/lib/products"
 import { t } from "@/lib/ui-text";
 
 /**
- * Dev-only check off: this page reads `params` and waits on purpose. No skeleton (K-192: it shifted the layout), slow
- * navigations show the forest curtain (K-308), and unknown addresses keep a real 404 status.
+ * Dev-only check off: this page reads `params` and waits on purpose. No skeleton (it shifted the layout), slow
+ * navigations show the forest curtain, and unknown addresses keep a real 404 status.
  */
 export const instant = false;
 
 type Params = Promise<{ kok: string; alt?: string[] }>;
 
-/** Roots with the "Cilt tipine göre" strip + skin filter (kategori.md §4). */
+/** Roots with the "Cilt tipine göre" strip + skin filter. */
 const SKIN_ROOTS = new Set(["cilt-bakimi", "makyaj", "setler"]);
 
-/** /kategori/{kok} and /kategori/{kok}/{alt} (K-050, K-051). Deeper paths 404. */
+/** /kategori/{kok} and /kategori/{kok}/{alt}. Deeper paths 404. */
 export async function generateStaticParams() {
   const tree = await runWithLocale("tr", () => getCategoryTree()); // same paths in every language
   return tree.flatMap((r) => [
@@ -79,7 +79,7 @@ function SubcategoryStrip({ root }: { root: CategoryNode }) {
   );
 }
 
-/** Category listing (wireframe/kategori.md). Static header; filters/sort/results are request-time (Suspense). */
+/** Category listing. Static header; filters/sort/results are request-time (Suspense). */
 export default async function CategoryPage({ params, searchParams }: { params: Params; searchParams: Promise<RawSearchParams> }) {
   await initLocale();
   const r = await resolve(params);

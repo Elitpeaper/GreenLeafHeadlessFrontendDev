@@ -7,7 +7,7 @@ import { ArrowRight } from "@/components/ui/lucide";
 import { getStockImage } from "@/lib/images";
 
 /**
- * /blog and /haberler short forest hero (TASARIM-INCELEME-1 C-3, K-186 vitrin surface).
+ * /blog and /haberler short forest hero (C-3, vitrin surface).
  * `gradient.forest-hero` + grain, H1 cream-200, lead cream-100, right: SceneBlog (cream line work) + paper leaf + badge.
  * Mobile: illustration on top, text below. The only signature stripe on the page is the eyebrow's inline stripe.
  */
@@ -24,7 +24,7 @@ export function BlogHero({
   title: string;
   lead: string;
   cross?: { href: string; label: ReactNode };
-  /** stock-images.json slot for the visual column (page.blog.hero / page.haberler.hero, K-270) */
+  /** stock-images.json slot for the visual column (page.blog.hero / page.haberler.hero) */
   slot?: string;
 }) {
   const photo = slot ? getStockImage(slot) : null;

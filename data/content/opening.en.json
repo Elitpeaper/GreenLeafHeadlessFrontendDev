@@ -14,7 +14,8 @@
   "photos": {
     "origin": ["opening.origin", "home.hero.3"],
     "destination": ["opening.istanbul", "texture.water-blue"],
-    "flash": ["category.cilt-bakimi", "category.vucut-bakimi", "category.ev-ve-temizlik"]
+    "flash": ["category.cilt-bakimi", "category.vucut-bakimi", "category.ev-ve-temizlik"],
+    "jungle": ["opening.rainforest", "footer.texture"]
   },
   "stats": {
     "products": "PRODUCTS",

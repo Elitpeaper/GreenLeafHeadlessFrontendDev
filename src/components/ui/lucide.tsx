@@ -2,7 +2,7 @@ import type { ReactNode, SVGProps } from "react";
 
 /**
  * Lucide icon geometry (https://lucide.dev, ISC license), copied as inline SVG so no runtime dependency is added
- * (TEKNIK-TASARIM rule 4). tasarim-kurallari §7: 24 grid, 1.75 stroke, round caps/joins, currentColor.
+ * (rule 4). tasarim-kurallari 24 grid, 1.75 stroke, round caps/joins, currentColor.
  * Swap for `lucide-react` later without touching call sites: same names, same props.
  */
 export type IconProps = SVGProps<SVGSVGElement> & { size?: number | string };
@@ -39,7 +39,7 @@ export const Search = icon(
   </>,
   "Search",
 );
-// K-288: one <path> per icon where the strokes are identical (fewer DOM nodes on every product card)
+// One <path> per icon where the strokes are identical (fewer DOM nodes on every product card)
 export const ShoppingBag = icon(
   <path d="M16 10a4 4 0 0 1-8 0M3.103 6.034h17.794M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" />,
   "ShoppingBag",
@@ -229,7 +229,7 @@ export const Compass = icon(
   "Compass",
 );
 
-// G-030 (account + forum) icons — same Lucide geometry.
+// (account + forum) icons — same Lucide geometry.
 export const Eye = icon(
   <>
     <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />

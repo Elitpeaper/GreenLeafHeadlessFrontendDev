@@ -1,11 +1,11 @@
 /**
- * Listing template body (kategori.md §4–8; reused by /arama and /koleksiyon). Server component; render it inside
+ * Listing template body (reused by /arama and /koleksiyon). Server component; render it inside
  * <Suspense> because it reads searchParams (Cache Components).
  *
  *   <ListingView basePath="/kategori/cilt-bakimi" baseQuery={{ category: "cilt-bakimi" }} searchParams={sp}
  *                categoryLinks={…} showSkin />
  *
- * K-173: numbered pagination (?sayfa=N, 1-based) with a page-size switch (?adet=24|48). Plain links: crawlable,
+ * Numbered pagination (?sayfa=N, 1-based) with a page-size switch (?adet=24|48). Plain links: crawlable,
  * works without JS, back-navigation from a PDP returns to the same page.
  */
 import Link from "@/lib/i18n/Link";
@@ -181,7 +181,7 @@ export async function ListingView({
   );
 }
 
-/** Empty collection / scope block (kategori.md Varyant: "Bu koleksiyon şu an boş"). */
+/** Empty collection / scope block (Varyant: "Bu koleksiyon şu an boş"). */
 export function EmptyScope({ title, cta, href }: { title: string; cta: string; href: string }) {
   return (
     <div className="flex flex-col items-center rounded-xl bg-surface-muted px-6 py-section-tight text-center">

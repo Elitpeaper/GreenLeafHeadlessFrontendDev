@@ -8,7 +8,7 @@ const PAGES = [
 
 export type AboutPageKey = (typeof PAGES)[number]["key"];
 
-/** K-315: "Greenleaf | Biz Kimiz" switch under the hero of both about pages. Plain links, works without JS. */
+/** "Greenleaf | Biz Kimiz" switch under the hero of both about pages. Plain links, works without JS. */
 export function AboutSwitch({ current }: { current: AboutPageKey }) {
   return (
     <nav aria-label={t("about.switch.aria")} className="mx-auto max-w-page px-gutter pt-section-tight">

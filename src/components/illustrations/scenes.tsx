@@ -54,7 +54,7 @@ export function SceneHeroBotanical({ interact = "parallax", ...p }: Illustration
   );
 }
 
-/** PV explainer: shopping bag that sprouts leaves + a rising stack of point tokens (no currency, K-015). */
+/** PV explainer: shopping bag that sprouts leaves + a rising stack of point tokens (no currency). */
 export function ScenePv({ interact = "bloom", ...p }: IllustrationProps) {
   return (
     <Svg viewBox="0 0 480 360" name="scene-pv" interact={interact} {...p}>
@@ -141,7 +141,7 @@ export function SceneMembership({ interact = "bloom", ...p }: IllustrationProps)
   );
 }
 
-/** Premium gold ornament frame (premium-gold theme only, K-065). Double hairline, leaf-curl corners, leaf-diamond crests. */
+/** Premium gold ornament frame (premium-gold theme only). Double hairline, leaf-curl corners, leaf-diamond crests. */
 export function ScenePremiumFrame({ interact = "draw", ...p }: IllustrationProps) {
   const gid = `${useId()}-g`;
   const g = `url(#${gid})`;

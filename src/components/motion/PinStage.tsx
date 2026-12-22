@@ -5,12 +5,14 @@ import { acquireScrollTrigger, type ScrollTriggerLease } from "@/lib/motion/gsap
 import { getLenis } from "@/lib/motion/lenis";
 import { onMotionTier } from "@/lib/motion/preference";
 
-/** Viewports that get the pinned scene (width > 900; fine pointer so Lenis drives the transform pin). */
+/** Viewports that get the pinned scene (width > 900, fine pointer). */
 export const PIN_STAGE_QUERY = "(min-width: 901px) and (hover: hover) and (pointer: fine)";
 
 /**
- * Pinned scene (K-265, K-257; hareket.md §27).
- * A 100vh stage is pinned while vertical scrolling scrubs a timeline (scrub 2, snap per item):
+ * Pinned scene.
+ * A 100vh stage is held with CSS `position: sticky` (no GSAP pin, no pin-spacer: a transform pin jitters on native
+ * scrolling and a fixed pin is reported as a layout shift). The host grows by the track length (--pin-steps) and
+ * ScrollTrigger only scrubs a timeline over that track (scrub 2, snap per item):
  *  - [data-stage-image] ×n  photos stacked in one frame; each next one opens from the bottom like a curtain
  *                           (outer yPercent 100 -> 0, its [data-stage-img] child -100 -> 0: transform-only clip)
  *  - [data-stage-text]  ×n  stacked text blocks; the active one gets [data-active] (CSS: fade + 30 px rise, .45 s, .3 s delay)
@@ -19,7 +21,7 @@ export const PIN_STAGE_QUERY = "(min-width: 901px) and (hover: hover) and (point
  *  - [data-stage-fill]      ground layer that grows (scaleY) while the stage scrolls in
  * Only in the full tier on PIN_STAGE_QUERY. Otherwise the stage stays display:none and the sibling [data-stage-list]
  * (Swiper strip) is the content. The host gets [data-stage-ready] once the pin exists (CSS swaps the two then; the
- * stage sits far below the fold, so the swap shifts nothing in view). Keyboard: focusing a link of item i scrolls to i.
+ * stage sits far below the fold, so the swap and the longer host shift nothing in view). Keyboard: focusing a link of item i scrolls to i.
  */
 export function PinStage({ children, ...rest }: HTMLAttributes<HTMLDivElement> & { children?: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -31,9 +33,9 @@ export function PinStage({ children, ...rest }: HTMLAttributes<HTMLDivElement> &
     const html = document.documentElement;
     const can = window.matchMedia(PIN_STAGE_QUERY);
     let live = true;
-    // K-297: ScrollTrigger (idle rAF loop while enabled) is leased only once the stage comes within ~1 viewport, and
-    // given back when the scene is reverted (tier / width change) or the page unmounts. Once near, the pin is kept
-    // while the page lives: removing a pin-spacer above the viewport would shift the page.
+    // ScrollTrigger (idle rAF loop while enabled) is leased only once the stage comes within ~1 viewport, and
+    // given back when the scene is reverted (tier / width change) or the page unmounts. Once near, the scene is kept
+    // while the page lives: shortening the host above the viewport would shift the page.
     let near = false;
     let loading = false;
     let mm: { revert: () => void } | null = null;
@@ -74,6 +76,9 @@ export function PinStage({ children, ...rest }: HTMLAttributes<HTMLDivElement> &
             const headerH = () => Math.round(document.getElementById("header-accent")?.getBoundingClientRect().height ?? 0);
             const syncHeaderOffset = () => host.style.setProperty("--pin-top", `${headerH()}px`);
             syncHeaderOffset();
+            // track: 0.85 viewport per step, read back from the host's spacer (::after) so CSS and the trigger agree
+            host.style.setProperty("--pin-steps", String(n - 1));
+            const track = () => parseFloat(getComputedStyle(host, "::after").height) || Math.round(innerHeight * 0.85 * (n - 1));
             host.setAttribute("data-stage-ready", "");
             let active = -1;
             const setActive = (i: number) => {
@@ -96,26 +101,20 @@ export function PinStage({ children, ...rest }: HTMLAttributes<HTMLDivElement> &
             const tl = gsap.timeline({
               defaults: { ease: "none", duration: 1 },
               scrollTrigger: {
-                trigger: stage,
-                // K-292: the sticky header stays visible, so the stage is pinned right under it
+                trigger: host,
+                // The sticky header stays visible, so the stage sticks right under it
                 start: () => {
                   syncHeaderOffset();
                   return `top top+=${headerH()}`;
                 },
-                end: () => `+=${Math.round(innerHeight * 0.85 * (n - 1))}`,
-                pin: true,
-                // transform pin: a fixed pin is reported by Chrome as a ~0.9 layout shift (K-260 measurement).
-                // K-335: Lenis is off, so this pin now runs on native scrolling; if the stage jitters, try "fixed"
-                // and re-measure CLS.
-                pinType: "transform",
+                end: () => `+=${Math.round(track())}`,
                 scrub: 2,
                 snap: { snapTo: 1 / (n - 1), duration: { min: 0.25, max: 0.7 }, delay: 0.12, ease: "power1.inOut" },
                 invalidateOnRefresh: true,
-                anticipatePin: 1,
                 onUpdate: (self) => setActive(Math.min(n - 1, Math.max(0, Math.round(self.progress * (n - 1))))),
               },
             });
-            // depth (brief fotograf-ve-svg-yerlesim §2): photos cropped at scale 1.12 drift ±6 % sideways over the pin;
+            // depth: photos cropped at scale 1.12 drift ±6 % sideways over the track;
             // the text never moves with them
             const photos = images.map((im) => im.querySelector("img")).filter((x): x is HTMLImageElement => !!x);
             gsap.set(photos, { scale: 1.12 });
@@ -130,10 +129,10 @@ export function PinStage({ children, ...rest }: HTMLAttributes<HTMLDivElement> &
             });
             const st = tl.scrollTrigger!;
 
-            // the giant outline title draws itself while the stage scrolls in and through the pin
+            // the giant outline title draws itself while the stage scrolls in and through the track
             if (side) {
               const len = Math.ceil(side.getComputedTextLength() * 1.6) || 2000;
-              // P-12: the outline is repainted only when the dash moves a visible step (~1/90 of the stroke): the
+              // The outline is repainted only when the dash moves a visible step (~1/90 of the stroke): the
               // value snaps, so most scroll frames write the same offset and nothing repaints (the layer is isolated
               // by will-change in motion.css)
               const step = Math.max(4, Math.round(len / 90));
@@ -160,11 +159,13 @@ export function PinStage({ children, ...rest }: HTMLAttributes<HTMLDivElement> &
               stage.removeEventListener("focusin", onFocus);
               host.removeAttribute("data-stage-ready");
               host.style.removeProperty("--pin-top");
+              host.style.removeProperty("--pin-steps");
               texts.forEach((t) => t.removeAttribute("data-active"));
               points.forEach((p) => p.removeAttribute("data-active"));
             };
           });
-          // No refresh() here: GSAP queues a full one for every new pin, a second one only doubled the setup freeze.
+          // The host just grew by the track: triggers below it must re-measure once.
+          kit.ScrollTrigger.refresh();
         })
         .catch(() => (loading = false)); // chunk failed: the list (Swiper strip) stays the content; the next sync() retries
     };
@@ -189,7 +190,7 @@ export function PinStage({ children, ...rest }: HTMLAttributes<HTMLDivElement> &
     };
   }, []);
 
-  // own wrapper: the pin-spacer GSAP inserts lives inside it, not in a parent React renders children into
+  // own wrapper: it is the sticky stage's containing block and carries the track length
   return (
     <div ref={ref} data-pin-host="" {...rest}>
       {children}

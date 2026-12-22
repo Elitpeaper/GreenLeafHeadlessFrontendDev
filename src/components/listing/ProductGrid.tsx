@@ -1,5 +1,5 @@
 /**
- * Product grid (kategori.md §7). 2 cols mobile · 3 tablet · 4 desktop (3 with the filter sidebar).
+ * Product grid. 2 cols mobile · 3 tablet · 4 desktop (3 with the filter sidebar).
  * With mixed availability and "Önerilen" sort, a full-width divider separates TR from "Türkiye'ye yakında".
  */
 import { Fragment } from "react";

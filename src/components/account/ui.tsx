@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * Shared form + surface primitives of the account and forum screens (G-030). Visible labels on every field, errors tied
- * with aria-describedby + aria-invalid, the first invalid field takes focus after a failed submit (K-370 §9).
+ * Shared form + surface primitives of the account and forum screens. Visible labels on every field, errors tied
+ * with aria-describedby + aria-invalid, the first invalid field takes focus after a failed submit.
  */
 import { useId, useState, type InputHTMLAttributes, type ReactNode } from "react";
 import { Check, CircleAlert, Eye, EyeOff } from "@/components/ui/lucide";

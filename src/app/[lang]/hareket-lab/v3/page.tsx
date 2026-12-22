@@ -7,7 +7,7 @@ import { Collage, Drift, HeroIntro, IntroLogo } from "@/components/motion";
 import { getCollection } from "@/lib/products";
 
 /**
- * MOTION LAB v3 (hareket-tasarimcisi prototype): K-231 baseline transitions, K-233 hero intro, K-234 collage/drift.
+ * MOTION LAB v3 (hareket-tasarimcisi prototype): baseline transitions, hero intro, collage/drift.
  * Not linked, noindex. The root layout already mounts <MotionRoot/>. Proof scripts: docs/qa/ekran/motion-v3/.
  */
 export const metadata: Metadata = {
@@ -25,7 +25,7 @@ export default async function MotionLabV3Page() {
 
   return (
     <main id="icerik">
-      {/* ---------------------------------------------------------------- K-233 hero intro (M-24), 100vh */}
+      {/* ---------------------------------------------------------------- hero intro (M-24), 100vh */}
       <HeroIntro id="lab-hero" className="relative grid min-h-svh overflow-hidden bg-gradient-forest-hero text-cream-100 lg:grid-cols-2">
         <div className="relative z-10 flex flex-col justify-center gap-6 px-6 py-16 lg:px-16">
           <IntroLogo className="w-[88px] lg:w-[136px]">
@@ -56,9 +56,9 @@ export default async function MotionLabV3Page() {
         </div>
       </HeroIntro>
 
-      {/* ---------------------------------------------------------------- K-231 baseline: hover enter and leave are smooth */}
+      {/* ---------------------------------------------------------------- baseline: hover enter and leave are smooth */}
       <section id="k231" className="bg-cream-50 px-6 py-16 lg:px-16">
-        <h2 className="text-3xl">K-231 · yumuşak giriş ve çıkış</h2>
+        <h2 className="text-3xl">Yumuşak giriş ve çıkış</h2>
         <p className="mt-2 max-w-[60ch] text-ink-muted">
           Aşağıdaki öğelerin hiçbirinde kendi transition sınıfı yok. Renk, zemin, gölge ve opaklık geçişini motion.css taban katmanı verir.
         </p>
@@ -82,9 +82,9 @@ export default async function MotionLabV3Page() {
         </div>
       </section>
 
-      {/* ---------------------------------------------------------------- K-234 collage + drift */}
+      {/* ---------------------------------------------------------------- collage + drift */}
       <section className="relative overflow-hidden bg-forest-900 px-6 py-24 text-cream-100 lg:px-16">
-        <h2 className="text-3xl">K-234 · kolaj ve derinlik</h2>
+        <h2 className="text-3xl">Kolaj ve derinlik</h2>
         <Collage className="relative mt-10 grid grid-cols-2 gap-6 lg:grid-cols-5">
           {products.map((p, i) => (
             <div

@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("member.nav.verilerim"), robots: { index: false, follow: false }, alternates: localeAlternates("/hesap/verilerim") };
 }
 
-/** /hesap/verilerim (K-370 §5.1): signed-in members only; the client section redirects guests to /giris. */
+/** /hesap/verilerim: signed-in members only; the client section redirects guests to /giris. */
 export default async function Page() {
   await initLocale();
   if (!ACCOUNT_ENABLED) notFound();

@@ -22,7 +22,7 @@ export async function StoreChrome({ children }: { children: ReactNode }) {
     getCategoryTree(),
     getCartCatalog(),
   ]);
-  // K-288/P-08: text-only menu here; images / featured / promo load from /api/menu on menu intent.
+  // Text-only menu here; images / featured / promo load from /api/menu on menu intent.
   const roots = getMenuNav(tree);
   const siteNav = await getSiteNav();
   return (

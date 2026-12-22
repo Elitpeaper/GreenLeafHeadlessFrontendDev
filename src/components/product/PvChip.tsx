@@ -1,14 +1,14 @@
 "use client";
 
 /**
- * PV chip (K-062, K-098, product-card.md §2): lime-100 / lime-700 (5.57), pill, "PV 12,5" + ⓘ.
+ * PV chip: lime-100 / lime-700 (5.57), pill, "PV 12,5" + ⓘ.
  *
  * API (stable — Developer B imports this):
  *   <PvChip value={product.pv} />                         // with info popover (default)
  *   <PvChip value={pv} comingSoon />                      // adds "Türkiye'de satışa çıktığında değişebilir."
  *   <PvChip value={pv} info={false} size="sm" />           // static chip (mini cards, cart lines, search rows)
  *   <PvChip value={pv} size="lg" />                        // PDP / PV page
- * Renders NOTHING when value is null (K-098). Never animate the value colour; motion hook data-motion="pv-chip".
+ * Renders NOTHING when value is null. Never animate the value colour; motion hook data-motion="pv-chip".
  */
 import Link from "@/lib/i18n/Link";
 import { useEffect, useId, useRef, useState } from "react";
@@ -64,7 +64,7 @@ export function PvChip({ value, comingSoon = false, info = true, size = "md", pl
   const label = `PV ${formatPv(value)}`;
   const chipClass = `inline-flex items-center gap-1.5 rounded-pill bg-lime-100 font-semibold tabular-nums text-lime-700 ${SIZE[size]}`;
 
-  // K-333: while /pv-nedir is switched off, the PV explanation popover is off too; the chip itself stays everywhere
+  // While /pv-nedir is switched off, the PV explanation popover is off too; the chip itself stays everywhere
   if (!info || isPagePassive("/pv-nedir")) {
     return (
       <span className={`${chipClass} ${className}`} data-motion="pv-chip">

@@ -14,7 +14,7 @@ import { DeferredCards } from "./DeferredCards";
 import { MountWhen } from "./MountWhen";
 import { Tabs } from "./Tabs";
 
-/** K-270: the swapping side panel is the shelf photo (4:5), the small tab icon stays a mark. */
+/** The swapping side panel is the shelf photo (4:5), the small tab icon stays a mark. */
 function TabPhoto({ slug }: { slug: string }) {
   const p = getStockImage(`shelf.${slug}`);
   if (!p) return <CategoryIllustration slug={slug} className="size-48 text-ink" />;
@@ -40,12 +40,12 @@ export interface ShowcaseTab {
 }
 
 /**
- * Vitrin 2 "Keşfet" (brief §7): cream-50 ground + faint grain, big pill tabs with category icons, a giant category
+ * Vitrin 2 "Keşfet": cream-50 ground + faint grain, big pill tabs with category icons, a giant category
  * icon beside the heading that swaps with the tab (V-1), 4 x 2 grid (phones: 2 columns, first 4 cards + "Tümünü gör").
- * Products already shown above are excluded by the page (K-008). Tabs with < 4 imaged products are dropped. Cheap hover tint (TintBackdrop, K-297).
+ * Products already shown above are excluded by the page. Tabs with < 4 imaged products are dropped. Cheap hover tint (TintBackdrop).
  */
 export function TabbedShowcase({ tabs }: { tabs: ShowcaseTab[] }) {
-  // K-153 / B-5: image-less products never lead (or appear in) a showcase; they stay in listings.
+  // Image-less products never lead (or appear in) a showcase; they stay in listings.
   // V-1: a tab needs >= 4 imaged products and >= 2 sellable ones among its first 4 cards; tabs are ordered by sellable
   // count (most first); the card count is a multiple of 4 (no empty grid cells at lg).
   const usable = tabs
@@ -85,7 +85,7 @@ export function TabbedShowcase({ tabs }: { tabs: ShowcaseTab[] }) {
             label: tab.label,
             icon: <CategoryIllustration slug={tab.key} className="size-6 shrink-0" />,
             bigIcon: <TabPhoto slug={tab.key} />,
-            // K-295: only the first (open) tab is server-rendered in full; the others keep a link list (SEO / no-JS)
+            // Only the first (open) tab is server-rendered in full; the others keep a link list (SEO / no-JS)
             // until opened, then render their cards on the client.
             ...(ti > 0
               ? {
@@ -114,7 +114,7 @@ export function TabbedShowcase({ tabs }: { tabs: ShowcaseTab[] }) {
                 <>
                   <ul className="grid grid-cols-2 gap-grid-gap lg:grid-cols-4 max-md:[&>li:nth-child(n+5)]:hidden">
                     {tab.products.slice(0, 4).map(card)}
-                    {/* cards 5-8 are hidden on phones: mount them only from 768 px up, after hydration (K-295) */}
+                    {/* cards 5-8 are hidden on phones: mount them only from 768 px up, after hydration */}
                     <MountWhen query="(min-width: 768px)">{tab.products.slice(4, 8).map(card)}</MountWhen>
                   </ul>
                   <div className="mt-8 text-center">

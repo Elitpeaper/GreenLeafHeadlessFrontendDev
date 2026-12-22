@@ -6,8 +6,8 @@ import { LoadingLab } from "../LoadingLab";
 import { OPTION_IDS, OPTIONS, type OptionId } from "../options";
 
 /**
- * K-287 loading option demo (hareket-tasarimcisi prototype). Preview only: not linked, noindex.
- * /hareket-lab/loading/{a,b,c,d}. Plan: docs/tasarim/loading-secenekleri.md.
+ * Loading option demo (hareket-tasarimcisi prototype). Preview only: not linked, noindex.
+ * /hareket-lab/loading/{a,b,c,d}.
  */
 type Props = { params: Promise<{ secenek: string }> };
 

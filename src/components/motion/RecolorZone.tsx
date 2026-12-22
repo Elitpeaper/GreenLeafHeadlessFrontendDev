@@ -2,7 +2,7 @@ import type { CSSProperties, ElementType, HTMLAttributes, ReactNode } from "reac
 import { TintBackdrop } from "./TintBackdrop";
 
 /**
- * Hover tint zone (K-066 / K-075, rebuilt for K-297; hareket.md §29). Server component — tint-zone.ts (started by the
+ * Hover tint zone (rebuilt for). Server component — tint-zone.ts (started by the
  * global MotionRuntime) handles the events, so no client JS and no hook are needed.
  *
  *   <RecolorZone as="section">                          any area that may tint

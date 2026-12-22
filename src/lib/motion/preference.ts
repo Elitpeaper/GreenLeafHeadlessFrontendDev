@@ -1,5 +1,5 @@
 /**
- * Motion tier = the ONE gate for every animation decision (K-264). Client only.
+ * Motion tier = the ONE gate for every animation decision. Client only.
  * The tier lives on html[data-motion] (boot.ts): "on" (default), "reduced" (visitor chose "Hareketi azalt"), or absent
  * (?motion=off). Never read matchMedia("(prefers-reduced-motion)") in components: read the tier here.
  */

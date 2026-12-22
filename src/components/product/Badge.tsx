@@ -5,11 +5,11 @@ import { Gem, Sprout } from "@/components/ui/lucide";
 import { useT } from "@/lib/ui-text/client";
 
 /**
- * Product badge (product-card.md §3, K-174 refresh). Real text, never an image. At most ONE per card.
+ * Product badge (refresh). Real text, never an image. At most ONE per card.
  * Pill, small caps-style label; contrast pairs unchanged:
  *   comingSoon — blue-100 / blue-800 (7.14) + sprout icon (not a clock)
  *   new / set  — green-50 / green-800
- *   soldOut    — surface-muted / ink (K-025, not triggered yet)
+ *   soldOut    — surface-muted / ink (not triggered yet)
  *   premium    — gold-50 / gold-800 (premium-gold theme only)
  * `floating` = sits on an image tile (adds a soft shadow + hairline so it reads on any tint).
  */

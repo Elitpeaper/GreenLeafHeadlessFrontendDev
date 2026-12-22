@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * Cart drawer panel — loaded lazily by CartDrawer.tsx (K-263). (bilesenler/cart-drawer.md, wireframe/sepet-drawer.md, K-031, K-059, K-062, K-068, K-079, K-088).
- * <dialog> opened through the modal layer (src/lib/a11y/modal-layer.ts, K-288/P-02): top layer + focus trap + Esc +
+ * Cart drawer panel — loaded lazily by CartDrawer.tsx..
+ * <dialog> opened through the modal layer (src/lib/a11y/modal-layer.ts): top layer + focus trap + Esc +
  * deferred inert background, without showModal()'s full-document style pass. Right side 28rem on desktop, full screen on mobile.
  * Checkout stays DISABLED: aria-disabled + describedby, focusable, click only highlights the explanation.
  * The ONE enabled action is the outlined "Üye ol, üye fiyatıyla al" -> /uye-ol.

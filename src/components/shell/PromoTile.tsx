@@ -1,6 +1,6 @@
 /**
- * Mega menu / mobile drawer promo tile (zone 4, mega-menu.md §1.4). Editorial only: no %, no countdown, no urgency.
- * Licensed imagery only (K-102): an illustrated tile (icon + leaf motif) unless the campaign config supplies an image.
+ * Mega menu / mobile drawer promo tile (zone 4). Editorial only: no %, no countdown, no urgency.
+ * Licensed imagery only: an illustrated tile (icon + leaf motif) unless the campaign config supplies an image.
  * Text never sits on an image; it lives on the panel below.
  */
 import Image from "next/image";
@@ -25,7 +25,7 @@ export function PromoTile({ promo, onNavigate, className = "" }: { promo: MenuPr
       ? { title: promo.title ?? "", body: promo.text ?? "", cta: t("megaMenu.promo.cta") }
       : { title: t(COPY[promo.kind].title), body: t(COPY[promo.kind].body), cta: t(COPY[promo.kind].cta) };
   const gold = promo.kind === "sets";
-  // K-189 / K-188: reference-language tile — forest or earth gradient + cream icon badge (brown only as a tile, never a ground).
+  // Reference-language tile — forest or earth gradient + cream icon badge (brown only as a tile, never a ground).
   const glyph: BadgeGlyph = promo.kind === "finder" ? "drop" : promo.kind === "inStock" ? "leaf" : promo.kind === "pv" ? "pv" : "member";
 
   return (

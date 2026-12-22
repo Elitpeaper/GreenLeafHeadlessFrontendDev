@@ -1,5 +1,5 @@
 /**
- * Data access facade (K-004). UI components get catalog data ONLY from here.
+ * Data access facade. UI components get catalog data ONLY from here.
  * All functions are async so a network backend can replace src/lib/catalog/json-source.ts without touching callers.
  * Server-only: do not import from "use client" modules (pass plain props / use getCartCatalog()).
  */
@@ -58,8 +58,8 @@ export function toProductSummary(p: ProductDetail): ProductSummary {
 }
 
 /**
- * Image-less products sort last (M-1, TASARIM-INCELEME-1 A-2). Applied AFTER trFirst in "onerilen"/"yeni" and related
- * products, so they go to the end of the TR group (K-052 TR-first wins); in price sorts it is the first key.
+ * Image-less products sort last (M-1). Applied AFTER trFirst in "onerilen"/"yeni" and related
+ * products, so they go to the end of the TR group (TR-first wins); in price sorts it is the first key.
  */
 const imageLast = (a: ProductDetail, b: ProductDetail) => Number(a.image === null) - Number(b.image === null);
 const numericId = (id: string) => Number(id.replace(/\D+/g, "")) || 0;
@@ -107,7 +107,7 @@ function sortProducts(list: ProductDetail[], sort: SortKey, scores?: Map<string,
       case "fiyat-azalan":
         return imageLast(a.p, b.p) || (b.p.price ?? -1) - (a.p.price ?? -1) || a.i - b.i;
       case "yeni":
-        // No release date in the data yet: higher source id = newer (proxy). TR first (K-052).
+        // No release date in the data yet: higher source id = newer (proxy). TR first.
         return trFirst(a.p, b.p) || imageLast(a.p, b.p) || numericId(b.p.id) - numericId(a.p.id);
       case "onerilen":
       default:
@@ -129,7 +129,7 @@ export async function getProducts(query: ProductQuery = {}): Promise<ProductPage
   let scores: Map<string, number> | undefined;
   const qTokens = query.q ? tokenize(query.q) : [];
 
-  // K-268: ?kok= root scope; unknown roots and category pages ignore it.
+  // ?kok= root scope; unknown roots and category pages ignore it.
   const scope = !query.category && query.scope && loadCatalog().categories.some((c) => c.child === null && c.root === query.scope) ? query.scope : undefined;
 
   let base = products.filter((p) => {
@@ -208,7 +208,7 @@ export async function getProductsByCodes(codes: readonly string[]): Promise<Prod
   });
 }
 
-/** Products by slug, in request order; unknown slugs skipped (favourites, K-033). */
+/** Products by slug, in request order; unknown slugs skipped (favourites). */
 export async function getProductsBySlugs(slugs: readonly string[]): Promise<ProductSummary[]> {
   const { bySlug } = loadCatalog();
   return slugs.flatMap((s) => {
@@ -226,7 +226,7 @@ export async function getStaticProductSlugs(samples = 12): Promise<string[]> {
   return [...new Set([...sellable, ...themed, ...rest])];
 }
 
-/** K-030: manual mapping (future) -> same child category -> same root -> same brand; TR first; max `limit`. */
+/** Manual mapping (future) -> same child category -> same root -> same brand; TR first; max `limit`. */
 export async function getRelatedProducts(slug: string, limit = 4): Promise<ProductSummary[]> {
   const { products, bySlug } = loadCatalog();
   const self = bySlug.get(slug);
@@ -249,13 +249,13 @@ export async function getRelatedProducts(slug: string, limit = 4): Promise<Produ
 
 // ------------------------------------------------------------------ search
 
-/** Instant-search hits (K-028): Turkish folding, prefix, light typos, code/barcode. TR first. */
+/** Instant-search hits: Turkish folding, prefix, light typos, code/barcode. TR first. */
 export async function searchProducts(q: string, limit = 8, scope?: string): Promise<SearchHit[]> {
   return (await searchProductsScoped(q, limit, scope)).hits;
 }
 
 /**
- * K-268 scoped instant search: hits + total + the resolved scope (null when `scope` is absent or not a visible root,
+ * Scoped instant search: hits + total + the resolved scope (null when `scope` is absent or not a visible root,
  * i.e. the search ran over all products).
  */
 export async function searchProductsScoped(
@@ -282,7 +282,7 @@ export async function searchProductsScoped(
   return { hits, total, scope: resolved };
 }
 
-/** K-268: a search scope (?kok=) -> visible root category, or null (unknown/empty root = search everything). */
+/** A search scope (?kok=) -> visible root category, or null (unknown/empty root = search everything). */
 export async function getSearchScope(root: string): Promise<{ root: string; title: string } | null> {
   const node = (await getCategoryTree()).find((n) => n.root === root);
   return node ? { root: node.root, title: node.title } : null;
@@ -311,12 +311,12 @@ function countedNodes(): CategoryNode[] {
   }));
 }
 
-/** Flat list of visible category nodes (empty nodes hidden — BILGI-MIMARISI §1.3). */
+/** Flat list of visible category nodes (empty nodes hidden). */
 export async function getCategories(): Promise<CategoryNode[]> {
   return countedNodes().filter((c) => c.count > 0);
 }
 
-/** 12-root, 2-level tree (K-050), menu order, empty nodes hidden. */
+/** 12-root, 2-level tree, menu order, empty nodes hidden. */
 export async function getCategoryTree(): Promise<CategoryNode[]> {
   const nodes = countedNodes().filter((c) => c.count > 0);
   const roots = nodes.filter((n) => n.child === null).sort((a, b) => a.order - b.order);
@@ -392,7 +392,7 @@ export async function getCollectionKeys(): Promise<string[]> {
 
 // ------------------------------------------------------------------ cart
 
-/** Sellable products keyed by code — passed from the server layout to the client cart (K-031). */
+/** Sellable products keyed by code — passed from the server layout to the client cart. */
 export async function getCartCatalog(): Promise<CartCatalog> {
   const out: CartCatalog = {};
   for (const p of loadCatalog().products) {
@@ -413,7 +413,7 @@ export async function getCartCatalog(): Promise<CartCatalog> {
   return out;
 }
 
-// ------------------------------------------------------------------ legacy (/yakinda landing, K-046)
+// ------------------------------------------------------------------ legacy (/yakinda landing)
 
 export type TeaserProduct = {
   code: string;
@@ -423,13 +423,13 @@ export type TeaserProduct = {
   category: string;
   /** Member price (panel price), TRY. */
   memberPrice: number;
-  /** List price = memberPrice × LIST_PRICE_MULTIPLIER (K-036), TRY. */
+  /** List price = memberPrice × LIST_PRICE_MULTIPLIER, TRY. */
   listPrice: number;
   pv: number;
   image: string;
 };
 
-/** Used only by the K-046 "yakında" landing (/yakinda). */
+/** Used only by the "yakında" landing (/yakinda). */
 export function getTeaserProducts(): TeaserProduct[] {
   return teaser.items satisfies TeaserProduct[];
 }

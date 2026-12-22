@@ -1,5 +1,5 @@
 /**
- * Palette -> accent token resolution (tokens.json › paletteDerivation, K-066, hover-recolor.md §4).
+ * Palette -> accent token resolution (tokens.json › paletteDerivation).
  *
  * Pure, dependency-free, server-side only by convention: the data layer resolves every product palette at
  * build/render time and ships the finished CSS var values to the client. The browser never runs this.

@@ -15,7 +15,7 @@ export interface BuyLabels {
 }
 
 /**
- * Qty stepper (1–10, K-031) + the single primary CTA "Sepete ekle" (K-030). After adding: "Eklendi ✓" for 1.2 s,
+ * Qty stepper (1–10) + the single primary CTA "Sepete ekle". After adding: "Eklendi ✓" for 1.2 s,
  * drawer opens (useAddToCart). Motion hook M-12 / data-motion="added". The button id is observed by the sticky bar.
  */
 export function BuyActions({ code, name, labels }: { code: string; name: string; labels: BuyLabels }) {
@@ -83,7 +83,7 @@ export function BuyActions({ code, name, labels }: { code: string; name: string;
 }
 
 /**
- * Mobile sticky bar (< 1024 px, wireframe §9): appears when the buy-box CTA scrolls out of view.
+ * Mobile sticky bar (< 1024 px): appears when the buy-box CTA scrolls out of view.
  * TR: thumbnail + "Üye fiyatı · Fiyat" + Sepete ekle. Yakında: badge text + "Benzerlerini gör".
  */
 export function StickyBar({

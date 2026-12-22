@@ -1,5 +1,5 @@
 /**
- * Motion tokens (hareket-tasarimcisi, docs/tasarim/hareket.md §2). Single source for JS timing.
+ * Motion tokens (hareket-tasarimcisi). Single source for JS timing.
  * CSS mirror: src/components/motion/motion.css `:root { --motion-* }` — kept in sync by motion-css.test.ts.
  * No imports: this file is loaded by node:test directly.
  */
@@ -18,17 +18,17 @@ export const DURATION = {
   xl: 800,
 } as const;
 
-/** Hard ceilings from the plan (K-097, KK-2-03, KK-0-15a). */
+/** Hard ceilings from the plan. */
 export const LIMITS = {
-  /** hero entrance must be complete by this time (KK-2-03) */
+  /** hero entrance must be complete by this time */
   heroTotal: 1200,
   /** any ambient (non-user-initiated) loop stops by itself within this time (WCAG 2.2.2) */
   ambientMax: 5000,
-  /** PV ticker (pv-explainer, faz2-plan §5) */
+  /** PV ticker (pv-explainer, faz2-plan) */
   ticker: 800,
   /** result cross-fade in the skin finder */
   crossFade: 200,
-  /** max simultaneous continuous decorative motions on screen (K-097) */
+  /** max simultaneous continuous decorative motions on screen */
   continuousOnScreen: 2,
 } as const;
 
@@ -49,17 +49,17 @@ export const EASE = {
 } as const;
 
 /**
- * K-231 baseline transition: every element that changes on hover/focus/state gets it (motion.css @layer base),
+ * Baseline transition: every element that changes on hover/focus/state gets it (motion.css @layer base),
  * entering AND leaving, in every tier. Paint properties (colour, background, border, shadow, opacity, filter)
  * run linear (the user's own example; colour/opacity cross-fades read evenly and enter = leave mirror each other).
  * Movement (translate/scale/rotate/transform) uses EASE.out: a linear move starts and stops abruptly, which is
- * exactly the "snap" K-231 forbids. Movement is dropped entirely in the gentle (reduced) tier.
+ * exactly the "snap" forbids. Movement is dropped entirely in the gentle (reduced) tier.
  */
 export const TRANSITION = { duration: 250, paintEase: "linear", moveEase: EASE.out } as const;
 
 /**
- * K-233 home hero entrance (hareket.md §23). Pure CSS, plays on mount of a FULL page load (html[data-intro]);
- * values mirrored in motion.css. Budget (ui-tasarimci K-242): logo ≤ 900 ms, title 600 ms, total ≤ 1.6 s.
+ * Home hero entrance. Pure CSS, plays on mount of a FULL page load (html[data-intro]);
+ * values mirrored in motion.css. Budget (ui-tasarimci): logo ≤ 900 ms, title 600 ms, total ≤ 1.6 s.
  * Logo rolls in from the left (1.5 turns, rolling without slipping), title fades 0 -> 1 as it lands, lead/cta follow.
  */
 export const HERO_INTRO = {
@@ -70,7 +70,7 @@ export const HERO_INTRO = {
   cta: { duration: 500, delay: 680 },
   /** H-4 collage layers: 300 ms + min(i, 4) x 90 ms, 800 ms -> last ends at 1460 ms */
   layer: { duration: 800, delay: 300, step: 90, maxIndex: 4 },
-  /** latest end of any part (layers); swiper autoplay may start after this (K-238) */
+  /** latest end of any part (layers); swiper autoplay may start after this */
   total: 1460,
   /** gentle (reduced) tier: opacity only */
   reduced: { duration: 320, titleDelay: 120 },
@@ -91,12 +91,12 @@ export const SCROLL = { compactOn: 96, compactOff: 32, backTopViewports: 1 } as 
 /** Window after a real user input in which counters/hearts may "pop" (hydration and cross-tab sync never pop). */
 export const INPUT_WINDOW = 2000;
 
-/** Performance budget the motion layer must stay within (K-034, K-097). */
+/** Performance budget the motion layer must stay within. */
 export const BUDGET = {
   /** gz bytes of motion JS shipped on first load (runtime + components) */
   runtimeJsGz: 10 * 1024,
   /** gz bytes of motion CSS */
-  cssGz: 9.5 * 1024, // v5 (K-264/K-265/K-272: pill, tilt glare, pin stage, link draw; hpin + S-1 removed): measured 8.88 KB gz minified (v4: 8.12)
+  cssGz: 9.5 * 1024, // v5 (pill, tilt glare, pin stage, link draw, hpin + S-1 removed): measured 8.88 KB gz minified (v4: 8.12)
   /** frame budget during recolor/ticker on a mid-range laptop (ms, p95) */
   frameP95: 16.7,
 } as const;

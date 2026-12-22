@@ -1,5 +1,5 @@
 /**
- * Interactive SVG contract (K-179, K-196). DOM helpers used by the MotionRuntime; the look lives in motion.css.
+ * Interactive SVG contract. DOM helpers used by the MotionRuntime; the look lives in motion.css.
  * Illustrations: src/components/illustrations/** (ui-tasarimci). Catalogue: /svg-kutuphanesi.
  *
  * Markup:

@@ -1,6 +1,6 @@
 /**
- * K-307 brand logos: official Greenleaf brand marks from greenleaf-global.com (brand strip, original sizes; K-102 official
- * imagery). Source files are cached in .cache/brands/big/<slug>.<ext> (download: see docs/tasarim/gorsel-kaynaklari.md).
+ * Brand logos: official Greenleaf brand marks from greenleaf-global.com (brand strip, original sizes, official
+ * imagery). Source files are cached in .cache/brands/big/<slug>.<ext>.
  * Output: public/images/brands/<slug>.webp (trimmed, height <= 160 px) + data/content/brand-logos.json (src, size, source).
  *   node scripts/brands/build-logos.mjs
  */

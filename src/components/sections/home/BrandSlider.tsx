@@ -5,8 +5,8 @@ import type { Swiper } from "swiper";
 import { motionTier, onMotionTier } from "@/lib/motion/preference";
 
 /**
- * K-307 brand logo slider on Swiper.js (K-256): one continuous, linear row of logo tiles (autoplay delay 0 + long speed),
- * loop, pauses on hover/focus (no pause button: user request 2026-12-05). It also stops while off screen (K-158):
+ * Brand logo slider on Swiper.js: one continuous, linear row of logo tiles (autoplay delay 0 + long speed),
+ * loop, pauses on hover/focus (no pause button: user request 2026-12-05). It also stops while off screen:
  * its endless transition made every scroll frame of the whole page dearer, not only the part where it is visible. Server-rendered slides: before Swiper
  * arrives (lazy chunk) and in the reduced tier the same markup is a native horizontal scroll strip, never empty.
  * Children must be `.swiper-slide` elements.

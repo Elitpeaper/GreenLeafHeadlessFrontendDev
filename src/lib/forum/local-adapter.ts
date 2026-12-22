@@ -1,6 +1,6 @@
 /**
- * Local (in-browser) forum adapter — K-349, K-372 §6.4. The visitor's own topics/replies live in the same IndexedDB
- * store as the account (`forum:*` keys); the conversations of `sample-data.ts` (K-378) are merged in read-only.
+ * Local (in-browser) forum adapter — The visitor's own topics/replies live in the same IndexedDB
+ * store as the account (`forum:*` keys); the conversations of `sample-data.ts` are merged in read-only.
  * Nothing is sent anywhere. Replace this file (and the line in index.ts) when the forum service is chosen.
  */
 import { FORUM_CATEGORIES } from "../../config/forum";
@@ -302,7 +302,7 @@ export const localForumAdapter: ForumAdapter = {
     return guard(async () => {
       const me = await viewer();
       if (!me) return fail("not-signed-in");
-      // Stored on this device only; nobody receives it until a moderation backend exists (K-372 §6.3).
+      // Stored on this device only; nobody receives it until a moderation backend exists.
       const list = (await kvGet<unknown[]>("forum:reports")) ?? [];
       await kvSet("forum:reports", [...list, { ...input, by: me.id, at: nowIso() }]);
       return ok(undefined);

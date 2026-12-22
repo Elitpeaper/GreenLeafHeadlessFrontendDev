@@ -57,7 +57,7 @@ for (const p of badUrl) err(`${p.id}: image url neither absolute nor a /products
 // ---- other checks (warnings)
 const pageNotFetched = products.filter((p) => p.needsReview.includes('page-not-fetched'));
 const noCode = products.filter((p) => !p.code), corrupt = products.filter((p) => p.needsReview.includes('name-corrupt'));
-// ---- quiz tags (K-056): vocabulary + limits are errors; emptiness is a warning (rules leave ambiguous products untagged)
+// ---- quiz tags: vocabulary + limits are errors; emptiness is a warning (rules leave ambiguous products untagged)
 {
   const S = new Set(['kuru', 'yagli', 'karma', 'normal', 'hassas', 'tum-ciltler']), C = new Set(['nem', 'parlama-gozenek', 'tikali-gozenek', 'isilti', 'ton-esitsizligi', 'ince-cizgi', 'yatistirma', 'goz-cevresi']), R = new Set(['temizleme', 'tonik', 'serum', 'nemlendirme', 'gunes-koruma', 'maske', 'peeling', 'goz-bakimi', 'dudak-bakimi', 'makyaj-temizleme']);
   for (const p of products) {

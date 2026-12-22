@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Price primitives (K-036, K-059, K-062, tasarim-kurallari §10, product-card.md §2). Isomorphic (server + client).
+ * Price primitives (tasarim-kurallari). Isomorphic (server + client).
  *
  * STABLE API (Developer B imports these — do not break):
  *
@@ -15,12 +15,12 @@
  *
  *   <PriceBlock price memberPrice pv availability size="card" />
  *       The full block every product surface uses: PricePair + PvChip. For availability "yakinda": no prices,
- *       the "price announced later" line + PV chip (K-052, K-062). `pvInfo={false}` hides the ⓘ popover.
+ *       the "price announced later" line + PV chip. `pvInfo={false}` hides the ⓘ popover.
  *
  *   hideList: show only the member price (set products while HIDE_LIST_PRICE_FOR_SETS is on). `price` is still required.
  *
- * No strike-through, no percentage, no "savings" anywhere (K-036). Never put a price on a dark/gold surface.
- * K-305 "card" / "lg": the member price is a green notched ticket (price.css), the list price a quiet line above it.
+ * No strike-through, no percentage, no "savings" anywhere. Never put a price on a dark/gold surface.
+ * "card" / "lg": the member price is a green notched ticket (price.css), the list price a quiet line above it.
  */
 import type { ReactNode } from "react";
 import { formatPrice } from "@/lib/format";
@@ -42,7 +42,7 @@ export function Money({ value, className = "" }: { value: number; className?: st
   );
 }
 
-/** K-305 member price ticket (green-700 + white, invariant). */
+/** Member price ticket (green-700 + white, invariant). */
 function MemberTicket({ value, label, size }: { value: number; label: string; size: "card" | "lg" }) {
   return (
     <dl className="gl-ticket" data-size={size}>
@@ -57,7 +57,7 @@ function MemberTicket({ value, label, size }: { value: number; label: string; si
   );
 }
 
-/** K-305 list price line: "Fiyat ₺X" + optional trailing slot (the PV chip). */
+/** List price line: "Fiyat ₺X" + optional trailing slot (the PV chip). */
 function ListLine({ value, label, size, children }: { value: number | null; label: string; size: "card" | "lg"; children?: ReactNode }) {
   if (value == null) return children ? <div className="gl-price-line">{children}</div> : null;
   return (
@@ -139,7 +139,7 @@ export function PricePair({ price, memberPrice, hideList = false, size = "card",
     );
   }
 
-  // "lg" (PDP) and "card": list line + member ticket (K-305)
+  // "lg" (PDP) and "card": list line + member ticket
   const sz = size === "lg" ? "lg" : "card";
   return (
     <div className={`flex flex-col ${sz === "lg" ? "gap-3" : "gap-2"} ${className}`}>
@@ -189,7 +189,7 @@ export function PriceBlock({ price, memberPrice, pv, availability, hideList = fa
     );
   }
   if ((size === "card" || size === "lg") && price != null && memberPrice != null) {
-    // K-305: PV chip at the end of the list price line, member ticket below
+    // PV chip at the end of the list price line, member ticket below
     const sz = size === "lg" ? "lg" : "card";
     return (
       <div className={`flex flex-col ${sz === "lg" ? "gap-3" : "gap-2"} ${className}`}>

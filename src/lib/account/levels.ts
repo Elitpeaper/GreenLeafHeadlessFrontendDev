@@ -1,5 +1,5 @@
 /**
- * Pure membership helpers (K-374). Relative imports with .ts so node:test can load this file (no "@/" alias there).
+ * Pure membership helpers. Relative imports with .ts so node:test can load this file (no "@/" alias there).
  * Re-exported by the facade (src/lib/account/index.ts).
  */
 import { MEMBER_PRICE_AUDIENCE } from "../../config/features.ts";
@@ -12,7 +12,7 @@ export function membershipLevelOf(member: Pick<Member, "greenleaf">): SignedInLe
   return member.greenleaf.status === "approved" ? "greenleaf" : "site";
 }
 
-/** Who may use "Üye fiyatı" (drives highlights only, K-036: displayed prices never change). */
+/** Who may use "Üye fiyatı" (drives highlights only, displayed prices never change). */
 export function canUseMemberPrice(level: MembershipLevel, audience: "site" | "greenleaf" = MEMBER_PRICE_AUDIENCE): boolean {
   return audience === "site" ? level !== "guest" : level === "greenleaf";
 }

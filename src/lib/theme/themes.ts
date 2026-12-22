@@ -2,7 +2,7 @@
 export const THEME_KEYS = ["default", "premium-gold"] as const;
 export type ThemeKey = (typeof THEME_KEYS)[number];
 
-/** Unknown keys silently fall back to the brand theme (KK-11-02). */
+/** Unknown keys silently fall back to the brand theme. */
 export function normalizeTheme(key: string | null | undefined): ThemeKey {
   return (THEME_KEYS as readonly string[]).includes(key ?? "") ? (key as ThemeKey) : "default";
 }

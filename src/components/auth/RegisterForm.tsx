@@ -12,10 +12,10 @@ import { useLocale } from "@/lib/i18n/client";
 import { localizeHref } from "@/lib/i18n/config";
 import { useT } from "@/lib/ui-text/client";
 
-/** Version label of the KVKK notice text the visitor was shown (stored with the account, K-370 §3.7). */
+/** Version label of the KVKK notice text the visitor was shown (stored with the account). */
 export const PRIVACY_NOTICE_VERSION = "2026-12";
 
-/** /uye-ol sign-up (K-337): details -> account.register -> /uye-ol/dogrula. */
+/** /uye-ol sign-up: details -> account.register -> /uye-ol/dogrula. */
 export function RegisterForm() {
   const { t } = useT();
   const fe = useFieldError();

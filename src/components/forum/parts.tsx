@@ -1,6 +1,6 @@
 "use client";
 
-/** Shared forum pieces: relative time, author chip, topic row, pager, rules box (K-372). Copy: `forum.*`. */
+/** Shared forum pieces: relative time, author chip, topic row, pager, rules box. Copy: `forum.*`. */
 import Link from "@/lib/i18n/Link";
 import { useState, type ReactNode } from "react";
 import { Avatar } from "@/components/account/Avatar";
@@ -117,7 +117,7 @@ export function Pager({ page, pageCount, onPage }: { page: number; pageCount: nu
   );
 }
 
-/** Plain-text post body: line breaks kept, URLs linked with rel="ugc nofollow noopener" (never HTML, K-372 §6.2). */
+/** Plain-text post body: line breaks kept, URLs linked with rel="ugc nofollow noopener" (never HTML). */
 export function PostBody({ text }: { text: string }) {
   return (
     <p className="whitespace-pre-line break-words text-ink">
@@ -134,7 +134,7 @@ export function PostBody({ text }: { text: string }) {
   );
 }
 
-/** Forum rules (K-372 §6.3): no therapeutic claims, no sales / WhatsApp, no personal data. */
+/** Forum rules: no therapeutic claims, no sales / WhatsApp, no personal data. */
 export function RulesBox({ children }: { children?: ReactNode }) {
   const { t } = useT();
   const [open, setOpen] = useState(false);

@@ -1,12 +1,12 @@
 "use client";
 
 /**
- * Header search (wireframe/arama.md A–B, K-028, K-123, K-268). Works without JS (GET /arama).
+ * Header search. Works without JS (GET /arama).
  * Instant panel: GET /api/arama?q=&limit=6[&kok=], 150 ms debounce, ≥ 2 chars; previous results stay until new ones arrive.
  * Combobox semantics: input[role=combobox] + listbox, ↑/↓ + Enter, Esc closes, "/" focuses (desktop).
  *   <SearchBox quickLinks scope scopes onScopeChange variant="capsule" inputRef />   // desktop capsule (scope segment + input + Ara)
  *   <SearchBox quickLinks variant="sheet" scopes scope onScopeChange onDone />        // full screen (mobile, scope chip strip)
- * Scope (header-arama-kategori.md §2.1): "" = all products; otherwise a root category slug -> `kok` on the API and on /arama.
+ * Scope: "" = all products; otherwise a root category slug -> `kok` on the API and on /arama.
  */
 import { useLocale } from "@/lib/i18n/client";
 import { localizeHref } from "@/lib/i18n/config";
@@ -51,7 +51,7 @@ export function SearchBox({
   scopes?: ScopeOption[];
   onScopeChange?: (root: string) => void;
   inputRef?: RefObject<HTMLInputElement | null>;
-  /** Input focused / clicked (desktop capsule: opens the mega menu, K-290). */
+  /** Input focused / clicked (desktop capsule: opens the mega menu). */
   onActivate?: () => void;
   onQueryChange?: (q: string) => void;
 }) {

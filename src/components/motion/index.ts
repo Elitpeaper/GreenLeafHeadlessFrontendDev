@@ -1,4 +1,4 @@
-/** Motion components (hareket-tasarimcisi). All server components except MotionRuntime, PinStage, SwiperStrip and MotionToggle (client islands). Spec: docs/tasarim/hareket.md */
+/** Motion components (hareket-tasarimcisi). All server components except MotionRuntime, PinStage, SwiperStrip and MotionToggle (client islands). */
 export { MotionRoot } from "./MotionRoot";
 export { MotionRuntime } from "./MotionRuntime";
 export {

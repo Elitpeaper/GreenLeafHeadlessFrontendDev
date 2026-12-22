@@ -7,15 +7,15 @@ import { LegalLayout, type LegalText } from "@/components/legal/LegalLayout";
 import { t } from "@/lib/ui-text";
 
 /**
- * Dev-only check off: this page reads `params` and waits on purpose. No skeleton (K-192: it shifted the layout), slow
- * navigations show the forest curtain (K-308), and unknown addresses keep a real 404 status.
+ * Dev-only check off: this page reads `params` and waits on purpose. No skeleton (it shifted the layout), slow
+ * navigations show the forest curtain, and unknown addresses keep a real 404 status.
  */
 export const instant = false;
 
 /**
- * SAYFA-HARITASI #15–18 + #22. Until the reviewed texts arrive (icerik-editoru, K-019) every legal page is a
- * K-181 "Çok yakında" page — no draft/expert notes in the UI. K-311: LegalLayout (side nav of all legal pages + help card)
- * renders a text from data/content/legal.tr.json per §2.4 (title, last updated, table of contents, sections) and keeps
+ * #15–18 + #22. Until the reviewed texts arrive (icerik-editoru) every legal page is a
+ * "Çok yakında" page — no draft/expert notes in the UI. LegalLayout (side nav of all legal pages + help card)
+ * renders a text from data/content/legal.tr.json per (title, last updated, table of contents, sections) and keeps
  * ComingSoonPage for slugs without text.
  */
 const LEGAL_SLUGS = [
@@ -42,7 +42,7 @@ const ILLUSTRATION: Record<LegalSlug, IllustrationKind> = {
 };
 const isLegal = (s: string): s is LegalSlug => (LEGAL_SLUGS as readonly string[]).includes(s);
 
-/** K-311: published texts (data/content/legal.tr.json › texts); a slug without one keeps its coming-soon panel. */
+/** Published texts (data/content/legal.tr.json › texts); a slug without one keeps its coming-soon panel. */
 const TEXTS = (legal as { texts: Partial<Record<LegalSlug, LegalText>> }).texts;
 const READY = new Set<string>(LEGAL_SLUGS.filter((s) => TEXTS[s]?.sections?.length));
 

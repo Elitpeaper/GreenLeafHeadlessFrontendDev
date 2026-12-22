@@ -1,5 +1,5 @@
 /**
- * Local (in-browser) account adapter — K-349, K-370 §3.3. Everything lives in this browser: IndexedDB (`gl-account`)
+ * Local (in-browser) account adapter — Everything lives in this browser: IndexedDB (`gl-account`)
  * plus the session pointer in storage. Nothing is sent anywhere: no fetch, no Server Action.
  * Replace this file (and the one line in index.ts) with a Medusa / Shopify adapter when the backend arrives;
  * the screens only know `AccountAdapter`.
@@ -366,7 +366,7 @@ export const localAccountAdapter: AccountAdapter = {
       if (!cur) return fail("not-signed-in");
       const v = validate(greenleafNoSchema, memberNo);
       if (!v.ok) return fail("invalid-input", "memberNo");
-      // Stays "pending" for good locally: approval is the franchise's / backend's job (K-374).
+      // Stays "pending" for good locally: approval is the franchise's / backend's job.
       const link: GreenleafLink = { status: "pending", memberNo: v.value, requestedAt: now(), decidedAt: null };
       cur.all[cur.member.id] = { ...cur.member, greenleaf: link };
       await saveMembers(cur.all);
@@ -416,7 +416,7 @@ export const localAccountAdapter: AccountAdapter = {
     });
   },
 
-  // Checkout is closed (K-068): no orders can exist, and no sample orders are ever shown (K-018 spirit).
+  // Checkout is closed: no orders can exist, and no sample orders are ever shown (spirit).
   async listOrders() {
     return (await currentMember()) ? ok([]) : fail("not-signed-in");
   },

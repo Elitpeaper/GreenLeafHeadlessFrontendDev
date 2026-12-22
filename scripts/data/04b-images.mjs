@@ -1,5 +1,5 @@
 // Step 4b: download + optimise images of TR (availability=tr) products -> public/products/<slug>/main.webp (+ gallery-2.webp ...), max 800 px.
-// "yakinda" products keep their remote URLs (K-038/K-039). Polite (1 req / >=1.1 s), cached originals in .cache/pipeline/img-orig/, resumable.
+// "yakinda" products keep their remote URLs. Polite (1 req / >=1.1 s), cached originals in .cache/pipeline/img-orig/, resumable.
 // Writes .cache/pipeline/images.json : { <productId>: { slug, files: [{ file, remote, source, width, height, bytes }], failed: [...] } }
 // Originals are NOT copied to public/ (xlsx PNGs are up to 11 MB); they stay in .cache/pipeline/img-orig/ (re-downloadable from the remote URL).
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';

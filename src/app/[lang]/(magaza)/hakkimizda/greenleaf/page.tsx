@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * K-315: the brand half of the former /hakkimizda (story, manifesto + "Neden Greenleaf", trust strip — K-178).
+ * The brand half of the former /hakkimizda (story, manifesto + "Neden Greenleaf", trust strip).
  * The franchise owner, gallery and contact details live on /hakkimizda/biz-kimiz.
  */
 export default async function GreenleafPage() {
